@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="color-scheme" content="dark light"><title>Dark controls</title>
+<style>
+/* a page that offers a dark color-scheme (its meta, and a rule on a part of it): the browser's
+   own controls in their dark colours, the page's canvas and text the browser's dark ones; a
+   part that says light keeps the light ones (the engine and the reference lay them out the
+   same, layoutcheck.py) */
+body { margin: 10px; font-size: 14px; }
+div { padding: 6px; }
+.light { color-scheme: light; background: #f4f4f4; color: #111; }
+</style></head><body>
+<p>Words on the browser's dark canvas.</p>
+<div><input type="checkbox"> <input type="checkbox" checked> <input type="radio"> <input type="radio" checked>
+<input type="text" value="abc"> <select><option>one</option></select> <button>btn</button></div>
+<div><input type="checkbox" disabled> <input type="checkbox" checked disabled> <input type="radio" disabled> <input type="radio" checked disabled>
+<input type="text" value="abc" disabled> <select disabled><option>one</option></select> <button disabled>btn</button></div>
+<div><input type="checkbox" checked style="accent-color:#f80"> <input type="radio" checked style="accent-color:#f80"> <input type="checkbox" checked style="accent-color:#123"> <textarea rows="2">t</textarea></div>
+<div class="light"><input type="checkbox"> <input type="checkbox" checked> <input type="radio" checked> <input type="text" value="abc"> <button>btn</button></div>
+</body></html>

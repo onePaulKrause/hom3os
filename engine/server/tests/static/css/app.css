@@ -1,0 +1,32 @@
+/* a stand-in for the app's stylesheet: themes as custom properties, cards, buttons, stats */
+:root { --bg: #0b1020; --panel: #141b33; --text: #e6ecff; --muted: #8a94b8; --accent: #33ff66; --radius: 10px; }
+body[data-theme="nautical"] { --bg: #06141f; --panel: #0d2433; --text: #dff4ff; --accent: #ffb547; }
+body { background: var(--bg); color: var(--text); font: 15px/1.4 "Space Grotesk", sans-serif; }
+h1 { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+.card { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); }
+.card h2 { font-size: 12px; text-transform: uppercase; color: var(--muted); }
+.btn { background: var(--accent); color: #000; border-radius: 6px; font-weight: 600; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.stat .num { font-size: 22px; font-weight: 700; }
+.muted { color: var(--muted); font-size: 0.85em; }
+.hidden-by-css { display: none; }
+.btn:hover { background: red; }
+@media (max-width: 600px) { body { --accent: #ff0000; } }
+@media (min-width: 600px) { .wide-only { color: #123456; } }
+@keyframes pulse { from { opacity: 0 } to { opacity: 1 } }
+@font-face { font-family: X; src: url(x.woff2); }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.toolbar { display: flex; gap: 8px; }
+.toolbar .grow { flex: 2; }
+.autogrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.stack { display: flex; flex-direction: column; }
+.padded { padding: 20px; }
+.hero { background: linear-gradient(180deg, #1b3a5c 0%, #06141f 100%); border-radius: 14px; }
+.btn.glow { background: linear-gradient(to right, #ffb547, #ff6a3d); color: #000; }
+.list > li:first-child { color: #33ff66; }
+.list > li:nth-child(even) { color: #8a94b8; }
+.list li + li { font-weight: 700; }
+.list li:not(.skip) ~ li.skip { color: #ff4060; }
+.tabs :is(.on, .active) { color: #ffb547; }
+.btn:hover:not(.x) { background: red; }
+input:checked + label { color: #00ff00; }

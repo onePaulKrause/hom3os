@@ -1,0 +1,36 @@
+<!doctype html>
+<html class="h3-coarse h3-touch h3-narrow h3-nav-on" style="--h3-nav-h: 56px; --h3-vh: 9.86px"><head><meta charset="utf-8"><title>The bottom bar and coarse-pointer controls</title>
+<style>
+body{margin:0;background:#f3f7fb;color:#16324f;font-size:15px;min-height:940px}
+:root { --h3-ov-accent: var(--accent, #3fb6ff); --h3-ov-bg: var(--surface, var(--bg, #0e141b)); --h3-ov-fg: var(--fg, #e7eef5); --h3-ov-mut: rgba(231, 238, 245, 0.55); --h3-ov-line: rgba(231, 238, 245, 0.12); --h3-ov-key: rgba(255,255,255,.07); --h3-kbd-h: 0px; --h3-nav-h: 0px; --h3-sab: env(safe-area-inset-bottom, 0px); }
+html.h3-nav-on:not(.h3-kbd-open) body { padding-bottom: calc(var(--h3-nav-h) + var(--h3-sab)) !important; }
+.h3-navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147482700; height: calc(var(--h3-nav-h, 56px) + var(--h3-sab)); padding-bottom: var(--h3-sab); background: var(--h3-ov-bg); border-top: 1px solid var(--h3-ov-line); display: flex; align-items: stretch; transform: translateY(0); transition: transform 180ms ease; }
+html.h3-kbd-open .h3-navbar, .h3-navbar.h3-nav-hidden { transform: translateY(110%); }
+.h3-nav-menu { appearance: none; background: none; border: 0; border-right: 1px solid var(--h3-ov-line); color: var(--h3-ov-mut); width: 54px; flex: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.h3-nav-scrollwrap { position: relative; flex: 1; min-width: 0; }
+.h3-nav-scroll { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; }
+.h3-nav-item { position: relative; flex: 0 0 auto; min-width: 66px; padding: 0 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--h3-ov-mut); text-decoration: none; font-size: 10.5px; letter-spacing: 0.02em; }
+.h3-nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.h3-nav-item.h3-on { color: var(--h3-ov-accent); }
+.h3-nav-fade { position: absolute; top: 0; bottom: 0; width: 22px; pointer-events: none; opacity: 0; }
+html.h3-coarse button, html.h3-coarse select, html.h3-coarse .btn { min-height: 44px; min-width: 44px; }
+html.h3-coarse input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), html.h3-coarse textarea { min-height: 44px; }
+html.h3-coarse input, html.h3-coarse select, html.h3-coarse textarea { font-size: max(16px, 1em); }
+html.h3-coarse input[type="checkbox"], html.h3-coarse input[type="radio"] { width: 22px; height: 22px; }
+.row{display:flex;gap:8px;align-items:center;padding:10px}
+.mini{font:600 .6rem ui-monospace,monospace;border:1px solid #7a5518;color:#7a5518;background:none;border-radius:6px;padding:.4rem .7rem}
+.clear{background:transparent;border:1px solid #3d7bd9;color:#3d7bd9}
+#dock{position:fixed;bottom:14px;left:14px;z-index:9000;background:#16233a;color:#f4d58a;padding:10px 14px;border-radius:14px}
+#pwr{position:fixed;bottom:14px;right:14px;z-index:9000;background:#c53049;color:#fff;padding:10px 14px}
+</style></head><body>
+<div class="row"><button class="mini">X</button><button class="mini">BLOCK HOST</button><button class="clear">clear face</button><button>plain button</button><input type="text" value="field"><label><input type="checkbox"> tick</label><select><option>pick</option></select></div>
+<p style="padding:10px">Page content. The bar is 56 px high across the bottom; the page reserves that much under itself.</p>
+<div id="dock">FIRST MATE</div><div id="pwr">PWR</div>
+<nav class="h3-navbar"><button type="button" class="h3-nav-menu"><svg viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h16'/></svg></button><div class="h3-nav-scrollwrap"><div class="h3-nav-scroll">
+<a class="h3-nav-item h3-on" href="/"><svg viewBox='0 0 24 24'><path d='M4 11l8-7 8 7'/><path d='M6 10v10h12V10'/></svg><span>Home</span></a>
+<a class="h3-nav-item" href="/helm"><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='7'/><circle cx='12' cy='12' r='2.4'/></svg><span>Helm</span></a>
+<a class="h3-nav-item" href="/comms"><svg viewBox='0 0 24 24'><path d='M4 5h16v11H9l-5 4V5z'/></svg><span>Comms</span></a>
+<a class="h3-nav-item" href="/agents"><svg viewBox='0 0 24 24'><circle cx='9' cy='8' r='3'/><path d='M3.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5'/></svg><span>Agents</span></a>
+<a class="h3-nav-item" href="/library"><svg viewBox='0 0 24 24'><path d='M5 19.5V6a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2z'/></svg><span>Library</span></a>
+</div><span class="h3-nav-fade h3-l"></span><span class="h3-nav-fade h3-r"></span></div></nav>
+</body></html>

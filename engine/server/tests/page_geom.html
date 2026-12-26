@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Geometry</title>
+<style>
+body { margin: 0; background: #101418; color: #e6e0cf; font-size: 15px; padding: 10px; }
+#box { width: 200px; height: 80px; margin: 10px 0 0 30px; background: #22344f; }
+#log { height: 90px; overflow: auto; background: #0b1118; border: 1px solid #345; }
+#log div { height: 30px; }
+#strip { display: flex; overflow-x: auto; width: 300px; border: 1px solid #345; }
+#strip a { flex: 0 0 auto; width: 120px; padding: 6px 0; text-align: center; }
+#handle { width: 120px; height: 60px; background: #7a5518; touch-action: none; }
+button { margin: 4px 4px 4px 0; }
+</style></head>
+<body>
+<div id="box">box</div>
+<div><button id="m">measure</button> <span id="mo">-</span></div>
+<div><span id="ro">ro: -</span></div>
+<div id="log"><div>line 1</div><div>line 2</div><div>line 3</div><div>line 4</div><div>line 5</div><div>line 6</div></div>
+<div><button id="end">to end</button> <button id="add">add line</button> <span id="lo">-</span></div>
+<div id="strip"><a>one</a><a>two</a><a>three</a><a>four</a><a id="last">five</a></div>
+<div><button id="iv">show five</button> <span id="so">-</span></div>
+<div id="handle">drag me</div>
+<div><span id="po">ptr: -</span></div>
+<div><button id="cp">copy</button> <input id="f" name="pastebox" type="text" placeholder="paste here"> <span id="co">-</span></div>
+<div><button id="rj">reject</button> <button id="pl">poll</button> <span id="uo">-</span> <span id="pq">-</span> <span id="vp">-</span></div>
+<div id="early" style="height:60px;overflow:auto;border:1px solid #345"><div style="height:30px">early 1</div><div style="height:30px">early 2</div><div style="height:30px">early 3</div><div style="height:30px">early 4</div></div>
+<div id="strip2" style="display:flex;overflow-x:auto;width:300px;border:1px solid #345"><a style="flex:0 0 auto;width:120px">uno</a><a style="flex:0 0 auto;width:120px">dos</a><a style="flex:0 0 auto;width:120px">tres</a><a style="flex:0 0 auto;width:120px">cuatro</a><a id="cinco" style="flex:0 0 auto;width:120px">cinco</a></div>
+<div><span id="eo">early: -</span> <span id="zo">resize: -</span></div>
+<div><button id="pg">page to foot</button> <button id="pt">page to top</button> <span id="fo">page: -</span></div>
+<div style="height:1400px">tall</div><div id="foot">foot</div>
+<script>
+var $ = function (i) { return document.getElementById(i); };
+var atLoad = $('box').getBoundingClientRect();
+$('m').addEventListener('click', function () {
+  var r = $('box').getBoundingClientRect(), b = $('box');
+  $('mo').textContent = 'rect ' + Math.round(r.left) + ',' + Math.round(r.top) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + ' off ' + b.offsetWidth + 'x' + b.offsetHeight + ' at ' + b.offsetLeft + ' load ' + atLoad.width + ' vw ' + window.innerWidth + ' el ' + (document.elementFromPoint(r.left + 5, r.top + 5) === b);
+});
+new ResizeObserver(function (es) { $('ro').textContent = 'ro: ' + Math.round(es[0].contentRect.width) + 'x' + Math.round(es[0].contentRect.height); }).observe($('box'));
+$('log').addEventListener('scroll', function () { $('lo').textContent = 'scrolled to ' + Math.round($('log').scrollTop) + ' of ' + ($('log').scrollHeight - $('log').clientHeight); });
+$('end').addEventListener('click', function () { var l = $('log'); l.scrollTop = l.scrollHeight; });
+$('add').addEventListener('click', function () { var l = $('log'), d = document.createElement('div'); d.textContent = 'line ' + (l.children.length + 1); l.appendChild(d); l.scrollTop = l.scrollHeight; });
+$('strip').addEventListener('scroll', function () { $('so').textContent = 'strip at ' + Math.round($('strip').scrollLeft) + ' of ' + ($('strip').scrollWidth - $('strip').clientWidth); });
+$('iv').addEventListener('click', function () { $('last').scrollIntoView({ inline: 'center', block: 'nearest' }); });
+var drag = null, moves = 0;
+$('handle').addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY }; moves = 0; e.preventDefault(); $('po').textContent = 'ptr: down ' + e.pointerType + ' ' + (e.target.id) + ' ' + e.isTrusted; });
+window.addEventListener('pointermove', function (e) { if (!drag) return; moves++; e.preventDefault(); $('po').textContent = 'ptr: move ' + moves + ' dx ' + Math.round(e.clientX - drag.x); });
+window.addEventListener('pointerup', function (e) { if (!drag) return; $('po').textContent = 'ptr: up after ' + moves + ' dx ' + Math.round(e.clientX - drag.x); drag = null; });
+$('cp').addEventListener('click', function () { navigator.clipboard.writeText('HOM3 ' + 'copied ' + 'this').then(function () { $('co').textContent = 'cop' + 'ied'; }); });
+$('f').addEventListener('input', function () { $('co').textContent = 'field has ' + $('f').value.length + ': ' + $('f').value.split('').reverse().join(''); });
+window.addEventListener('unhandledrejection', function (e) { $('uo').textContent = 'unhandled: ' + (e.reason && e.reason.message); });
+$('rj').addEventListener('click', function () { fetch('/api/none').then(function (r) { return r.json(); }).then(function (j) { j.items.forEach(function () {}); }); });
+// the window as the page sees it: the screen's width, the height the page is shown in
+$('vp').textContent = 'view ' + window.innerWidth + 'x' + window.innerHeight;
+// a page that polls (the engine's log says each address once while the page is shown; what
+// changes something and what fails, every time)
+var polls = 0, rounds = 0;
+$('pl').addEventListener('click', function () {
+  rounds++;
+  var asks = [fetch('/__t/page_geom.html?n=' + (polls++)), fetch('/__t/page_geom.html?n=' + (polls++)), fetch('/__t/page_geom.html?n=' + (polls++)),
+              fetch('/api/poll', { method: 'POST', body: 'a' }), fetch('/api/poll', { method: 'POST', body: 'b' }), fetch('/api/none')];
+  Promise.all(asks).then(function (rs) { $('pq').textContent = 'polled ' + rs.length + ' round ' + rounds + ': ' + rs.map(function (r) { return r.status; }).join(' '); });
+});
+window.addEventListener('scroll', function () { $('fo').textContent = 'page: at ' + Math.round(window.scrollY) + ' of ' + (document.documentElement.scrollHeight - window.innerHeight); });
+$('pg').addEventListener('click', function () { $('foot').scrollIntoView(); });
+$('pt').addEventListener('click', function () { window.scrollTo(0, 0); });
+// before the page is first drawn: a log that opens at its end, a tab brought into view, a size asked for
+$('early').scrollTop = $('early').scrollHeight;
+$('cinco').scrollIntoView({ inline: 'center', block: 'nearest' });
+var early = $('box').offsetWidth, sizes = 0;
+window.addEventListener('resize', function () { sizes++; $('zo').textContent = 'resize: ' + sizes + ' box ' + $('box').offsetWidth + ' was ' + early; });
+$('early').addEventListener('scroll', function () { $('eo').textContent = 'early: at ' + Math.round($('early').scrollTop) + ' of ' + ($('early').scrollHeight - $('early').clientHeight); });
+</script>
+</body></html>

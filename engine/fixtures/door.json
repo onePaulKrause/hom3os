@@ -1,0 +1,31 @@
+{
+ "t": "screen",
+ "x": "HOM3",
+ "c": [
+  {
+   "t": "card",
+   "x": "Office",
+   "c": [
+    {
+     "t": "text",
+     "x": "Enter your PIN to open HOM3.",
+     "s": "sub"
+    },
+    {
+     "t": "field",
+     "x": "PIN",
+     "n": "pin",
+     "s": "secret",
+     "ph": "PIN",
+     "api": "/api/room/office/unlock",
+     "json": {
+      "pin": "$pin"
+     },
+     "next": "/"
+    }
+   ]
+  }
+ ],
+ "door": "office",
+ "theme": "nautical"
+}

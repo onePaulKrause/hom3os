@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Generated boxes</title>
+<style>
+/* ::before and ::after: the boxes and text a page's style generates, laid out the same by the
+   engine and the reference (layoutcheck.py), as a browser does */
+body { background: #0b0f14; color: #e8eef5; font-size: 15px; margin: 12px; }
+.tile { background: #111a24; border: 1px solid #2c3a4b; padding: 14px 16px; position: relative; margin-bottom: 14px; }
+.tile::before { content: ''; position: absolute; top: -1px; left: -1px; width: 10px; height: 10px; border-top: 1px solid #3fb6ff; border-left: 1px solid #3fb6ff; }
+.tile::after { content: ''; position: absolute; bottom: -1px; right: -1px; width: 10px; height: 10px; border-bottom: 1px solid #3fb6ff; border-right: 1px solid #3fb6ff; }
+.row { display: flex; align-items: center; gap: 12px; }
+.h3-switch { position: relative; width: 46px; height: 26px; border-radius: 999px; background: #1d2733; border: 1px solid #33414f; flex: none; }
+.h3-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #8a98a8; }
+.h3-switch.h3-on { background: rgba(63, 182, 255, 0.25); }
+.h3-switch.h3-on::after { transform: translateX(20px); background: #3fb6ff; }
+h2 { font-size: 18px; margin: 0 0 8px; letter-spacing: .12em; text-transform: uppercase; }
+h2::after { content: ""; display: block; height: 2px; margin-top: 6px; background: #f5c542; }
+.tab-label::after { content: " - always shown"; opacity: .5; font-size: 12px; }
+.tab-link.active::before { content: "\2693 "; }
+.named::before { content: attr(data-label) ": "; font-weight: 700; color: #3fb950; }
+.chip::before { content: "new"; display: inline-block; background: #2f81f7; color: #fff; border-radius: 4px; padding: 0 6px; margin-right: 6px; font-size: 12px; }
+.old:before { content: "> "; color: #f5c542; }
+.plaque { position: relative; padding: 8px 12px; background: #16202c; margin-bottom: 10px; }
+.plaque::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #3fb6ff; opacity: 0.75; }
+.wordmark { position: relative; display: inline-block; padding: .32em .62em; line-height: 1; font-weight: 700; z-index: 0; color: #2a1e08; }
+.wordmark::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 5px; background: #e6b954; border: 1px solid #7a5518; }
+.none::before { content: none; display: block; height: 40px; background: red; }
+.gone::after { content: "x"; display: none; }
+.check::after { content: '\2713'; margin-left: 6px; color: #3fb950; }
+.glow, .drop, .two, .clear, .dash, .dot, .inset, .ring, .vig { margin: 18px 10px; padding: 12px; background: #16202c; }
+.glow { box-shadow: 0 0 14px rgba(124,255,176,0.5); }
+.drop { border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,.65); background: #1e2a38; }
+.two { box-shadow: 0 0 0 3px #2f81f7, 6px 6px 0 #f5c542; }
+.clear { background: none; border: 1px solid #3a4d63; box-shadow: 0 0 10px #e5133c; }
+.dash { border: 1px dashed #8a98a8; }
+.dot { border-style: dotted dashed; border-width: 2px 3px; border-color: #3fb950; }
+.inset { box-shadow: inset 0 -26px 44px rgba(0,0,0,.35); }
+.ring { border-radius: 8px; border: 2px solid #3a4d63; box-shadow: inset 0 0 0 1px rgba(217,164,65,0.6), inset 0 14px 30px rgba(120,190,235,0.15), 0 6px 18px rgba(0,0,0,0.35); }
+.vig { background: #0b0e0c; border: 1px solid #00ffa3; padding: 30px; box-shadow: 0 0 60px rgba(0,255,163,0.25), inset 0 0 20px rgba(0,0,0,0.9); }
+.grid { height: 110px; margin: 18px 10px; padding: 10px; border: 1px solid #2c3a4b; background: #0b0f14;
+  background-image: linear-gradient(#22303f 1px, transparent 1px), linear-gradient(90deg, #22303f 1px, transparent 1px);
+  background-size: 32px 32px; background-position: -1px -1px; }
+.fine { height: 70px; margin: 18px 10px; background-color: #101820;
+  background-image: linear-gradient(to top, rgba(124,255,176,0.25) 2px, transparent 2px), linear-gradient(270deg, rgba(124,255,176,0.10) 3px, transparent 3px);
+  background-size: 50px 20px; background-position: 7px 3px; }
+.fig { font-size: 30px; font-weight: 700; color: #5cffb3; text-shadow: 0 0 12px rgba(92,255,179,0.35); margin: 14px 10px; }
+.word { font-size: 24px; letter-spacing: .2em; color: #00ffa3; text-shadow: 0 0 18px rgba(0,255,163,0.4), 0 0 40px rgba(0,255,163,0.4); margin: 14px 10px; }
+.drop2 { font-size: 18px; color: #fff; text-shadow: 2px 2px 0 #e5133c; margin: 14px 10px; }
+.soft { font-size: 16px; color: #e8eef5; text-shadow: 0 2px 6px #000; margin: 14px 10px; background: #2f81f7; padding: 8px; }
+.inh { text-shadow: 1px 1px 2px #f5c542; margin: 14px 10px; }
+.units span { display: inline-block; height: 6px; background: #5cffb3; margin: 2px 0; }
+.strut { font-size: 13px; line-height: 1.5; margin: 10px; }
+.strut .s { font-size: 10px; }
+.gset { display: grid; grid-template-columns: 1fr 1fr; height: 160px; gap: 6px; margin: 10px; }
+.gset > div { background: #16202c; }
+.fields { margin: 10px; }
+.fields .m { font-family: monospace; }
+.ord { display: flex; gap: 8px; margin: 10px; }
+.ord > div { background: #16202c; padding: 6px; }
+.ordg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px; }
+.ordg > div { background: #16202c; padding: 6px; }
+.ordg .foot { grid-column: 1 / -1; }
+.ac { display: flex; flex-wrap: wrap; gap: 6px; height: 150px; width: 120px; margin: 10px; background: #0c141c; align-items: center; }
+.ac > div { background: #16202c; padding: 4px; }
+.acc { align-content: center; }
+.strip { display: flex; overflow-x: auto; padding: 0 18px; scroll-snap-type: x proximity; width: 300px; margin: 10px; }
+.strip a { flex-shrink: 0; padding: 6px 18px; letter-spacing: 1.5px; scroll-snap-align: start; white-space: nowrap; }
+.bar { display: flex; align-items: center; height: 28px; margin: 30px 10px; background: #16202c; }
+.bar button { min-height: 44px; }
+.full { display: flex; justify-content: center; width: 200px; margin: 10px 60px; }
+.full > div { flex-shrink: 0; width: 120px; background: #16202c; }
+.pin input { font-size: 16px; }
+.dial { position: relative; width: 100px; height: 60px; margin: 10px; background: #0c141c; }
+.dial span { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); font-size: 10px; }
+.seg { line-height: 1.5; margin: 10px; }
+.seg button { min-height: 44px; }
+</style></head><body>
+<div class="tile"><h2>Command triage</h2>A tile with its corners drawn by its ::before and ::after.</div>
+<div class="tile row"><span class="h3-switch"></span> off <span class="h3-switch h3-on"></span> on</div>
+<div class="tile">
+  <p><span class="tab-label">Dashboard</span> and <a class="tab-link active" href="/x">Harbour</a></p>
+  <p class="named" data-label="Status">ready to sail</p>
+  <p class="chip">a box before the words</p>
+  <p class="old">the old single colon</p>
+  <p class="none">nothing generated</p>
+  <p class="gone">nothing shown</p>
+  <p class="check">done</p>
+</div>
+<div class="plaque">A plaque with its accent bar on the left.</div>
+<p><span class="wordmark">HOM3</span> on its plate.</p>
+<div class="glow">A card with a glow</div>
+<div class="drop">A card with a drop shadow, rounded</div>
+<div class="two">Two shadows, a spread and a hard one</div>
+<div class="clear">A clear box: its shadow shows only outside it</div>
+<div class="dash">Dashed all round</div>
+<div class="dot">Dotted top and bottom, thick dashed sides</div>
+<div class="inset">An inset shadow, darker to its foot</div>
+<div class="ring">An inner ring and an inner glow, rounded, with a drop shadow</div>
+<div class="vig">A card with a glow outside and a shade inside its edge</div>
+<div class="grid">A grid backdrop, as the app's pages have behind them</div>
+<div class="fine">Lines on the bottom and right of each tile</div>
+<div class="fig">$0.0000 glows</div>
+<div class="word">HOM3 in two glows</div>
+<div class="drop2">A hard red shadow down and right</div>
+<div class="soft">A soft dark shadow under light words on blue</div>
+<div class="inh">A shadow the <b>words inside</b> take from their box</div>
+<div class="units"><span style="width: 12ch"></span><br><span style="width: 9ex"></span><br><span style="width: 20vmin"></span><br><span style="width: 10vmax"></span><br><span style="width: 2cm"></span><br><span style="width: 18mm"></span><br><span style="width: 1in"></span><br><span style="width: 4pc"></span><br><span style="width: 30q"></span><br><span style="height: 2svh; width: 30px"></span><br><span class="m" style="width: 12ch; font-family: monospace"></span></div>
+<div class="strut"><b>A title</b><br><span class="s">small words alone on their lines take the block's whole line height, as a browser's line boxes stand on its strut</span></div>
+<div class="gset"><div>a</div><div>b</div><div>c</div></div>
+<div class="fields"><input> <input class="m" size="7"> <input size="3"><br><select><option>one</option><option>a longer option</option></select> <select class="m"><option>7 days</option></select></div>
+<div class="ord"><div style="order: 3">third</div><div style="order: 1">first</div><div>zero comes before both</div><div style="order: 2">second</div></div>
+<div class="ordg"><div style="order: 1">card one</div><div style="order: 2">card two</div><div class="foot">a row of its own, first: its order is 0</div><div style="order: 3">card three</div></div>
+<div class="ac"><div>one</div><div>two words</div><div>three</div></div>
+<div class="ac acc"><div>one</div><div>two words</div><div>three</div></div>
+<div class="strip"><a>ALPHA</a><a>BRAVO</a><a>CHARLIE</a><a>DELTA</a><a>ECHO</a></div>
+<div class="bar"><button>a</button><span>HOM3</span><button>b</button></div>
+<div class="full"><div>left</div><div>right</div></div>
+<div class="pin"><input type="password" style="font: 12px monospace; padding: 4px 8px"> <input type="number" min="0" max="1000" value="400"> <input type="number" min="-1.5" max="2.25" step="0.25"></div>
+<div class="dial"><span>N</span></div>
+<div class="seg"><button>Auto</button><button>On</button><button>Off</button></div>
+</body></html>

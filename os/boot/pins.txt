@@ -1,0 +1,5 @@
+# What boot/build.sh fetches: each source's commit, each file's SHA-256.
+v2026.07 ece349ade2973e220f524ce59e59711cc919263f
+rkbin f973f5335bcce3a0459c540e828874303505a5bf
+rk3588_bl31_v1.53.elf 4969a8d74dbcf09d40ad803244d29cdf2fbc08fee9243d60d5fb91c68d7e34a2
+rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.19.bin e109f3e283c86ad74b6574f5538b11750dea4cab7668175717aa2af7994c28ef

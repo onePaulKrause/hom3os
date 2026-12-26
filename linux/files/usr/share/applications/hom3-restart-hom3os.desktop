@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Restart to HOM3OS
+Comment=Restart the board into HOM3OS
+Exec=systemctl reboot
+Icon=system-reboot
+Terminal=false
+Categories=System;

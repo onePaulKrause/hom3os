@@ -1,0 +1,6 @@
+<html><body><main><h1>Ingest</h1>
+<form action="/api/upload" method="post" enctype="multipart/form-data"><label for="doc">Document</label><input type="file" id="doc" name="doc"><input type="hidden" name="kind" value="note"><button type="submit">Upload</button></form>
+<input type="file" id="lib-file" style="display:none" onchange="ingest(this)">
+<button onclick="document.getElementById('lib-file').click()">Ingest from USB</button>
+<script>async function ingest(input){ const fd = new FormData(); fd.append('file', input.files[0]); await fetch('/api/library/ingest', {method: 'POST', body: fd}); location.href = '/ingest?got=lib'; }</script>
+</main></body></html>

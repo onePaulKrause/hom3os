@@ -1,0 +1,217 @@
+{
+ "t": "screen",
+ "x": "Settings",
+ "c": [
+  {
+   "t": "text",
+   "x": "Change how HOM3 looks and behaves.",
+   "r": [
+    {
+     "x": "Change how "
+    },
+    {
+     "x": "HOM3",
+     "st": {
+      "fw": 700
+     }
+    },
+    {
+     "x": " looks and behaves."
+    }
+   ]
+  },
+  {
+   "t": "card",
+   "x": "Appearance",
+   "c": [
+    {
+     "t": "card",
+     "c": [
+      {
+       "t": "hidden",
+       "n": "csrf",
+       "v": "tok123",
+       "f": "f1"
+      },
+      {
+       "t": "field",
+       "x": "Callsign",
+       "n": "callsign",
+       "v": "HOM3",
+       "ph": "your callsign",
+       "f": "f1"
+      },
+      {
+       "t": "select",
+       "x": "Theme",
+       "n": "theme",
+       "v": "nautical",
+       "o": [
+        {
+         "v": "nautical",
+         "x": "Nautical"
+        },
+        {
+         "v": "gamer",
+         "x": "Gamer"
+        },
+        {
+         "v": "celestial",
+         "x": "Celestial"
+        }
+       ],
+       "f": "f1"
+      },
+      {
+       "t": "toggle",
+       "x": "Airgap",
+       "n": "airgap",
+       "on": true,
+       "val": "on",
+       "f": "f1"
+      },
+      {
+       "t": "card",
+       "c": [
+        {
+         "t": "select",
+         "x": "Lock after",
+         "n": "lock",
+         "v": "300",
+         "o": [
+          {
+           "v": "60",
+           "x": "1 min"
+          },
+          {
+           "v": "300",
+           "x": "5 min"
+          }
+         ],
+         "f": "f1"
+        }
+       ]
+      },
+      {
+       "t": "field",
+       "x": "New PIN",
+       "n": "pin",
+       "v": "",
+       "s": "secret",
+       "f": "f1"
+      },
+      {
+       "t": "button",
+       "x": "Save",
+       "submit": "f1",
+       "s": "primary"
+      }
+     ],
+     "form": {
+      "id": "f1",
+      "action": "/settings/appearance",
+      "method": "post",
+      "enc": "form"
+     }
+    }
+   ]
+  },
+  {
+   "t": "card",
+   "x": "Projects",
+   "c": [
+    {
+     "t": "table",
+     "c": [
+      {
+       "t": "tr",
+       "c": [
+        {
+         "t": "text",
+         "x": "Name"
+        },
+        {
+         "t": "text",
+         "x": "Status"
+        }
+       ],
+       "s": "head"
+      },
+      {
+       "t": "tr",
+       "c": [
+        {
+         "t": "text",
+         "x": "Deck"
+        },
+        {
+         "t": "text",
+         "x": "active"
+        }
+       ],
+       "go": "/projects/7"
+      },
+      {
+       "t": "tr",
+       "c": [
+        {
+         "t": "text",
+         "x": "Mesh"
+        },
+        {
+         "t": "text",
+         "x": "paused"
+        }
+       ],
+       "go": "/projects/9"
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "c": [
+      {
+       "t": "item",
+       "x": "Logbook",
+       "go": "/logbook"
+      },
+      {
+       "t": "item",
+       "x": "Plain item"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "button",
+   "x": "Seal vault",
+   "send": {
+    "action": "/api/vault/seal",
+    "method": "post",
+    "enc": "form",
+    "vals": {
+     "now": true
+    }
+   },
+   "confirm": "Seal the vault?"
+  },
+  {
+   "t": "button",
+   "x": "Run agent",
+   "s": "dim"
+  },
+  {
+   "t": "text",
+   "x": "External site",
+   "s": "muted"
+  },
+  {
+   "t": "img",
+   "x": "HOM3 logo",
+   "src": "/static/logo.png"
+  }
+ ],
+ "page": true,
+ "theme": "nautical"
+}

@@ -1,0 +1,4 @@
+// HOM3 Linux: after every package change, HOM3 named again
+// where Linux names itself (the base package of Armbian writes its own name
+// back into os-release when it is updated)
+DPkg::Post-Invoke { "if [ -x /usr/local/sbin/hom3-identity ]; then /usr/local/sbin/hom3-identity --quiet || true; fi"; };

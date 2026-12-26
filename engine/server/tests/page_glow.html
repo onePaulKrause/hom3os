@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Glow</title>
+<style>
+/* a page that draws on a 2D canvas the way the app's First Mate face does: glows (radial
+   gradients fading to nothing), see-through fills, the canvas cleared first so the page's own
+   background shows where nothing is drawn; and gradients along a line, between two circles,
+   under a transform and with a global alpha */
+body { margin: 8px; background: #0b0d12; color: #cfd6e4; font: 14px sans-serif; }
+h2 { margin: 0 0 8px; font-size: 16px; }
+#cv { display: block; width: 420px; max-width: 100%; background: #203050; }
+</style></head><body>
+<h2>2D canvas: glows</h2>
+<canvas id="cv" width="420" height="700"></canvas>
+<p id="said">drawing</p>
+<script>
+var cv = document.getElementById("cv"), cx = cv.getContext("2d");
+function face(tt) {
+  // (the app's avatar page, its idle state, at the moment tt)
+  var W = 420, H = 520, s = { glow: "#7a6fd0", pulse: 0.4, eye: "#9fe0ff" };
+  cx.clearRect(0, 0, cv.width, cv.height);
+  var cxx = W / 2, cyy = H * 0.46, fw = W * 0.34, fh = H * 0.34;
+  var pulse = 1 + Math.sin(tt * 2.2 * s.pulse) * 0.06 * s.pulse;
+  var g = cx.createRadialGradient(cxx, cyy, 10, cxx, cyy, fw * 1.6 * pulse);
+  g.addColorStop(0, s.glow); g.addColorStop(0.55, s.glow + "55"); g.addColorStop(1, "transparent");
+  cx.fillStyle = g;
+  cx.beginPath(); cx.ellipse(cxx, cyy, fw * pulse, fh * pulse, 0, 0, Math.PI * 2); cx.fill();
+  cx.fillStyle = "rgba(150,130,200,0.30)";
+  cx.beginPath(); cx.ellipse(cxx, cyy, fw, fh, 0, 0, Math.PI * 2); cx.fill();
+  var ey = cyy - fh * 0.12, ex = fw * 0.42, er = 8 + 4 * Math.abs(Math.sin(tt * 1.6 * s.pulse));
+  [-1, 1].forEach(function (dir) {
+    var eg = cx.createRadialGradient(cxx + dir * ex, ey, 1, cxx + dir * ex, ey, er * 2.2);
+    eg.addColorStop(0, s.eye); eg.addColorStop(0.4, s.eye + "aa"); eg.addColorStop(1, "transparent");
+    cx.fillStyle = eg; cx.beginPath(); cx.arc(cxx + dir * ex, ey, er * 2.2, 0, Math.PI * 2); cx.fill();
+    cx.fillStyle = s.eye; cx.beginPath(); cx.arc(cxx + dir * ex, ey, er * 0.5, 0, Math.PI * 2); cx.fill();
+  });
+  cx.fillStyle = "rgba(180,140,220,0.5)";
+  cx.beginPath(); cx.ellipse(cxx, cyy + fh * 0.45, fw * 0.4, 2, 0, 0, Math.PI * 2); cx.fill();
+}
+function bars() {
+  // along a line: red, green, blue across a bar
+  var l = cx.createLinearGradient(20, 0, 400, 0);
+  l.addColorStop(0, "#ff0000"); l.addColorStop(0.5, "#00ff00"); l.addColorStop(1, "#0000ff");
+  cx.fillStyle = l; cx.fillRect(20, 540, 380, 30);
+  // down a line, fading out: white to nothing over the page's blue
+  var v = cx.createLinearGradient(0, 580, 0, 620);
+  v.addColorStop(0, "rgba(255,255,255,1)"); v.addColorStop(1, "rgba(255,255,255,0)");
+  cx.fillStyle = v; cx.beginPath(); cx.rect(20, 580, 120, 40); cx.fill();
+  // between two circles that do not share a middle
+  var r = cx.createRadialGradient(205, 595, 4, 215, 600, 28);
+  r.addColorStop(0, "#ffffff"); r.addColorStop(0.5, "#ffcc00"); r.addColorStop(1, "#aa2200");
+  cx.fillStyle = r; cx.beginPath(); cx.arc(215, 600, 28, 0, Math.PI * 2); cx.fill();
+  // under a transform, half as solid: the gradient moves and grows with the shape
+  cx.save(); cx.translate(330, 600); cx.scale(2, 2); cx.globalAlpha = 0.5;
+  var t = cx.createLinearGradient(-15, 0, 15, 0);
+  t.addColorStop(0, "#000000"); t.addColorStop(1, "#ffffff");
+  cx.fillStyle = t; cx.fillRect(-15, -10, 30, 20);
+  cx.restore();
+  // a gradient with one colour only is that colour; a solid bar to finish
+  var one = cx.createLinearGradient(0, 0, 10, 0); one.addColorStop(0.3, "#00c8a0");
+  cx.fillStyle = one; cx.fillRect(20, 640, 180, 30);
+  cx.fillStyle = "#e04060"; cx.fillRect(220, 640, 180, 30);
+}
+face(0.5); bars();
+document.getElementById("said").textContent = "drawn";
+</script></body></html>

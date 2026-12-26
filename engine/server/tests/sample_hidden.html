@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Hidden</title>
+<style>
+body { margin: 0; background: #0b0f0e; color: #d8e8de; font-size: 15px; }
+main.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; padding: 16px; }
+.card { grid-column: span 12; border: 1px solid #2c4a3a; padding: 12px; }
+.drop { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: #3564b4; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #18222a; padding: 8px; }
+.shown[hidden] { display: block; }
+dialog.styled { width: 300px; background: #18222a; color: #d8e8de; border: 1px solid #33ff66; padding: 12px; }
+.center { position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: auto; background: #2c4a3a; padding: 6px; }
+.stage { position: relative; height: 120px; background: #121a17; }
+.room { position: relative; height: 90px; background: #0e1512; }
+.wall { position: absolute; top: 0; bottom: 0; left: 0; width: 200px; background: #2c4a3a; transform: rotateY(90deg); }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: #3564b4; transform: rotateX(-0.25turn) translateZ(10px); }
+.tilt { transform: rotateX(8deg); background: #18222a; padding: 4px; }
+</style></head>
+<body>
+<main class="grid">
+<div hidden><section class="appearance"><fieldset><p>HEADER TABS FOR CYBER: a staging area that is not shown.</p></fieldset></section></div>
+<section class="card"><h3>Appearance</h3><p>The house theme, home wide.</p>
+<details><summary>Agent budgets</summary><div><p>caps apply to agents and multi-agent runs</p></div></details>
+<details open><summary>Open section</summary><p>An open section shows its body.</p></details></section>
+<section class="card"><p>Filler one.</p><p>Filler two.</p><p>Filler three.</p><p>Filler four.</p><p>Filler five.</p><p>Filler six.</p><p>Filler seven.</p><p>Filler eight.</p><p>Filler nine.</p><p>Filler ten.</p><p>Filler eleven.</p><p>Filler twelve.</p><p>Filler thirteen.</p><p>Filler fourteen.</p><p>Filler fifteen.</p><p>Filler sixteen.</p><p>Filler seventeen.</p><p>Filler eighteen.</p><p>Filler nineteen.</p><p>Filler twenty.</p></section>
+<section class="card"><div class="room"><div class="wall">wall</div><div class="floor">floor</div><p class="tilt">A page inside a 3D room: its walls and floor are not drawn, a slight tilt is.</p></div></section>
+<section class="card"><div class="stage"><div class="center">centred by auto margins</div></div><p class="shown" hidden>Shown: the page's own rule outranks the hidden mark.</p><div popover>a popover not asked for</div></section>
+</main>
+<div class="drop" hidden>DROP TO INGEST</div>
+<div class="sheet" hidden>0 selected</div>
+<dialog><h2>Ingest Artifact</h2><p>closed: not shown</p></dialog>
+<dialog class="styled" open><h2>Run detail</h2><p>An open dialog sits in the middle of the screen.</p></dialog>
+</body></html>

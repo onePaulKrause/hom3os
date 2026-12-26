@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type</title>
+<style>
+/* text as the app writes it: its faces (Space Grotesk, JetBrains Mono, a serif), italics, the
+   spaced capitals of its labels, links and the lines drawn with text, the font shorthand */
+body { margin: 8px; background: #0e1116; color: #d8dee6; font-family: 'Space Grotesk', sans-serif; font-size: 13px; }
+h2 { font-size: 13px; margin: 14px 0 4px; color: #9fb3c8; }
+.ib { display: inline-block; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.serif { font-family: 'Georgia', 'Iowan Old Style', serif; }
+.label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #e6c84a; }
+.em1 { letter-spacing: .1em; }
+.neg { letter-spacing: -0.5px; font-size: 20px; }
+.it { font-style: italic; }
+.u { text-decoration: underline; }
+.lt { text-decoration: line-through; color: #e0605a; }
+.ov { text-decoration: overline; }
+.uc { text-decoration: underline #4ec27a; }
+.ucol { text-decoration-line: underline; text-decoration-color: #e6c84a; }
+.short { font: italic bold 14px/1.4 'JetBrains Mono', monospace; }
+a { color: #6cb4ff; }
+a.plain { text-decoration: none; }
+.card { border: 1px solid #333; padding: 6px; margin: 4px 0; }
+.cut { width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid #333; padding: 4px; }
+</style>
+</head>
+<body>
+<h2>families</h2>
+<div class="card" id="c1">
+  <span class="ib" id="s1">Sans text 0123</span>
+  <span class="ib mono" id="m1">mono text 0123</span>
+  <span class="ib mono" id="m2"><b>mono bold 0123</b></span>
+  <span class="ib serif" id="r1">Serif text 0123</span>
+  <span class="ib serif" id="r2"><strong>Serif bold</strong></span>
+  <code class="ib" id="k1">code()</code> <kbd class="ib" id="k2">Ctrl+K</kbd>
+</div>
+<pre id="p1">pre: monospace</pre>
+<h2>italic</h2>
+<div class="card" id="c2">
+  <span class="ib it" id="i1">Italic words</span>
+  <em class="ib" id="i2">emphasis</em>
+  <i class="ib" id="i3"><b>bold italic</b></i>
+  <span class="ib mono it" id="i4">mono italic</span>
+</div>
+<h2>letter-spacing</h2>
+<div class="card" id="c3">
+  <span class="ib label" id="l1">vault status</span>
+  <span class="ib label" id="l2">Last seen 2026</span>
+  <span class="ib em1" id="l3">spaced by .1em</span>
+  <span class="ib neg" id="l4">Tight heading</span>
+  <span class="ib" style="letter-spacing:2px" id="l5">two px</span>
+</div>
+<p class="em1" id="lp">A paragraph with letter-spacing that wraps across several lines in the card, as long labels do when the panel is narrow.</p>
+<h2>lines</h2>
+<div class="card" id="c4">
+  <a href="/x" id="a1">a link</a> · <a href="/y" class="plain" id="a2">no underline</a> ·
+  <u id="u1">under</u> · <s id="s2">gone</s> · <del>deleted</del> · <span class="ov" id="o1">over</span>
+  <p class="u" id="up">An underlined paragraph with <b>bold</b> and <span style="color:#e0605a">red words</span> inside it.</p>
+  <p class="uc" id="ucp">A green underline under every word</p>
+  <p class="ucol" id="ucolp">A yellow underline set by its longhands</p>
+  <p class="u" id="nb">Underlined text with <span class="ib" id="ibx">an inline block</span> that keeps none.</p>
+  <p class="lt" id="ltp">Struck through, in red</p>
+</div>
+<h2>cut short</h2>
+<div class="cut" id="e1">A name far too long for its narrow box</div>
+<div class="cut" id="e2">Short</div>
+<div class="cut" id="e3"><b>Bold</b> and then a long tail of words</div>
+<h2>shorthand and controls</h2>
+<div class="card mono" id="c5">
+  <span class="ib short" id="sh1">font: italic bold 14px</span>
+  <button id="b1">browser font</button>
+  <button id="b2" style="font-family: inherit">inherited</button>
+  <select id="sel1" style="font-family: inherit"><option>1M</option><option selected>30D</option></select>
+  <input id="in1" value="a mono field" style="font-family: inherit; width: 120px">
+  <input id="in2" type="submit" value="Send">
+</div>
+</body>
+</html>

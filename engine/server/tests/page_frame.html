@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Frames</title>
+<style>
+  body { margin: 0; background: #101418; color: #d8e0e4; font: 15px sans-serif; }
+  .card { margin: 8px 16px; padding: 10px; border: 1px solid #2a3a44; background: #141c22; }
+  #open { margin: 8px 16px; padding: 8px 18px; background: #14b8a6; color: #04110f; border: none; font-weight: 700; }
+  #inline { width: 100%; height: 150px; border: 0; display: block; }
+  #outside { margin: 8px 16px; width: 240px; }
+</style></head>
+<body>
+<div class="card" id="state">page around the frames</div>
+<button id="open">Open panel</button>
+<div class="card">A frame in the page's flow:</div>
+<div style="margin: 0 16px"><iframe id="inline" src="/__t/page_framed.html?n=1"></iframe></div>
+<div class="card">A frame from another site (never shown):</div>
+<iframe id="away" src="https://example.com/" style="width: 200px; height: 40px; border: 0"></iframe>
+<input id="outside" placeholder="a field of the page around">
+<div id="log"></div>
+<script>
+  // the First Mate panel as the app makes it (app/static/uiux.js toggleLitePanel): a corner
+  // panel pinned to the screen, a column with a title strip and the frame taking the rest
+  document.getElementById("open").addEventListener("click", function () {
+    var p = document.getElementById("panel");
+    if (p) { p.remove(); return; }
+    p = document.createElement("div");
+    p.id = "panel";
+    p.style.cssText = "position:fixed;right:24px;bottom:64px;width:340px;height:420px;z-index:900;" +
+      "background:#0a0f0d;border:1px solid #2e4d3c;border-radius:8px;display:flex;flex-direction:column;overflow:hidden;";
+    p.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 10px;' +
+      'border-bottom:1px solid #2e4d3c;font-size:11px;color:#9fc7b0;"><span>PANEL</span>' +
+      '<button id="panel-close" style="padding:1px 8px;font-size:10px;">close</button></div>' +
+      '<iframe src="/__t/page_framed.html?n=2&low=1" style="flex:1;border:0;width:100%;background:#000;"></iframe>';
+    document.body.appendChild(p);
+    document.getElementById("panel-close").addEventListener("click", function () { p.remove(); });
+  });
+  var log = document.getElementById("log"), html = "";
+  for (var i = 0; i < 60; i++) html += "<div class='card'>row " + i + " under the panel</div>";
+  log.innerHTML = html;
+</script>
+</body></html>

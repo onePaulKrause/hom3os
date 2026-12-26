@@ -1,0 +1,22 @@
+[package]
+name = "hom3nfe"
+version = "0.2.0"
+edition = "2021"
+description = "The HOM3OS engine: the HOM3 app's pages drawn natively, and HOM3's own web window. Rust standard library only."
+publish = false
+
+[lib]
+name = "hom3nfe"
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[[bin]]
+name = "hom3nfe"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+panic = "unwind"
+debug = false

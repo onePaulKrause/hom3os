@@ -1,0 +1,12 @@
+ctx 96 64 1 1 0 0 0 0 2
+cc 0 0 0 1
+cl 16384
+ss 2 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec3%20aP%3B%20out%20float%20vS%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP.xy%2C0.0%2C1.0)%3B%20gl_PointSize%3DaP.z%3B%20vS%3DaP.z%3B%20%7D
+ss 3 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20float%20vS%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3Dvec4(gl_PointCoord%2C%20vS%2F32.0%2C%201.0)%3B%20%7D
+lp 1 2 3 1 aP 0
+up 1
+bd 4 34962 35044 cdcc4cbf9a9919bf0000803f9a9919bff6281cbf00000040cdccccbe3d0a17bf00004040cdcc4cbe9a9919bf00009040cdcccc3dcdcc0cbf0000e0400000003f000000bfcdcc4441000000bf9a99993e0000c841cdcccc3e3333b33e00008041ec51783f6666663f0000a041000080bf0000000000001041
+ea 0 1
+vp 0 4 3 5126 0 0 0 0
+da 0 0 10 1
+pr

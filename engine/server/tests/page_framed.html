@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Framed</title>
+<style>
+  html, body { margin: 0; background: #2050a0; color: #ffffff; font: 14px sans-serif; }
+  #face { width: 120px; height: 60px; display: block; }
+  #row { margin: 4px 8px; }
+  #pin { width: 90px; }
+  #said, #who, #keys { margin: 4px 8px; }
+</style></head>
+<body>
+<canvas id="face" width="120" height="60"></canvas>
+<div id="who">framed page</div>
+<div id="spacer"></div>
+<div id="row"><input id="pin" type="password" placeholder="PIN"> <button id="go">unlock</button></div>
+<div id="said">nothing yet</div>
+<div id="keys">spaces 0</div>
+<script>
+  // a page shown in a frame of another (the First Mate face's way): its own scripts, its own
+  // canvas drawing every frame (top left: yellow, a red square moving across its middle), a
+  // field that takes typing, a button, the keys while it has them
+  var q = new URLSearchParams(location.search), n = q.get("n") || "?";
+  // low=1: the field far down the frame (a corner panel's PIN, where the keyboard comes up)
+  if (q.get("low")) document.getElementById("spacer").style.height = "200px";
+  document.getElementById("who").textContent = "framed page " + n + " at " + window.innerWidth + " wide";
+  var cv = document.getElementById("face"), cx = cv.getContext("2d"), t = 0;
+  function frame() {
+    t++;
+    cx.fillStyle = "#f0c020"; cx.fillRect(0, 0, 120, 60);
+    cx.fillStyle = "#c02060"; cx.fillRect((t * 2) % 100, 20, 20, 20);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  var said = document.getElementById("said"), spaces = 0;
+  function unlock() { said.textContent = "unlocked with " + document.getElementById("pin").value.length + " digits"; }
+  document.getElementById("go").addEventListener("click", unlock);
+  document.getElementById("pin").addEventListener("keydown", function (e) { if (e.key === "Enter") unlock(); });
+  window.addEventListener("keydown", function (e) {
+    var tg = e.target && e.target.tagName;
+    if (e.key === " " && tg !== "INPUT") { spaces++; document.getElementById("keys").textContent = "spaces " + spaces + " in frame " + n; }
+  });
+</script>
+</body></html>

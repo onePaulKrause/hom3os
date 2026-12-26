@@ -1,0 +1,8 @@
+#!/bin/sh
+# CPython's configure asks the compiler for its multiarch name; the Ubuntu
+# cross-gcc says aarch64-linux-gnu while the platform is aarch64-linux-musl.
+# Answer with the musl triplet, pass everything else to musl-gcc.
+for a in "$@"; do
+  [ "$a" = "--print-multiarch" ] && { echo aarch64-linux-musl; exit 0; }
+done
+REALGCC=aarch64-linux-gnu-gcc exec "$HOME/musl-aarch64/bin/musl-gcc" "$@"

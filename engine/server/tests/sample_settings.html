@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><title>Settings · HOM3</title><style>.x{}</style><script>var a=1;</script></head>
+<body data-theme="nautical"><header class="topbar"><a href="/">HOM3</a> <span class="ticker">BTC 67,000</span></header>
+<nav class="tabs"><a href="/">Home</a><a href="/settings">Settings</a></nav>
+<main>
+ <h1>Settings</h1>
+ <p>Change how <strong>HOM3</strong> looks and behaves.</p>
+ <section class="card"><h2>Appearance</h2>
+  <form method="post" action="/settings/appearance">
+   <input type="hidden" name="csrf" value="tok123">
+   <label for="cs">Callsign</label><input id="cs" name="callsign" value="HOM3" placeholder="your callsign">
+   <label>Theme <select name="theme"><option value="nautical" selected>Nautical</option><option value="gamer">Gamer</option><option value="celestial">Celestial</option></select></label>
+   <label><input type="checkbox" name="airgap" checked> Airgap</label>
+   <fieldset><legend>Lock after</legend>
+    <label><input type="radio" name="lock" value="60"> 1 min</label>
+    <label><input type="radio" name="lock" value="300" checked> 5 min</label></fieldset>
+   <label for="pw">New PIN</label><input id="pw" type="password" name="pin">
+   <button type="submit">Save</button>
+  </form>
+ </section>
+ <section class="card"><h2>Projects</h2>
+  <table><tr><th>Name</th><th>Status</th></tr>
+   <tr><td><a href="/projects/7">Deck</a></td><td>active</td></tr>
+   <tr><td><a href="/projects/9">Mesh</a></td><td>paused</td></tr></table>
+  <ul><li><a href="/logbook">Logbook</a></li><li>Plain item</li></ul>
+ </section>
+ <button hx-post="/api/vault/seal" hx-vals='{"now": true}' hx-confirm="Seal the vault?">Seal vault</button>
+ <button onclick="openModal()">Run agent</button>
+ <a href="https://example.com">External site</a>
+ <div class="modal" id="runModal"><form action="/runs"><input name="q"><button>Go</button></form></div>
+ <div style="display:none">Hidden secret 42</div>
+ <img src="/static/logo.png" alt="HOM3 logo">
+</main>
+<footer>v0x</footer><script>htmx.process(document.body)</script></body></html>

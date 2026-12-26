@@ -1,0 +1,23 @@
+# One file per board. tools/boards.py builds the tables in BOARDS.md and README.md from these files.
+name = "Forlinx OK3588-C"
+chip = "RK3588"
+status = "tested"
+kept_by = "HOM3"
+place = 2
+ram_tested = ["8 GB"]
+
+[works]
+card         = { state = "yes", seen = 2026-12-24 }
+serial       = { state = "yes", seen = 2026-12-24, note = "115,200 baud, on the board's own USB port marked Debug" }
+panel        = { state = "no" }
+hdmi         = { state = "yes", seen = 2026-12-24 }
+mouse        = { state = "yes", seen = 2026-12-08 }
+keyboard     = { state = "yes", seen = 2026-11-18 }
+sound        = { state = "no" }
+app          = { state = "yes", seen = 2026-12-24 }
+linux_window = { state = "yes", seen = 2026-12-08 }
+linux_full   = { state = "yes", seen = 2026-12-24 }
+storage      = { state = "partly", seen = 2026-12-24, note = "The module's 64 GB eMMC: HOM3OS can be installed on it and starts from it. No NVMe" }
+network      = { state = "no" }
+wifi_bt      = { state = "planned" }
+mesh         = { state = "planned" }

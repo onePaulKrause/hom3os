@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Sizes by content</title><style>
+/* boxes as wide as what is in them, flexible rows, inline boxes, blocks inside inline elements:
+   their places and widths as Chromium lays them out are in fixtures/fit.txt (tools/fitcheck.py) */
+body{margin:0;font:14px "DejaVu Sans",sans-serif;color:#eee;background:#111}
+button,input{font:14px "DejaVu Sans"}
+.case{margin:0 0 6px;border-top:1px solid #444}
+ul{margin:0;padding:0;list-style:none}
+.f{display:flex;gap:10px;margin-bottom:8px;background:#222}.w{flex-wrap:wrap;gap:4px}
+.x{flex:1;min-width:0;background:#333}.a{flex:none;background:#444}.ib{display:inline-block;background:#355}
+.bar{height:6px;background:#555}.bar i{display:block;height:100%;width:60%;background:#5cffb3}
+.p{position:relative;height:60px;margin-bottom:8px;background:#222}.ab{position:absolute;left:10px;top:5px;background:#446}
+.b{background:#335}.c{background:#533}.d{background:#353}.s{margin-bottom:8px;background:#222}
+.cur{color:#5cffb3;border:2px solid #333}.cur.on{border-color:currentColor}
+</style></head><body>
+<!-- fit -->
+<div class="f" id="fit_r1"><div class="x" id="fit_r1x">words of the row</div><div class="a" id="fit_r1a"><button id="fit_r1b">Stop</button><div class="bar" id="fit_r1c"><i id="fit_r1i"></i></div></div></div>
+<div class="f" id="fit_r2"><div class="x" id="fit_r2x">words</div><div class="a" id="fit_r2a"><div id="fit_r2b" style="width:50%">half of it</div></div></div>
+<div class="f" id="fit_r3"><div class="x" id="fit_r3x">words</div><div class="a" id="fit_r3a"><div id="fit_r3b" style="min-width:100%">at least all</div></div></div>
+<div class="f" id="fit_r4"><div class="x" id="fit_r4x">words</div><div class="a" id="fit_r4a"><div id="fit_r4b" style="width:calc(100% - 20px)">less twenty</div></div></div>
+<div><div class="ib" id="fit_i1"><div id="fit_i1a" style="max-width:120px">a long line of words that is cut to its widest size</div></div></div>
+<div style="margin-top:8px"><div class="ib" id="fit_i2"><div id="fit_i2a" style="width:100%;background:#663">as wide as it is</div><div id="fit_i2b">the longer of these two lines</div></div></div>
+<div class="p" style="margin-top:8px"><div class="ab" id="fit_ab1"><div id="fit_ab1a" style="width:100%">all of a placed box</div></div></div>
+<div class="p"><div class="ab" id="fit_ab2"><div id="fit_ab2a" style="max-width:150px">a placed box whose words may not go on for ever and ever</div></div></div>
+<div class="f" id="fit_r5"><div id="fit_r5a" style="max-width:150px;background:#335">an item that may not be wider than this</div><div id="fit_r5b" style="background:#533">next</div></div>
+<div class="f" id="fit_r6"><div id="fit_r6a" style="flex:1;max-width:150px;background:#335">grows to its most</div><div id="fit_r6b" style="flex:1;background:#533">takes the rest</div></div>
+<div class="f" id="fit_r7"><div id="fit_r7a" style="width:50%;background:#335">half</div><div id="fit_r7b" style="background:#533">next</div></div>
+<div class="f" id="fit_r8"><div class="a" id="fit_r8a"><div class="f" id="fit_r8b" style="margin:0"><div id="fit_r8c" style="width:30%">nested percent</div><div id="fit_r8d">beside</div></div></div><div class="x" id="fit_r8x">rest</div></div>
+<!-- fit2 -->
+<div class="f" id="fit2_s1" style="width:300px"><div class="b" id="fit2_s1a" style="width:300px">a</div><div class="c" id="fit2_s1b" style="width:300px">b</div></div>
+<div class="f" id="fit2_s2" style="width:300px"><div class="b" id="fit2_s2a" style="width:300px">unbreakable</div><div class="c" id="fit2_s2b" style="width:600px">b</div></div>
+<div class="f" id="fit2_s3"><div class="b" id="fit2_s3a" style="flex:1;max-width:100px">one</div><div class="c" id="fit2_s3b" style="flex:2;max-width:200px">two</div><div class="d" id="fit2_s3c" style="flex:1">three</div></div>
+<div class="f" id="fit2_s4"><div class="b" id="fit2_s4a" style="flex:1;min-width:300px">least</div><div class="c" id="fit2_s4b" style="flex:1;max-width:120px">most</div><div class="d" id="fit2_s4c" style="flex:1">three</div></div>
+<div class="f" id="fit2_s5"><div class="b" id="fit2_s5a" style="flex-grow:.25">a quarter</div><div class="c" id="fit2_s5b" style="flex-grow:.25">another</div></div>
+<div class="f" id="fit2_s6" style="width:300px"><div class="b" id="fit2_s6a" style="width:300px;flex-shrink:.5">half of it</div></div>
+<div class="f" id="fit2_s7" style="width:200px"><div class="b" id="fit2_s7a" style="flex:0 0 auto;width:300px;max-width:150px">kept</div><div class="c" id="fit2_s7b" style="width:300px;max-width:140px">shrinks</div></div>
+<div class="f" id="fit2_s8" style="flex-wrap:wrap"><div class="b" id="fit2_s8a" style="flex:1 1 200px;max-width:220px">card one</div><div class="c" id="fit2_s8b" style="flex:1 1 200px;max-width:220px">card two</div><div class="d" id="fit2_s8c" style="flex:1 1 200px;max-width:220px">card three</div></div>
+<div class="f" id="fit2_s9"><div class="b" id="fit2_s9a" style="max-width:50%">an item that may take half of its row, whatever it holds, and not a pixel more than that</div><div class="c" id="fit2_s9b">next</div></div>
+<div class="f" id="fit2_t1" style="justify-content:center"><div class="b" id="fit2_t1a" style="width:100%;max-width:260px">a column in the middle</div></div>
+<div class="f" id="fit2_t2" style="justify-content:space-between"><div class="b" id="fit2_t2a" style="flex:1;max-width:200px">left</div><div class="c" id="fit2_t2b">right</div></div>
+<div class="f" id="fit2_t3" style="width:200px"><div class="b" id="fit2_t3a" style="flex:1;max-width:40px">unbreakable</div><div class="c" id="fit2_t3b">next</div></div>
+<div class="f" id="fit2_t4"><div class="b" id="fit2_t4a"><div id="fit2_t4b" style="min-width:200px">nested least</div></div><div class="c" id="fit2_t4c" style="flex:1">rest</div></div>
+<div class="f" id="fit2_t5" style="width:200px"><div class="b" id="fit2_t5a"><div id="fit2_t5b" style="min-width:150px">least</div></div><div class="c" id="fit2_t5c">words that wrap here</div></div>
+<div class="f" id="fit2_t7"><div class="b" id="fit2_t7a" style="flex:none"><input id="fit2_t7b" style="width:100%;box-sizing:border-box"></div><div class="c" id="fit2_t7c" style="flex:1">rest</div></div>
+<!-- inl -->
+<div class="s" id="inl_a1"><a id="inl_a1a"><div id="inl_a1b">one block</div><div id="inl_a1c">two blocks</div></a></div>
+<div class="s" id="inl_a2"><ul id="inl_a2u"><li id="inl_a2a" style="display:inline-block;padding:0 8px">Home</li><li id="inl_a2b" style="display:inline-block;padding:0 8px">Games</li><li id="inl_a2c" style="display:inline-block;padding:0 8px">About</li></ul></div>
+<div class="s" id="inl_a3"><ul id="inl_a3u"><li id="inl_a3a" style="display:inline">Home </li><li id="inl_a3b" style="display:inline">Games </li><li id="inl_a3c" style="display:inline">About</li></ul></div>
+<div class="s" id="inl_a4"><form id="inl_a4f" style="display:inline"><button id="inl_a4a">Stop</button></form><form id="inl_a4g" style="display:inline"><button id="inl_a4b">Remove</button></form> after</div>
+<div class="s" id="inl_a5"><span id="inl_a5s">before <div id="inl_a5a">a block in it</div> after</span></div>
+<div class="s" id="inl_a6"><div id="inl_a6a" style="display:inline">words</div> <div id="inl_a6b" style="display:inline">more words</div></div>
+<div class="s" id="inl_a7"><div id="inl_a7a" style="display:inline-flex;gap:6px;background:#335"><b>1</b><b>2</b></div> <div id="inl_a7b" style="display:inline-flex;background:#533">three</div></div>
+<div class="s" id="inl_a8"><form id="inl_a8f" style="display:inline"><div id="inl_a8a">block inside</div><button id="inl_a8b">Go</button></form></div>
+<div class="s" id="inl_a9"><div id="inl_a9a" style="display:inline-block;width:49%;background:#335">half</div><div id="inl_a9b" style="display:inline-block;width:49%;background:#533">half</div></div>
+<div class="s" id="inl_b1"><a id="inl_b1a" style="background:#335"><p id="inl_b1b" style="margin:4px 0">A card</p>with words after</a></div>
+<div class="s" id="inl_b2">text <div id="inl_b2a" style="display:inline-block;background:#335"><p id="inl_b2b" style="margin:0">block one</p><p id="inl_b2c" style="margin:0">two</p></div> goes on</div>
+<div class="s" id="inl_b3" style="text-align:center"><div id="inl_b3a" style="display:inline-block;background:#335">in the middle</div></div>
+<!-- wrap -->
+<div class="f w" id="wrap_a" style="width:min-content"><div id="wrap_a1" style="border:1px solid #777;flex:1">another</div><div id="wrap_a2" style="width:160px;padding:0 13px;flex:0 0 80px">play now x two words</div></div>
+<div class="f w" id="wrap_b" style="width:min-content"><div id="wrap_b1" style="border:1px solid #777">another</div><div id="wrap_b2" style="width:160px;padding:0 13px;flex:0 0 80px">play now x two words</div></div>
+<div class="f w" id="wrap_c" style="width:min-content"><div id="wrap_c1" style="border:1px solid #777;flex:1">another</div><div id="wrap_c2" style="width:80px;padding:0 13px">play now x two words</div></div>
+<div class="f w" id="wrap_d" style="width:max-content"><div id="wrap_d1" style="border:1px solid #777;flex:1">another</div><div id="wrap_d2" style="width:160px;padding:0 13px;flex:0 0 80px">play now x two words</div></div>
+<div style="display:flex;width:60px" id="wrap_e"><div class="f w" id="wrap_e0" style="flex-shrink:.5"><div id="wrap_e1" style="border:1px solid #777;flex:1">another</div><div id="wrap_e2" style="width:160px;padding:0 13px;flex:0 0 80px">play now x two words</div></div><div id="wrap_e3" style="width:90px">store words</div></div>
+<div style="display:flex;width:60px" id="wrap_g"><div class="f w" id="wrap_g0" style="flex-shrink:.5"><div id="wrap_g1" style="border:1px solid #777;flex:1">another</div><div id="wrap_g2" style="width:160px;padding:0 13px;flex:0 0 80px">play now x two words</div></div><div id="wrap_g3" style="min-width:220px">store words</div></div>
+<div style="display:flex;width:60px" id="wrap_h"><div class="f w" id="wrap_h0"><div id="wrap_h1" style="border:1px solid #777;flex:1">another</div><div id="wrap_h2" style="width:160px;padding:0 13px;flex:0 0 80px">play now x two words</div></div><div id="wrap_h3" style="min-width:220px">store words</div></div>
+<div class="s"><span id="cur1" class="cur on">its own colour</span> <div id="cur2" class="cur" style="display:inline-block;border-color:currentColor;background:currentColor">all</div></div>
+</body></html>

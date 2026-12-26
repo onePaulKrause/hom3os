@@ -1,0 +1,10 @@
+[Unit]
+Description=HOM3: the panel backlight on at boot (never left at 0)
+After=systemd-backlight@backlight:backlight.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/hom3-panel-backlight
+
+[Install]
+WantedBy=multi-user.target

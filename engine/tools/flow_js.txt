@@ -1,0 +1,294 @@
+# page scripts through the engine (tools/pagecheck.py own): the repository's own test page served as the
+# board serves a page of the app (server/tests/page_geom.html)
+# measuring, a log scrolled to its end, a strip brought into view, a ResizeObserver, a page that
+# measured before it was laid out, the clipboard, a promise nobody caught
+go /__t/page_geom.html
+wait 100
+shot geom0
+wait 50
+shot geom0b
+wait 50
+expect ro: 200x80
+expect early: at 60 of 60
+# the window's height is the part of the screen the page is shown in (under the engine's bar)
+expect view 615x917
+expect resize: 1 box 200 was 0
+tap measure
+wait 50
+expect rect 40,20 200x80 off 200x80 at 40 load 0 vw 615 el true
+tap to end
+wait 50
+shot geom1
+wait 50
+expect scrolled to 90 of 90
+tap add line
+wait 50
+shot geom2
+wait 50
+expect scrolled to 120 of 120
+tap show five
+wait 50
+shot geom3
+wait 50
+expect strip at 300 of 300
+tap copy
+wait 50
+expect copied
+clip HOM3 copied this
+tap reject
+wait 80
+expect unhandled: cannot read property
+shot geom4
+# a page that polls: the log says each address once while the page is shown (pagecheck.py reads it)
+tap poll
+wait 80
+expect polled 6 round 1: 200 200 200 200 200 404
+tap poll
+wait 80
+expect polled 6 round 2: 200 200 200 200 200 404
+# a drag the page takes for itself (pointer events), paste into a field, the page scrolled by a script
+go /__t/page_geom.html
+wait 100
+shot drag0
+wait 50
+press 60 560
+wait 20
+expect ptr: down touch handle true
+move 100 560
+wait 20
+move 160 562
+wait 20
+expect ptr: move 2 dx 77
+release 160 562
+wait 20
+expect ptr: up after 2 dx 77
+scroll_gt -1
+shot drag1
+tap copy
+wait 50
+clip HOM3 copied this
+tap pastebox
+wait 50
+hwkey paste
+wait 50
+shot paste
+expect field has 16: siht deipoc 3MOH
+hwkey copy
+expect_toast Copied.
+clip HOM3 copied this
+tap page to foot
+wait 50
+shot foot0
+wait 50
+shot foot1
+scroll_gt 400
+tap page to top
+wait 50
+shot top0
+wait 50
+expect page: at 0 of
+# numbers and dates as a browser writes them in en-US (QuickJS has no Intl of its own)
+go /__t/page_intl.html
+wait 50
+expect vault $1,234,567
+expect pnl -$3,210.50
+expect score 98,765 share 46%
+expect at 11/13/2026, 8:05:07 PM
+expect day Friday, Nov 13
+expect time 08:05 PM zone string
+shot intl
+# a table a script builds from data (the app's research table): drawn as a table, its rows tappable
+go /__t/page_tables.html
+wait 80
+shot tables0
+wait 50
+expect Ethereum
+expect $3,410.12
+expect -0.56%
+expect rows 4 row1 true cells side by side true row as tall as cell true
+tap 2 ETH Ethereum $3,410.12 -0.56% $410.0B
+wait 50
+expect picked: ETH
+# a page that draws in 3D (WebGL 2, drawn by the engine): the canvas takes its size from its box,
+# its picture is in the page (the gold disc), and what the page lays over the canvas is drawn
+# over it: a see-through box (half white over the gold) and a solid one (the red stripe)
+go /__t/page_gl.html
+game_frames_gt 30
+expect size set
+game_pixel 0.46 0.58 f2bf4d 6
+game_pixel 0.58 0.60 f8dfa6 6
+game_pixel 0.027 0.062 ff3355 4
+shot gl
+# a page that draws on a 2D canvas as the app's First Mate face does, once, as the page loads
+# (before its first layout): the drawing is kept and shown; where the canvas was cleared the
+# page's own background shows; glows and gradients are a browser's (the colours are Chromium's)
+go /__t/page_glow.html
+expect drawn
+game_frames_gt 0
+game_pixel 0.03 0.02 203050 4
+game_pixel 0.5 0.34 8274cd 6
+game_pixel 0.5 0.13 505185 8
+game_pixel 0.5 0.793 00fe00 6
+game_pixel 0.19 0.88 384763 8
+game_pixel 0.512 0.857 ffeb9f 8
+game_pixel 0.786 0.857 505868 6
+game_pixel 0.26 0.936 00c8a0 4
+shot glow
+# a lock laid over a canvas that draws every frame (the First Mate's face): its field takes a
+# tap and the keyboard's keys, Enter in it unlocks, its button takes a tap; with no field
+# holding the keyboard, keys go to the page's own key handler
+go /__t/page_lock.html
+game_frames_gt 3
+expect status: locked
+tap pin
+hwkey 2
+hwkey 4
+hwkey 6
+hwkey 8
+hwkey enter
+wait 50
+expect status: unlocked with 2468
+go /__t/page_lock.html
+game_frames_gt 3
+tap pin
+hwkey 1
+hwkey 3
+tap Unlock
+wait 50
+expect status: unlocked with 13
+hwkey right
+wait 50
+expect status: key ArrowRight
+shot lock
+# a game as the app's are (Lastlight): a key held moves, the canvas takes a finger or the mouse
+# (where on it, as the page measures it), the button under it strikes, Space strikes; the page
+# around it changes every frame over a long page, laid out beside the frames
+go /__t/page_play.html
+game_frames_gt 60
+# a key let go before the page drew a frame (a quick tap on a slow board) still moves it: the
+# page sees the key held for a frame at least (95 lost the tap: x stayed 0)
+expect x 0 /
+hwkey left
+hwkeyup left
+wait 100
+expect_not x 0 /
+hwkey right
+game_frames_gt 80
+expect key ArrowRight
+expect_not x 0 /
+hwkeyup right
+canvas press 0.25 0.5
+wait 50
+expect pointer down at 25%
+canvas release 0.25 0.5
+wait 50
+expect pointer up
+tap STRIKE
+wait 50
+expect strikes 1
+hwkey space
+wait 50
+expect strikes 2
+shot play
+# back to a page whose loader added its parts as it ran: shown at once as it was, its scripts
+# start again on the page fetched afresh (not on that copy, where the parts it added would run
+# before their loader)
+go /__t/page_back.html
+wait 200
+expect parts: part one
+tap to another page
+wait 100
+mouse right
+wait 300
+wait 300
+expect parts: part one
+expect_not without its loader
+# frames: a page of this device in an iframe, drawn by the engine in the box its layout gives
+# it, with its own scripts, canvas, taps and typing (the First Mate panel's face); a frame of
+# another site stays an empty box
+go /__t/page_frame.html
+frames 1
+in_frame framed page 1
+frame_pixel 0 0.5 0.95 2050a0
+run 400
+# its canvas draws in it, with no pad over it (a frame's canvas is no game's screen)
+frame_pixel 0 0.05 0.1 f0c020 24
+frame_pixel 0 0.017 0.33 f0c020 24
+# a tap on its field, the keyboard's keys type there; a tap on its button
+frame_tap 0 pin
+key 4
+key 2
+key 7
+frame_tap 0 unlock
+in_frame unlocked with 3 digits
+# a key from a keyboard goes to the frame touched last, until a touch lands on the page around
+frame_touch 0 0.8 0.5
+hwkey space
+run 100
+in_frame spaces 1 in frame 1
+tap outside
+hwkey space
+run 100
+in_frame spaces 1 in frame 1
+not_in_frame spaces 2
+# the corner panel (pinned to the screen, a column whose frame takes what the title leaves)
+tap Open panel
+frames 2
+in_frame framed page 2
+frame_pixel 1 0.5 0.95 2050a0
+run 300
+# its field low in the panel: the panel goes up over the keyboard while it types there
+frame_tap 1 pin
+key 9
+key 8
+frame_tap 1 unlock
+in_frame unlocked with 2 digits
+shot frames
+tap close
+frames 1
+# a page's controls: sliders (a track and its thumb; a finger moves them and the page hears
+# input and change), and icons drawn four ways: from the page's sprite (use href), from it by
+# xlink:href, an SVG picture (a data: address), a mask over the box's colour
+go /__t/page_controls.html
+wait 300
+pixel 30 134 f0c020 24
+pixel 88 134 f0c020 24
+pixel 133 134 c02060 24
+pixel 182 134 20c0a0 40
+expect volume 85 / scale 1
+slide 0 0.85 0.0
+wait 100
+expect volume 0 / scale 1 / inputs
+expect / changes 1
+slide 1 0.0 1.0
+wait 100
+expect 150%
+expect volume 0 / scale 1.5 /
+slide 0 0.5 0.5
+expect volume 50 /
+shot controls
+# pictures the app makes (an address that is no file of its static folder): asked for by the page's
+# layout, there a moment later, the page laid out again with them; one that is not there; one the
+# page's script adds
+go /__t/page_made.html
+wait 100
+shot made0
+wait 100
+shot made0
+wait 100
+shot made0
+wait 100
+shot made
+pixel 60 130 20c060
+pixel 200 130 c04020
+pixel 60 260 20c060
+pixel 200 260 c04020
+tap another
+wait 100
+shot made1
+wait 100
+shot made1
+wait 100
+shot made2
+pixel 26 440 20c060
+expect another

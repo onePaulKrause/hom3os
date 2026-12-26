@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables</title>
+<style>
+/* the app's research table, built by a script from data as its pages build it */
+body { margin: 8px; background: #0e1116; color: #d8dee6; font-family: sans-serif; font-size: 13px; }
+.research-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.research-table thead { background: #1b2430; }
+.research-table th { padding: 6px 8px; text-align: left; font-size: 9px; color: #e6c84a; border-bottom: 1px solid #2c3a48; }
+.research-table td { padding: 6px 8px; border-bottom: 1px solid #2c3a48; color: #aab6c2; }
+.research-table .pos { color: #4ec27a; } .research-table .neg { color: #e0605a; }
+</style>
+</head>
+<body>
+<div id="out">loading</div>
+<p><span id="picked">picked: -</span> <span id="shape">-</span></p>
+<script>
+var coins = [{ rank: 1, symbol: 'BTC', name: 'Bitcoin', price: 97250.5, ch: 1.24, cap: 1.93e12 },
+             { rank: 2, symbol: 'ETH', name: 'Ethereum', price: 3410.12, ch: -0.56, cap: 4.1e11 },
+             { rank: 3, symbol: 'SOL', name: 'Solana', price: 182.7, ch: 3.1, cap: 8.4e10 }];
+function money(x) { return x >= 1e12 ? '$' + (x / 1e12).toFixed(2) + 'T' : '$' + (x / 1e9).toFixed(1) + 'B'; }
+function pick(s) { document.getElementById('picked').textContent = 'picked: ' + s; }
+document.getElementById('out').innerHTML = `<table class="research-table" id="rt"><thead><tr><th>#</th><th>Symbol</th><th>Name</th><th>Price</th><th>24h %</th><th>Mkt Cap</th></tr></thead><tbody>${coins.map(c =>
+  `<tr onclick="pick('${c.symbol}')" style="cursor:pointer;"><td>${c.rank}</td><td><strong>${c.symbol}</strong></td><td>${c.name}</td><td>$${c.price.toLocaleString()}</td><td class="${c.ch >= 0 ? 'pos' : 'neg'}">${c.ch.toFixed(2)}%</td><td>${money(c.cap)}</td></tr>`).join('')}</tbody></table>`;
+var t = document.getElementById('rt');
+// the table measured where the engine laid it out (once it has a size): its rows as tall as
+// their cells, the cells side by side
+new ResizeObserver(function () {
+  var r1 = t.rows[1].getBoundingClientRect(), c1 = t.rows[1].cells[2].getBoundingClientRect(), c2 = t.rows[1].cells[3].getBoundingClientRect();
+  document.getElementById('shape').textContent = 'rows ' + t.rows.length + ' row1 ' + (r1.height > 0) + ' cells side by side ' + (c2.left > c1.left && Math.abs(c2.top - c1.top) < 1) + ' row as tall as cell ' + (Math.abs(r1.height - c1.height) < 1);
+}).observe(t);
+</script>
+</body>
+</html>

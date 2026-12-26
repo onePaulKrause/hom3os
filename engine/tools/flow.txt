@@ -1,0 +1,164 @@
+# client flow against tools/mockapp.py (the door, the session, regions, forms, refusals)
+go /
+expect "door"
+shot 01_door
+cookies 0
+tap pin
+type 999
+key enter
+expect_toast wrong PIN
+cookies 0
+shot 02_wrong_pin
+tap pin
+type 1234
+key enter
+expect Dashboard
+expect_not "door"
+cookies 1
+wait 50
+expect Vitals
+expect Cpu
+shot 03_dashboard
+tap Pages
+expect All pages
+tap Settings
+expect Settings demo
+tap airgap
+tap theme
+tap callsign
+key back
+type X
+key enter
+tap Save
+expect Saved
+expect "airgap"
+expect false
+expect cyber
+expect HOMX
+shot 05_saved
+go /off
+expect_toast leaves this device
+go /html
+expect no native view yet
+go /nowhere
+expect The app has no page here.
+go /room/garage
+expect "door"
+tap pin
+type 1234
+key enter
+expect Dashboard
+cookies 2
+go /account
+expect Callsign
+tap callsign
+type X
+key enter
+expect "Saved: HOM3X"
+tap Seal vault
+expect_toast Tap again to confirm
+tap Seal vault
+expect_toast Done
+go /
+wait 50
+shot 06_dashboard_tiles
+go /setup
+expect set PIN
+tap lic
+expect_toast Done
+tap pin
+type 1234
+tap pin2
+type 1234
+tap set PIN
+expect Dashboard
+go /room/vault/unlock?next=%2F
+expect room PIN
+tap rpin
+type 4321
+tap unlock
+expect Dashboard
+go /pipeline
+expect Pipeline at a glance
+expect_not Only for JavaScript
+shot 07_styled_page
+go /runs
+expect Asked at every launch
+tap print it
+expect Callsign
+go /pipeline
+expect Pipeline at a glance
+go /runs
+expect Asked at every launch
+tap Back
+expect Pipeline at a glance
+go /account
+tap callsign
+hwkey x
+hwkey back
+hwkey y
+field callsign HOM3y
+hwkey tab
+focus pin
+hwkey esc
+focus none
+go /ingest
+tap doc
+expect Choose a file
+expect usb1/
+tap usb1/
+expect note.txt
+expect_not .hidden
+tap docs/
+expect readme.txt
+tap Up
+tap note.txt
+chosen doc note.txt
+tap Upload
+expect Received doc note.txt (25 bytes)
+go /ingest
+tap lib-file
+tap usb1/
+tap Cancel
+expect Ingest from USB
+go /setup
+tap pin
+type 1234
+tap pin2
+type 12
+hwkey enter
+expect_toast expected the two PINs
+tap pin
+type 1234
+tap pin2
+type 1234
+hwkey enter
+expect Dashboard
+go /tabs
+expect Pick a tab
+tap Overview
+expect Overview content, swapped in
+expect_not Pick a tab
+expect Side
+tap History
+expect History content, swapped in
+expect_not Overview content
+go /pipeline
+expect Pipeline at a glance
+wheel -3
+scroll_gt 0
+wheel 9
+go /runs
+expect Asked at every launch
+mouse right
+expect Pipeline at a glance
+go /tasks
+expect task one
+tap Add
+expect task two
+expect task one
+tap q
+type ab
+wait 400
+expect found: ab
+expect_not Type to search

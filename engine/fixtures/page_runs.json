@@ -1,0 +1,76 @@
+{
+ "t": "screen",
+ "x": "Runs",
+ "c": [
+  {
+   "t": "text",
+   "x": "Asked at every launch. Write it on the card (print it), pen and paper only. Value: $1,240 today and bigger words mixed in a long paragraph that wraps across several lines with antidisestablishmentarianismlongwordthatmustbreak inside.",
+   "st": {
+    "fg": "#dff4ff"
+   },
+   "r": [
+    {
+     "x": "Asked at "
+    },
+    {
+     "x": "every",
+     "st": {
+      "fw": 700
+     }
+    },
+    {
+     "x": " launch. Write it on the card ("
+    },
+    {
+     "x": "print it",
+     "go": "/account"
+    },
+    {
+     "x": "), pen and paper only. Value: "
+    },
+    {
+     "x": "$1,240",
+     "st": {
+      "fg": "#33ff66",
+      "fw": 700
+     }
+    },
+    {
+     "x": " today and "
+    },
+    {
+     "x": "bigger words",
+     "st": {
+      "fs": 29
+     }
+    },
+    {
+     "x": " mixed in a long paragraph that wraps across several lines with antidisestablishmentarianismlongwordthatmustbreak inside."
+    }
+   ]
+  },
+  {
+   "t": "text",
+   "x": "Centered bold line.",
+   "st": {
+    "fg": "#dff4ff",
+    "ta": "center"
+   },
+   "r": [
+    {
+     "x": "Centered "
+    },
+    {
+     "x": "bold",
+     "st": {
+      "fw": 700
+     }
+    },
+    {
+     "x": " line."
+    }
+   ]
+  }
+ ],
+ "page": true
+}

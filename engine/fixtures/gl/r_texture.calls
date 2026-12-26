@@ -1,0 +1,38 @@
+ctx 96 64 1 1 0 0 0 0 2
+cc 0 0 0 1
+cl 16384
+bt 3553 1
+ti 3553 0 6408 4 4 6408 5121 000000ff5000ffd7a00000aff000ff870050ffff505000d7a050ffaff050008700a000ff50a0ffd7a0a000aff0a0ff8700f0ffff50f000d7a0f0ffaff0f00087
+tp 3553 10241 9728
+tp 3553 10240 9728
+vw 0 0 48 64
+ss 3 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20out%20vec2%20vUv%3B%20out%20vec2%20vP%3B%20void%20main()%7B%20vP%3DaP%3B%20vUv%3DaP*0.5%2B0.5%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D
+ss 4 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec2%20vUv%3B%20out%20vec4%20o%3B%20uniform%20sampler2D%20uT%3B%20uniform%20float%20uK%3B%20void%20main()%7B%20o%3Dtexture(uT%2C%20vUv*uK%20-%200.25)%3B%20%7D
+lp 2 3 4 1 aP 0
+up 2
+ul 5 2 uT
+u 5 i 1 0
+ul 6 2 uK
+u 6 f 1 1.5
+bd 7 34962 35044 000080bf000080bf0000803f000080bf000080bf0000803f000080bf0000803f0000803f000080bf0000803f0000803f
+ea 0 1
+vp 0 7 2 5126 0 0 0 0
+da 4 0 6 1
+tp 3553 10241 9729
+tp 3553 10240 9729
+tp 3553 10242 33071
+tp 3553 10243 33648
+vw 48 0 48 64
+ss 9 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20out%20vec2%20vUv%3B%20out%20vec2%20vP%3B%20void%20main()%7B%20vP%3DaP%3B%20vUv%3DaP*0.5%2B0.5%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D
+ss 10 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec2%20vUv%3B%20out%20vec4%20o%3B%20uniform%20sampler2D%20uT%3B%20uniform%20float%20uK%3B%20void%20main()%7B%20o%3Dtexture(uT%2C%20vUv*uK%20-%200.25)%3B%20%7D
+lp 8 9 10 1 aP 0
+up 8
+ul 11 8 uT
+u 11 i 1 0
+ul 12 8 uK
+u 12 f 1 2.5
+bd 13 34962 35044 000080bf000080bf0000803f000080bf000080bf0000803f000080bf0000803f0000803f000080bf0000803f0000803f
+ea 0 1
+vp 0 13 2 5126 0 0 0 0
+da 4 0 6 1
+pr

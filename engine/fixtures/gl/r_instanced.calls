@@ -1,0 +1,26 @@
+ctx 96 64 1 1 0 0 0 0 2
+cc 0.05 0.05 0.08 1
+cl 16384
+ss 2 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec2%20aAt%3B%20layout(location%3D2)%20in%20vec3%20aTint%3B%20flat%20out%20vec3%20vC%3B%20out%20vec2%20vQ%3B%0Avoid%20main()%7B%20vQ%3DaP%3B%20vC%3DaTint*(0.4%2B0.05*float(gl_InstanceID))%3B%20gl_Position%3Dvec4(aP*0.11%2BaAt%2C0.0%2C1.0)%3B%20%7D
+ss 3 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20vec3%20vC%3B%20in%20vec2%20vQ%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3Dvec4(vC*(0.6%2B0.4*step(0.0%2CvQ.x*vQ.y))%2C1.0)%3B%20%7D
+lp 1 2 3 3 aP 0 aAt 1 aTint 2
+up 1
+bd 4 34962 35044 000080bf000080bf0000803f000080bf000080bf0000803f0000803f0000803f
+ea 0 1
+vp 0 4 2 5126 0 0 0 0
+bd 5 34962 35044 85eb51bf000000bf48e1fabef628dcbe0ad723beec51b8be7b142e3e000000bf0000003ff628dcbee17a543fec51b8be85eb51bfcdcccc3e48e1fabed7a3f03e0ad723be713d0a3f7b142e3ecdcccc3e0000003fd7a3f03ee17a543f713d0a3f
+ea 1 1
+vp 1 5 2 5126 0 0 0 0
+vd 1 1
+bd 6 34962 35044 9a99993ecdcc4c3e0000803f0000803f6666663f0000803f9a99993e6666663f0000803f0000803fcdcc4c3ecdcccc3e9a99993e6666663fcdcccc3e0000803f6666663fcdcccc3e
+ea 2 1
+vp 2 6 3 5126 0 0 0 0
+vd 2 2
+da 5 0 4 12
+eb 7
+bd 7 34963 35044 000001000200020001000300
+vp 1 5 2 5126 0 0 48 0
+en 3042 1
+bf 1 1 1 1
+de 4 6 5123 0 3
+pr

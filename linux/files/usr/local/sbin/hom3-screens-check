@@ -1,0 +1,86 @@
+#!/bin/sh
+# HOM3 Linux: the touch panel proves itself at every start, or the login goes to the monitor
+R=${HOM3_ROOT:-}
+D=${HOM3_STATE_DIR:-/var/lib/hom3}
+mkdir -p "$D"
+ST=$(tr -d "\000" 2>/dev/null < "$R/proc/device-tree/dsi@fde30000/status")
+PC=$(tr -d "\000" 2>/dev/null < "$R/proc/device-tree/dsi@fde30000/panel@0/compatible")
+if [ "$ST" = disabled ] || { [ "$PC" != simple-panel-dsi ] && [ "$PC" != innolux,afj101-ba2131 ]; }; then
+  echo "screens: the monitor alone this start (nothing to check)"
+  exit 0
+fi
+H=$(cat "$D/screens.panel-hash" 2>/dev/null)
+# hom3os.handoff=kept: HOM3OS set the panel up and left it so; this Linux only
+# streams to it. Its check is reported, never recorded against the direct tree.
+HO=$(grep -o "hom3os.handoff=[a-z]*" "$R/proc/cmdline" 2>/dev/null | cut -d= -f2)
+WHYF=""
+BOUND=no
+for d in "$R"/sys/bus/mipi-dsi/devices/*; do
+  # the names of panel-simple, and the panel own driver: that one registers
+  # without a panel- prefix (innolux-afj101-ba2131, the .driver.name in its source)
+  case "$(basename "$(readlink -f "$d/driver" 2>/dev/null)")" in panel-simple|panel-simple-dsi|panel-*|innolux-afj101-ba2131) [ -e "$d/driver" ] && BOUND=yes ;; esac
+done
+[ "$BOUND" = yes ] || WHYF="the panel driver did not take the panel"
+# the backlight PWM must reach the panel: the kernel muxes GPIO4_C2 (pwm2m2, the pin HOM3OS
+# drives) for its pwm, or the panel stays dark however well the rest went
+PM=$(cat "$R"/sys/kernel/debug/pinctrl/*/pinmux-pins 2>/dev/null | grep -i "gpio4-18" | head -1)
+if [ -n "$PM" ] && ! echo "$PM" | grep -q -i pwm; then
+  WHYF="${WHYF:+$WHYF; }the backlight PWM is not on GPIO4_C2 (pwm2m2): the kernel has that pin as: $(echo "$PM" | cut -c1-80)"
+fi
+# panel and DSI errors; not supply lookups by the kernel (a dummy regulator then: no error)
+ERRS=$(${HOM3_JOURNAL:-journalctl -k -b --no-pager} 2>/dev/null | grep -i -E "panel|dsi" | grep -i -E "fail|error|timeout|timed out" | grep -v -i -E "Looking up .* failed|dummy regulator|supply .* not found")
+# A first frame that waited past the kernel 10 s commit wait is slow, not broken
+# (a panel has shown its login after one): kept, and counted; two starts
+# in a row like that and the monitor comes back. Every other error rolls back now.
+SLOWRE="commit wait timed out|flip_done timed out|vblank wait timed out"
+SOFT=$(echo "$ERRS" | grep -i -E "$SLOWRE")
+ERR=$(echo "$ERRS" | grep -v -i -E "$SLOWRE" | grep -v "^$" | tail -3 | tr "\n" " " | cut -c1-300)
+[ -n "$ERR" ] && WHYF="${WHYF:+$WHYF; }$ERR"
+if [ -z "$WHYF" ] && [ -n "$SOFT" ]; then
+  N=$(cut -d" " -f1 "$D/screens.slow" 2>/dev/null)
+  case "$N" in ""|*[!0-9]*) N=0 ;; esac
+  N=$((N + 1))
+  if [ "$N" -ge 2 ]; then
+    WHYF="the panel first frame timed out $N starts in a row: $(echo "$SOFT" | tail -1 | cut -c1-200)"
+  else
+    echo "$N $H $(date -u +%F)" > "$D/screens.slow"
+    sync
+    echo "screens: the panel took its description; its first frame was slow this start (kept; a second slow start in a row brings the monitor back)"
+    exit 0
+  fi
+fi
+if [ -z "$WHYF" ] && [ "$HO" = kept ]; then
+  echo "screens: the panel HOM3OS set up takes HOM3 Linux picture (both screens)"
+  exit 0
+fi
+if [ -z "$WHYF" ]; then
+  echo "0" > "$D/screens.slow"
+  echo "$H $(date -u +%F)" > "$D/screens.ok"
+  sync
+  echo "screens: the panel took its description (both screens)"
+  exit 0
+fi
+echo "screens: the panel failed its check ($WHYF): the monitor alone, now and from the next start"
+for c in "$R"/sys/class/drm/card*-DSI-*; do
+  [ -w "$c/status" ] && echo off > "$c/status"
+done
+if [ "$HO" = kept ]; then
+  echo "$(date -u +%F) $WHYF" > "$D/screens.kept-failed"
+  sync
+  exit 0
+fi
+M=$(mktemp -d)
+if ${HOM3_MOUNT:-mount} "${HOM3_BOOT_DEV:-/dev/disk/by-partlabel/boot}" "$M"; then
+  if [ -f "$M/hom3li/hom3li-monitor.dtb" ]; then
+    S=$(date +%m%d-%H%M)
+    P="$M/hom3li/hom3li.dtb.prev-$S-panel"
+    i=2
+    while [ -e "$P" ]; do P="$M/hom3li/hom3li.dtb.prev-$S-panel-$i"; i=$((i + 1)); done
+    cp "$M/hom3li/hom3li.dtb" "$P" && cp "$M/hom3li/hom3li-monitor.dtb" "$M/hom3li/hom3li.dtb" && sync && cmp -s "$M/hom3li/hom3li-monitor.dtb" "$M/hom3li/hom3li.dtb" && echo "screens: the monitor tree is back for the next start (the panel tree kept as $(basename "$P"))"
+  fi
+  ${HOM3_UMOUNT:-umount} "$M"
+fi
+rmdir "$M"
+echo "$H $(date -u +%F) check2 $WHYF" > "$D/screens.failed"
+echo "0" > "$D/screens.slow"
+sync

@@ -1,0 +1,13 @@
+# What a build makes
+target/
+out/
+*.img
+*.img.*
+*.o
+*.a
+*.log
+__pycache__/
+*.py[cod]
+# What Rockchip and U-Boot make: fetched or built by you, never kept here
+rkbin/
+u-boot/

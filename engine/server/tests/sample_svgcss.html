@@ -1,0 +1,35 @@
+<!doctype html>
+<html class="theme-nautical"><head><meta charset="utf-8"><title>SVG paint from the stylesheet</title>
+<style>
+body { margin: 0; background: #0e1726; color: #cfe0f5; font-size: 15px; padding: 12px; }
+.bar { display: flex; gap: 18px; align-items: center; background: #16233a; padding: 10px; }
+.item { display: flex; flex-direction: column; align-items: center; color: #9cc1f0; font-size: 11px; }
+.item.on { color: #f4d58a; }
+.item svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.theme-nautical .room { --w: #5a3a1c; --w-hi: #8a6134; --metal: #d9a441; --flame: #ffcf6e; --sp0: #6e2f22; --sp1: #23405a; }
+.room { position: relative; height: 240px; margin-top: 12px; background: #081826; }
+.room svg { width: 100%; height: 100%; display: block; }
+.room .wood { fill: var(--w); } .room .wood-hi { fill: var(--w-hi); }
+.room .metal { fill: var(--metal); }
+.room .sp0 { fill: var(--sp0); } .room .sp1 { fill: var(--sp1); }
+.room .shade { fill: #000; opacity: .32; }
+.room .chain { stroke: var(--metal); stroke-width: 2.5; fill: none; }
+.room .stop-flame { stop-color: var(--flame); }
+.room .none-here { fill: var(--not-set); }
+</style></head>
+<body>
+<div class="bar">
+<a class="item"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>Home</span></a>
+<a class="item on"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg><span>Comms</span></a>
+<a class="item"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5"/></svg><span>Agents</span></a>
+<a class="item"><svg viewBox="0 0 24 24" style="stroke:#ff5c7a"><circle cx="12" cy="12" r="7"/></svg><span>Inline wins</span></a>
+<a class="item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#3d7bd9" stroke="none"/></svg><span>Own fill</span></a>
+</div>
+<div class="room"><svg viewBox="0 0 400 200" preserveAspectRatio="none"><defs><radialGradient id="pool" cx="50%" cy="35%" r="60%"><stop offset="0%" class="stop-flame" stop-opacity="0.38"/><stop offset="100%" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="400" height="200" class="wood"/><rect x="0" y="0" width="400" height="14" class="wood-hi"/>
+<rect x="20" y="40" width="18" height="120" class="sp0"/><rect x="42" y="52" width="14" height="108" class="sp1"/><rect x="60" y="46" width="20" height="114" class="sp0"/>
+<rect x="20" y="160" width="120" height="6" class="metal"/><rect x="20" y="166" width="120" height="8" class="shade"/>
+<ellipse cx="250" cy="40" rx="9" ry="8" fill="none" class="chain"/><ellipse cx="250" cy="130" rx="110" ry="50" fill="url(#pool)"/>
+<rect x="330" y="60" width="40" height="40" class="none-here"/><rect x="330" y="120" width="40" height="40" fill="#1a8b96"/>
+</svg></div>
+</body></html>

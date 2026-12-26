@@ -1,0 +1,99 @@
+#!/usr/bin/python3
+# HOM3 Linux: HOM3's name where Linux names itself. Run by install.sh, and by
+# apt after every package change (80hom3-identity): the base
+# package of Armbian writes its own name back into os-release when updated.
+#   the OS: os-release's PRETTY_NAME "HOM3 Linux", LOGO hom3-logo, HOME_URL
+#     hom3.org; the support, bug and privacy links of Armbian out; every other
+#     line as it is (NAME, ID, VERSION and the rest: what software reads to
+#     know the system it runs on)
+#   the pre-login line: /etc/issue "HOM3 Linux \l"
+#   the login banner: the header, tips and command list of Armbian off
+#     (/etc/default/armbian-motd); the header of HOM3 is 05-hom3-header
+# Writes only what differs, each first original kept beside it as .prev, and
+# says what it changed (nothing with --quiet).
+import os, re, sys
+R = os.environ.get("HOM3_ROOT", "")
+QUIET = "--quiet" in sys.argv[1:]
+def say(s):
+    if not QUIET:
+        print(s)
+def write(path, text):
+    if os.path.exists(path) and not os.path.exists(path + ".prev"):
+        with open(path, "rb") as f, open(path + ".prev", "wb") as g:
+            g.write(f.read())
+    tmp = path + ".hom3-new"
+    with open(tmp, "w") as f:
+        f.write(text)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+def inside(p):
+    """a path as this system has it: links followed, all within R"""
+    q = R + p
+    for _ in range(8):
+        if not os.path.islink(q):
+            return q
+        t = os.readlink(q)
+        q = R + t if t.startswith("/") else os.path.normpath(os.path.join(os.path.dirname(q), t))
+    return q
+# the OS
+SET = {"PRETTY_NAME": "HOM3 Linux", "LOGO": "hom3-logo", "HOME_URL": "https://hom3.org"}
+DROP = ("SUPPORT_URL", "BUG_REPORT_URL", "PRIVACY_POLICY_URL", "DOCUMENTATION_URL")
+osr = inside("/etc/os-release")
+try:
+    old = open(osr).read()
+except OSError:
+    old = None
+if old is not None:
+    out, seen = [], set()
+    for line in old.splitlines():
+        key = line.split("=", 1)[0].strip() if "=" in line and not line.lstrip().startswith("#") else ""
+        if key in SET:
+            if key not in seen:
+                out.append("%s=\"%s\"" % (key, SET[key]))
+                seen.add(key)
+            continue
+        if key in DROP and "armbian" in line.lower():
+            continue
+        out.append(line)
+    out += ["%s=\"%s\"" % (k, v) for k, v in SET.items() if k not in seen]
+    new = "\n".join(out) + "\n"
+    if new != old:
+        write(osr, new)
+        say("OS name: HOM3 Linux, with HOM3's mark as its logo (GNOME's About page); the old file is kept as %s.prev" % osr)
+# the pre-login line
+iss = inside("/etc/issue")
+try:
+    cur = open(iss).read()
+except OSError:
+    cur = None
+if cur is not None and not cur.startswith("HOM3 Linux"):
+    write(iss, "HOM3 Linux \\l\n\n")
+    say("login line: HOM3 Linux")
+# the login banner: header, tips and the script that lists commands (armbian-config)
+motd = inside("/etc/default/armbian-motd")
+if os.path.isfile(motd):
+    want, saw, found = ["header", "tips"], [], []
+    d = inside("/etc/update-motd.d")
+    for n in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        try:
+            t = open(os.path.join(d, n), errors="replace").read()
+        except OSError:
+            continue
+        m = re.search(r"^THIS_SCRIPT=\"?([A-Za-z0-9_-]+)\"?", t, re.M)
+        if not m:
+            continue
+        saw.append("%s (%s)" % (n, m.group(1)))
+        if "armbian-config" in t and "Commands" in t and m.group(1) not in want + found + ["sysinfo", "updates"]:
+            found.append(m.group(1))
+    want += found
+    line = "MOTD_DISABLE=\"%s\"" % " ".join(want)
+    cur = open(motd).read()
+    lines = cur.splitlines()
+    if line not in lines:
+        new = [line if l.startswith("MOTD_DISABLE=") else l for l in lines]
+        if line not in new:
+            new.append(line)
+        write(motd, "\n".join(new) + "\n")
+        say("login banner: the header, tips%s of Armbian off" % (" and command list" if found else ""))
+    if not found:
+        say("login banner: no script of Armbian here lists commands with armbian-config (its scripts: %s)" % (", ".join(saw) or "none"))

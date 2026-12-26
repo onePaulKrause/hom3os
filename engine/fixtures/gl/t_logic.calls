@@ -1,0 +1,602 @@
+ctx 252 8 0 1 0 0 1 0 2
+cc 0.15 0 0.2 1
+cl 16384
+bd 1 34962 35044 000080bf000080bf0000803f000080bf000080bf0000803f000080bf0000803f0000803f000080bf0000803f0000803f
+ea 0 1
+vp 0 1 2 5126 0 0 0 0
+v4 1 1.5 -2.25 0.5 4
+v4 2 7 -3 2 0
+at 0
+bt 3553 2
+ti 3553 0 32856 2 2 6408 5121 0a141e28323c46505a646e78828c96ff
+tp 3553 10241 9728
+tp 3553 10240 9728
+tp 3553 10242 33071
+tp 3553 10243 33071
+at 1
+bt 3553 3
+ti 3553 0 32856 2 1 6408 5121 000000ffffffffff
+tp 3553 10241 9729
+tp 3553 10240 9729
+tp 3553 10242 10497
+tp 3553 10243 10497
+at 2
+bt 3553 4
+ti 3553 0 34836 4 1 6408 5126 0000803e0000c0bf00007a440000803f0000004000004040000080400000a0400000e0c00000003e6f12833a0000000000008047000080c70000003f00000040
+tp 3553 10241 9728
+tp 3553 10240 9728
+tp 3553 10242 33071
+tp 3553 10243 33071
+ss 6 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 7 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Auniform%20float%20A%3B%20uniform%20float%20B%3B%20uniform%20float%20C%3B%20uniform%20float%20D%3B%20uniform%20int%20I%3B%20uniform%20int%20J%3B%20uniform%20int%20K%3B%20uniform%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Areturn%20A%20%3E%20B%20%26%26%20B%20%3C%20A%20%26%26%20A%20%3E%3D%201.5%20%26%26%20A%20%3C%3D%201.5%20%26%26%20A%20!%3D%20B%20%26%26%20!(A%20%3D%3D%20B)%20%26%26%20I%20%3E%20J%20%26%26%20J%20%3C%20I%20%26%26%20I%20%3E%3D%207%20%26%26%20I%20%3C%3D%207%20%26%26%20I%20!%3D%20J%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 5 6 7 1 aP 0
+up 5
+ul 8 5 A
+u 8 f 1 1.5
+ul 9 5 B
+u 9 f 1 -2.25
+ul 10 5 C
+u 10 f 1 0.5
+ul 11 5 D
+u 11 f 1 4
+ul 12 5 I
+u 12 i 1 7
+ul 13 5 J
+u 13 i 1 -3
+ul 14 5 K
+u 14 i 1 2
+ul 15 5 L
+u 15 i 1 0
+ul 16 5 T0
+ul 17 5 T1
+ul 18 5 T2
+u 16 i 1 0
+u 17 i 1 1
+u 18 i 1 2
+vw 0 0 4 8
+da 4 0 6 1
+ss 20 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Aflat%20out%20float%20A%3B%20flat%20out%20float%20B%3B%20flat%20out%20float%20C%3B%20flat%20out%20float%20D%3B%20flat%20out%20int%20I%3B%20flat%20out%20int%20J%3B%20flat%20out%20int%20K%3B%20flat%20out%20int%20L%3B%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 21 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Aflat%20in%20float%20A%3B%20flat%20in%20float%20B%3B%20flat%20in%20float%20C%3B%20flat%20in%20float%20D%3B%20flat%20in%20int%20I%3B%20flat%20in%20int%20J%3B%20flat%20in%20int%20K%3B%20flat%20in%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Areturn%20A%20%3E%20B%20%26%26%20B%20%3C%20A%20%26%26%20A%20%3E%3D%201.5%20%26%26%20A%20%3C%3D%201.5%20%26%26%20A%20!%3D%20B%20%26%26%20!(A%20%3D%3D%20B)%20%26%26%20I%20%3E%20J%20%26%26%20J%20%3C%20I%20%26%26%20I%20%3E%3D%207%20%26%26%20I%20%3C%3D%207%20%26%26%20I%20!%3D%20J%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 19 20 21 3 aP 0 aF 1 aI 2
+up 19
+ul 22 19 T0
+ul 23 19 T1
+ul 24 19 T2
+u 22 i 1 0
+u 23 i 1 1
+u 24 i 1 2
+vw 4 0 4 8
+da 4 0 6 1
+ss 26 v %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aflat%20out%20float%20vOk%3B%0Afloat%20A%3B%20float%20B%3B%20float%20C%3B%20float%20D%3B%20int%20I%3B%20int%20J%3B%20int%20K%3B%20int%20L%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Areturn%20A%20%3E%20B%20%26%26%20B%20%3C%20A%20%26%26%20A%20%3E%3D%201.5%20%26%26%20A%20%3C%3D%201.5%20%26%26%20A%20!%3D%20B%20%26%26%20!(A%20%3D%3D%20B)%20%26%26%20I%20%3E%20J%20%26%26%20J%20%3C%20I%20%26%26%20I%20%3E%3D%207%20%26%26%20I%20%3C%3D%207%20%26%26%20I%20!%3D%20J%3B%0A%7D%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20vOk%20%3D%20test()%20%3F%201.0%20%3A%200.0%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 27 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20float%20vOk%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%20%3D%20vOk%20%3E%200.5%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 25 26 27 3 aP 0 aF 1 aI 2
+up 25
+ul 28 25 T0
+ul 29 25 T1
+ul 30 25 T2
+u 28 i 1 0
+u 29 i 1 1
+u 30 i 1 2
+vw 8 0 4 8
+da 4 0 6 1
+ss 32 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 33 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Auniform%20float%20A%3B%20uniform%20float%20B%3B%20uniform%20float%20C%3B%20uniform%20float%20D%3B%20uniform%20int%20I%3B%20uniform%20int%20J%3B%20uniform%20int%20K%3B%20uniform%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Areturn%20(A%20%3E%200.0%20%26%26%20B%20%3C%200.0)%20%26%26%20(A%20%3C%200.0%20%7C%7C%20B%20%3C%200.0)%20%26%26%20((A%20%3E%200.0)%20%5E%5E%20(B%20%3E%200.0))%20%26%26%20!((A%20%3E%200.0)%20%5E%5E%20(D%20%3E%200.0))%20%26%26%20!(A%20%3C%200.0%20%26%26%20B%20%3C%200.0)%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 31 32 33 1 aP 0
+up 31
+ul 34 31 A
+u 34 f 1 1.5
+ul 35 31 B
+u 35 f 1 -2.25
+ul 36 31 C
+u 36 f 1 0.5
+ul 37 31 D
+u 37 f 1 4
+ul 38 31 I
+u 38 i 1 7
+ul 39 31 J
+u 39 i 1 -3
+ul 40 31 K
+u 40 i 1 2
+ul 41 31 L
+u 41 i 1 0
+ul 42 31 T0
+ul 43 31 T1
+ul 44 31 T2
+u 42 i 1 0
+u 43 i 1 1
+u 44 i 1 2
+vw 12 0 4 8
+da 4 0 6 1
+ss 46 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Aflat%20out%20float%20A%3B%20flat%20out%20float%20B%3B%20flat%20out%20float%20C%3B%20flat%20out%20float%20D%3B%20flat%20out%20int%20I%3B%20flat%20out%20int%20J%3B%20flat%20out%20int%20K%3B%20flat%20out%20int%20L%3B%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 47 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Aflat%20in%20float%20A%3B%20flat%20in%20float%20B%3B%20flat%20in%20float%20C%3B%20flat%20in%20float%20D%3B%20flat%20in%20int%20I%3B%20flat%20in%20int%20J%3B%20flat%20in%20int%20K%3B%20flat%20in%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Areturn%20(A%20%3E%200.0%20%26%26%20B%20%3C%200.0)%20%26%26%20(A%20%3C%200.0%20%7C%7C%20B%20%3C%200.0)%20%26%26%20((A%20%3E%200.0)%20%5E%5E%20(B%20%3E%200.0))%20%26%26%20!((A%20%3E%200.0)%20%5E%5E%20(D%20%3E%200.0))%20%26%26%20!(A%20%3C%200.0%20%26%26%20B%20%3C%200.0)%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 45 46 47 3 aP 0 aF 1 aI 2
+up 45
+ul 48 45 T0
+ul 49 45 T1
+ul 50 45 T2
+u 48 i 1 0
+u 49 i 1 1
+u 50 i 1 2
+vw 16 0 4 8
+da 4 0 6 1
+ss 52 v %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aflat%20out%20float%20vOk%3B%0Afloat%20A%3B%20float%20B%3B%20float%20C%3B%20float%20D%3B%20int%20I%3B%20int%20J%3B%20int%20K%3B%20int%20L%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Areturn%20(A%20%3E%200.0%20%26%26%20B%20%3C%200.0)%20%26%26%20(A%20%3C%200.0%20%7C%7C%20B%20%3C%200.0)%20%26%26%20((A%20%3E%200.0)%20%5E%5E%20(B%20%3E%200.0))%20%26%26%20!((A%20%3E%200.0)%20%5E%5E%20(D%20%3E%200.0))%20%26%26%20!(A%20%3C%200.0%20%26%26%20B%20%3C%200.0)%3B%0A%7D%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20vOk%20%3D%20test()%20%3F%201.0%20%3A%200.0%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 53 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20float%20vOk%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%20%3D%20vOk%20%3E%200.5%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 51 52 53 3 aP 0 aF 1 aI 2
+up 51
+ul 54 51 T0
+ul 55 51 T1
+ul 56 51 T2
+u 54 i 1 0
+u 55 i 1 1
+u 56 i 1 2
+vw 20 0 4 8
+da 4 0 6 1
+ss 58 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 59 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Auniform%20float%20A%3B%20uniform%20float%20B%3B%20uniform%20float%20C%3B%20uniform%20float%20D%3B%20uniform%20int%20I%3B%20uniform%20int%20J%3B%20uniform%20int%20K%3B%20uniform%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Aint%20n%20%3D%200%3B%20bool%20r%20%3D%20(A%20%3C%200.0)%20%26%26%20(%2B%2Bn%20%3E%200)%3B%20bool%20s%20%3D%20(A%20%3E%200.0)%20%26%26%20(%2B%2Bn%20%3E%200)%3B%20return%20!r%20%26%26%20s%20%26%26%20n%20%3D%3D%201%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 57 58 59 1 aP 0
+up 57
+ul 60 57 A
+u 60 f 1 1.5
+ul 61 57 B
+u 61 f 1 -2.25
+ul 62 57 C
+u 62 f 1 0.5
+ul 63 57 D
+u 63 f 1 4
+ul 64 57 I
+u 64 i 1 7
+ul 65 57 J
+u 65 i 1 -3
+ul 66 57 K
+u 66 i 1 2
+ul 67 57 L
+u 67 i 1 0
+ul 68 57 T0
+ul 69 57 T1
+ul 70 57 T2
+u 68 i 1 0
+u 69 i 1 1
+u 70 i 1 2
+vw 24 0 4 8
+da 4 0 6 1
+ss 72 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Aflat%20out%20float%20A%3B%20flat%20out%20float%20B%3B%20flat%20out%20float%20C%3B%20flat%20out%20float%20D%3B%20flat%20out%20int%20I%3B%20flat%20out%20int%20J%3B%20flat%20out%20int%20K%3B%20flat%20out%20int%20L%3B%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 73 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Aflat%20in%20float%20A%3B%20flat%20in%20float%20B%3B%20flat%20in%20float%20C%3B%20flat%20in%20float%20D%3B%20flat%20in%20int%20I%3B%20flat%20in%20int%20J%3B%20flat%20in%20int%20K%3B%20flat%20in%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Aint%20n%20%3D%200%3B%20bool%20r%20%3D%20(A%20%3C%200.0)%20%26%26%20(%2B%2Bn%20%3E%200)%3B%20bool%20s%20%3D%20(A%20%3E%200.0)%20%26%26%20(%2B%2Bn%20%3E%200)%3B%20return%20!r%20%26%26%20s%20%26%26%20n%20%3D%3D%201%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 71 72 73 3 aP 0 aF 1 aI 2
+up 71
+ul 74 71 T0
+ul 75 71 T1
+ul 76 71 T2
+u 74 i 1 0
+u 75 i 1 1
+u 76 i 1 2
+vw 28 0 4 8
+da 4 0 6 1
+ss 78 v %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aflat%20out%20float%20vOk%3B%0Afloat%20A%3B%20float%20B%3B%20float%20C%3B%20float%20D%3B%20int%20I%3B%20int%20J%3B%20int%20K%3B%20int%20L%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Aint%20n%20%3D%200%3B%20bool%20r%20%3D%20(A%20%3C%200.0)%20%26%26%20(%2B%2Bn%20%3E%200)%3B%20bool%20s%20%3D%20(A%20%3E%200.0)%20%26%26%20(%2B%2Bn%20%3E%200)%3B%20return%20!r%20%26%26%20s%20%26%26%20n%20%3D%3D%201%3B%0A%7D%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20vOk%20%3D%20test()%20%3F%201.0%20%3A%200.0%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 79 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20float%20vOk%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%20%3D%20vOk%20%3E%200.5%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 77 78 79 3 aP 0 aF 1 aI 2
+up 77
+ul 80 77 T0
+ul 81 77 T1
+ul 82 77 T2
+u 80 i 1 0
+u 81 i 1 1
+u 82 i 1 2
+vw 32 0 4 8
+da 4 0 6 1
+ss 84 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 85 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Auniform%20float%20A%3B%20uniform%20float%20B%3B%20uniform%20float%20C%3B%20uniform%20float%20D%3B%20uniform%20int%20I%3B%20uniform%20int%20J%3B%20uniform%20int%20K%3B%20uniform%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Aint%20n%20%3D%200%3B%20bool%20r%20%3D%20(A%20%3E%200.0)%20%7C%7C%20(%2B%2Bn%20%3E%200)%3B%20bool%20s%20%3D%20(A%20%3C%200.0)%20%7C%7C%20(%2B%2Bn%20%3E%205)%3B%20return%20r%20%26%26%20!s%20%26%26%20n%20%3D%3D%201%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 83 84 85 1 aP 0
+up 83
+ul 86 83 A
+u 86 f 1 1.5
+ul 87 83 B
+u 87 f 1 -2.25
+ul 88 83 C
+u 88 f 1 0.5
+ul 89 83 D
+u 89 f 1 4
+ul 90 83 I
+u 90 i 1 7
+ul 91 83 J
+u 91 i 1 -3
+ul 92 83 K
+u 92 i 1 2
+ul 93 83 L
+u 93 i 1 0
+ul 94 83 T0
+ul 95 83 T1
+ul 96 83 T2
+u 94 i 1 0
+u 95 i 1 1
+u 96 i 1 2
+vw 36 0 4 8
+da 4 0 6 1
+ss 98 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Aflat%20out%20float%20A%3B%20flat%20out%20float%20B%3B%20flat%20out%20float%20C%3B%20flat%20out%20float%20D%3B%20flat%20out%20int%20I%3B%20flat%20out%20int%20J%3B%20flat%20out%20int%20K%3B%20flat%20out%20int%20L%3B%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 99 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Aflat%20in%20float%20A%3B%20flat%20in%20float%20B%3B%20flat%20in%20float%20C%3B%20flat%20in%20float%20D%3B%20flat%20in%20int%20I%3B%20flat%20in%20int%20J%3B%20flat%20in%20int%20K%3B%20flat%20in%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Aint%20n%20%3D%200%3B%20bool%20r%20%3D%20(A%20%3E%200.0)%20%7C%7C%20(%2B%2Bn%20%3E%200)%3B%20bool%20s%20%3D%20(A%20%3C%200.0)%20%7C%7C%20(%2B%2Bn%20%3E%205)%3B%20return%20r%20%26%26%20!s%20%26%26%20n%20%3D%3D%201%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 97 98 99 3 aP 0 aF 1 aI 2
+up 97
+ul 100 97 T0
+ul 101 97 T1
+ul 102 97 T2
+u 100 i 1 0
+u 101 i 1 1
+u 102 i 1 2
+vw 40 0 4 8
+da 4 0 6 1
+ss 104 v %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aflat%20out%20float%20vOk%3B%0Afloat%20A%3B%20float%20B%3B%20float%20C%3B%20float%20D%3B%20int%20I%3B%20int%20J%3B%20int%20K%3B%20int%20L%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Aint%20n%20%3D%200%3B%20bool%20r%20%3D%20(A%20%3E%200.0)%20%7C%7C%20(%2B%2Bn%20%3E%200)%3B%20bool%20s%20%3D%20(A%20%3C%200.0)%20%7C%7C%20(%2B%2Bn%20%3E%205)%3B%20return%20r%20%26%26%20!s%20%26%26%20n%20%3D%3D%201%3B%0A%7D%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20vOk%20%3D%20test()%20%3F%201.0%20%3A%200.0%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 105 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20float%20vOk%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%20%3D%20vOk%20%3E%200.5%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 103 104 105 3 aP 0 aF 1 aI 2
+up 103
+ul 106 103 T0
+ul 107 103 T1
+ul 108 103 T2
+u 106 i 1 0
+u 107 i 1 1
+u 108 i 1 2
+vw 44 0 4 8
+da 4 0 6 1
+ss 110 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 111 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Auniform%20float%20A%3B%20uniform%20float%20B%3B%20uniform%20float%20C%3B%20uniform%20float%20D%3B%20uniform%20int%20I%3B%20uniform%20int%20J%3B%20uniform%20int%20K%3B%20uniform%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Areturn%20(A%20%3E%20B%20%3F%20I%20%3A%20J)%20%3D%3D%207%20%26%26%20(A%20%3C%20B%20%3F%20I%20%3A%20J)%20%3D%3D%20-3%20%26%26%20(I%20%3E%205%20%3F%20A%20%3A%20B)%20%3D%3D%201.5%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 109 110 111 1 aP 0
+up 109
+ul 112 109 A
+u 112 f 1 1.5
+ul 113 109 B
+u 113 f 1 -2.25
+ul 114 109 C
+u 114 f 1 0.5
+ul 115 109 D
+u 115 f 1 4
+ul 116 109 I
+u 116 i 1 7
+ul 117 109 J
+u 117 i 1 -3
+ul 118 109 K
+u 118 i 1 2
+ul 119 109 L
+u 119 i 1 0
+ul 120 109 T0
+ul 121 109 T1
+ul 122 109 T2
+u 120 i 1 0
+u 121 i 1 1
+u 122 i 1 2
+vw 48 0 4 8
+da 4 0 6 1
+ss 124 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Aflat%20out%20float%20A%3B%20flat%20out%20float%20B%3B%20flat%20out%20float%20C%3B%20flat%20out%20float%20D%3B%20flat%20out%20int%20I%3B%20flat%20out%20int%20J%3B%20flat%20out%20int%20K%3B%20flat%20out%20int%20L%3B%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 125 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Aflat%20in%20float%20A%3B%20flat%20in%20float%20B%3B%20flat%20in%20float%20C%3B%20flat%20in%20float%20D%3B%20flat%20in%20int%20I%3B%20flat%20in%20int%20J%3B%20flat%20in%20int%20K%3B%20flat%20in%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Areturn%20(A%20%3E%20B%20%3F%20I%20%3A%20J)%20%3D%3D%207%20%26%26%20(A%20%3C%20B%20%3F%20I%20%3A%20J)%20%3D%3D%20-3%20%26%26%20(I%20%3E%205%20%3F%20A%20%3A%20B)%20%3D%3D%201.5%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 123 124 125 3 aP 0 aF 1 aI 2
+up 123
+ul 126 123 T0
+ul 127 123 T1
+ul 128 123 T2
+u 126 i 1 0
+u 127 i 1 1
+u 128 i 1 2
+vw 52 0 4 8
+da 4 0 6 1
+ss 130 v %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aflat%20out%20float%20vOk%3B%0Afloat%20A%3B%20float%20B%3B%20float%20C%3B%20float%20D%3B%20int%20I%3B%20int%20J%3B%20int%20K%3B%20int%20L%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Areturn%20(A%20%3E%20B%20%3F%20I%20%3A%20J)%20%3D%3D%207%20%26%26%20(A%20%3C%20B%20%3F%20I%20%3A%20J)%20%3D%3D%20-3%20%26%26%20(I%20%3E%205%20%3F%20A%20%3A%20B)%20%3D%3D%201.5%3B%0A%7D%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20vOk%20%3D%20test()%20%3F%201.0%20%3A%200.0%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 131 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20float%20vOk%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%20%3D%20vOk%20%3E%200.5%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 129 130 131 3 aP 0 aF 1 aI 2
+up 129
+ul 132 129 T0
+ul 133 129 T1
+ul 134 129 T2
+u 132 i 1 0
+u 133 i 1 1
+u 134 i 1 2
+vw 56 0 4 8
+da 4 0 6 1
+ss 136 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 137 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Auniform%20float%20A%3B%20uniform%20float%20B%3B%20uniform%20float%20C%3B%20uniform%20float%20D%3B%20uniform%20int%20I%3B%20uniform%20int%20J%3B%20uniform%20int%20K%3B%20uniform%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Aint%20n%20%3D%200%3B%20float%20x%20%3D%20A%20%3E%200.0%20%3F%20float(%2B%2Bn)%20%3A%20float(n%20%2B%3D%2010)%3B%20float%20y%20%3D%20A%20%3C%200.0%20%3F%20float(n%20%2B%3D%20100)%20%3A%20float(%2B%2Bn)%3B%20return%20n%20%3D%3D%202%20%26%26%20x%20%3D%3D%201.0%20%26%26%20y%20%3D%3D%202.0%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 135 136 137 1 aP 0
+up 135
+ul 138 135 A
+u 138 f 1 1.5
+ul 139 135 B
+u 139 f 1 -2.25
+ul 140 135 C
+u 140 f 1 0.5
+ul 141 135 D
+u 141 f 1 4
+ul 142 135 I
+u 142 i 1 7
+ul 143 135 J
+u 143 i 1 -3
+ul 144 135 K
+u 144 i 1 2
+ul 145 135 L
+u 145 i 1 0
+ul 146 135 T0
+ul 147 135 T1
+ul 148 135 T2
+u 146 i 1 0
+u 147 i 1 1
+u 148 i 1 2
+vw 60 0 4 8
+da 4 0 6 1
+ss 150 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Aflat%20out%20float%20A%3B%20flat%20out%20float%20B%3B%20flat%20out%20float%20C%3B%20flat%20out%20float%20D%3B%20flat%20out%20int%20I%3B%20flat%20out%20int%20J%3B%20flat%20out%20int%20K%3B%20flat%20out%20int%20L%3B%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 151 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Aflat%20in%20float%20A%3B%20flat%20in%20float%20B%3B%20flat%20in%20float%20C%3B%20flat%20in%20float%20D%3B%20flat%20in%20int%20I%3B%20flat%20in%20int%20J%3B%20flat%20in%20int%20K%3B%20flat%20in%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Aint%20n%20%3D%200%3B%20float%20x%20%3D%20A%20%3E%200.0%20%3F%20float(%2B%2Bn)%20%3A%20float(n%20%2B%3D%2010)%3B%20float%20y%20%3D%20A%20%3C%200.0%20%3F%20float(n%20%2B%3D%20100)%20%3A%20float(%2B%2Bn)%3B%20return%20n%20%3D%3D%202%20%26%26%20x%20%3D%3D%201.0%20%26%26%20y%20%3D%3D%202.0%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 149 150 151 3 aP 0 aF 1 aI 2
+up 149
+ul 152 149 T0
+ul 153 149 T1
+ul 154 149 T2
+u 152 i 1 0
+u 153 i 1 1
+u 154 i 1 2
+vw 64 0 4 8
+da 4 0 6 1
+ss 156 v %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aflat%20out%20float%20vOk%3B%0Afloat%20A%3B%20float%20B%3B%20float%20C%3B%20float%20D%3B%20int%20I%3B%20int%20J%3B%20int%20K%3B%20int%20L%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Aint%20n%20%3D%200%3B%20float%20x%20%3D%20A%20%3E%200.0%20%3F%20float(%2B%2Bn)%20%3A%20float(n%20%2B%3D%2010)%3B%20float%20y%20%3D%20A%20%3C%200.0%20%3F%20float(n%20%2B%3D%20100)%20%3A%20float(%2B%2Bn)%3B%20return%20n%20%3D%3D%202%20%26%26%20x%20%3D%3D%201.0%20%26%26%20y%20%3D%3D%202.0%3B%0A%7D%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20vOk%20%3D%20test()%20%3F%201.0%20%3A%200.0%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 157 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20float%20vOk%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%20%3D%20vOk%20%3E%200.5%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 155 156 157 3 aP 0 aF 1 aI 2
+up 155
+ul 158 155 T0
+ul 159 155 T1
+ul 160 155 T2
+u 158 i 1 0
+u 159 i 1 1
+u 160 i 1 2
+vw 68 0 4 8
+da 4 0 6 1
+ss 162 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 163 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Auniform%20float%20A%3B%20uniform%20float%20B%3B%20uniform%20float%20C%3B%20uniform%20float%20D%3B%20uniform%20int%20I%3B%20uniform%20int%20J%3B%20uniform%20int%20K%3B%20uniform%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Afloat%20x%20%3D%20A%20%3E%200.0%20%3F%20(B%20%3E%200.0%20%3F%201.0%20%3A%202.0)%20%3A%20(B%20%3E%200.0%20%3F%203.0%20%3A%204.0)%3B%20float%20y%20%3D%20A%20%3C%200.0%20%3F%201.0%20%3A%20B%20%3C%200.0%20%3F%202.0%20%3A%203.0%3B%20return%20x%20%3D%3D%202.0%20%26%26%20y%20%3D%3D%202.0%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 161 162 163 1 aP 0
+up 161
+ul 164 161 A
+u 164 f 1 1.5
+ul 165 161 B
+u 165 f 1 -2.25
+ul 166 161 C
+u 166 f 1 0.5
+ul 167 161 D
+u 167 f 1 4
+ul 168 161 I
+u 168 i 1 7
+ul 169 161 J
+u 169 i 1 -3
+ul 170 161 K
+u 170 i 1 2
+ul 171 161 L
+u 171 i 1 0
+ul 172 161 T0
+ul 173 161 T1
+ul 174 161 T2
+u 172 i 1 0
+u 173 i 1 1
+u 174 i 1 2
+vw 72 0 4 8
+da 4 0 6 1
+ss 176 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Aflat%20out%20float%20A%3B%20flat%20out%20float%20B%3B%20flat%20out%20float%20C%3B%20flat%20out%20float%20D%3B%20flat%20out%20int%20I%3B%20flat%20out%20int%20J%3B%20flat%20out%20int%20K%3B%20flat%20out%20int%20L%3B%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 177 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Aflat%20in%20float%20A%3B%20flat%20in%20float%20B%3B%20flat%20in%20float%20C%3B%20flat%20in%20float%20D%3B%20flat%20in%20int%20I%3B%20flat%20in%20int%20J%3B%20flat%20in%20int%20K%3B%20flat%20in%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Afloat%20x%20%3D%20A%20%3E%200.0%20%3F%20(B%20%3E%200.0%20%3F%201.0%20%3A%202.0)%20%3A%20(B%20%3E%200.0%20%3F%203.0%20%3A%204.0)%3B%20float%20y%20%3D%20A%20%3C%200.0%20%3F%201.0%20%3A%20B%20%3C%200.0%20%3F%202.0%20%3A%203.0%3B%20return%20x%20%3D%3D%202.0%20%26%26%20y%20%3D%3D%202.0%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 175 176 177 3 aP 0 aF 1 aI 2
+up 175
+ul 178 175 T0
+ul 179 175 T1
+ul 180 175 T2
+u 178 i 1 0
+u 179 i 1 1
+u 180 i 1 2
+vw 76 0 4 8
+da 4 0 6 1
+ss 182 v %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aflat%20out%20float%20vOk%3B%0Afloat%20A%3B%20float%20B%3B%20float%20C%3B%20float%20D%3B%20int%20I%3B%20int%20J%3B%20int%20K%3B%20int%20L%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Afloat%20x%20%3D%20A%20%3E%200.0%20%3F%20(B%20%3E%200.0%20%3F%201.0%20%3A%202.0)%20%3A%20(B%20%3E%200.0%20%3F%203.0%20%3A%204.0)%3B%20float%20y%20%3D%20A%20%3C%200.0%20%3F%201.0%20%3A%20B%20%3C%200.0%20%3F%202.0%20%3A%203.0%3B%20return%20x%20%3D%3D%202.0%20%26%26%20y%20%3D%3D%202.0%3B%0A%7D%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20vOk%20%3D%20test()%20%3F%201.0%20%3A%200.0%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 183 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20float%20vOk%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%20%3D%20vOk%20%3E%200.5%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 181 182 183 3 aP 0 aF 1 aI 2
+up 181
+ul 184 181 T0
+ul 185 181 T1
+ul 186 181 T2
+u 184 i 1 0
+u 185 i 1 1
+u 186 i 1 2
+vw 80 0 4 8
+da 4 0 6 1
+ss 188 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 189 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Auniform%20float%20A%3B%20uniform%20float%20B%3B%20uniform%20float%20C%3B%20uniform%20float%20D%3B%20uniform%20int%20I%3B%20uniform%20int%20J%3B%20uniform%20int%20K%3B%20uniform%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Avec3%20v%20%3D%20A%20%3E%200.0%20%3F%20vec3(1.0%2C%202.0%2C%203.0)%20%3A%20vec3(4.0)%3B%20ivec2%20w%20%3D%20I%20%3C%200%20%3F%20ivec2(1)%20%3A%20ivec2(J%2C%20K)%3B%20return%20v%20%3D%3D%20vec3(1.0%2C%202.0%2C%203.0)%20%26%26%20w%20%3D%3D%20ivec2(-3%2C%202)%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 187 188 189 1 aP 0
+up 187
+ul 190 187 A
+u 190 f 1 1.5
+ul 191 187 B
+u 191 f 1 -2.25
+ul 192 187 C
+u 192 f 1 0.5
+ul 193 187 D
+u 193 f 1 4
+ul 194 187 I
+u 194 i 1 7
+ul 195 187 J
+u 195 i 1 -3
+ul 196 187 K
+u 196 i 1 2
+ul 197 187 L
+u 197 i 1 0
+ul 198 187 T0
+ul 199 187 T1
+ul 200 187 T2
+u 198 i 1 0
+u 199 i 1 1
+u 200 i 1 2
+vw 84 0 4 8
+da 4 0 6 1
+ss 202 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Aflat%20out%20float%20A%3B%20flat%20out%20float%20B%3B%20flat%20out%20float%20C%3B%20flat%20out%20float%20D%3B%20flat%20out%20int%20I%3B%20flat%20out%20int%20J%3B%20flat%20out%20int%20K%3B%20flat%20out%20int%20L%3B%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 203 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Aflat%20in%20float%20A%3B%20flat%20in%20float%20B%3B%20flat%20in%20float%20C%3B%20flat%20in%20float%20D%3B%20flat%20in%20int%20I%3B%20flat%20in%20int%20J%3B%20flat%20in%20int%20K%3B%20flat%20in%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Avec3%20v%20%3D%20A%20%3E%200.0%20%3F%20vec3(1.0%2C%202.0%2C%203.0)%20%3A%20vec3(4.0)%3B%20ivec2%20w%20%3D%20I%20%3C%200%20%3F%20ivec2(1)%20%3A%20ivec2(J%2C%20K)%3B%20return%20v%20%3D%3D%20vec3(1.0%2C%202.0%2C%203.0)%20%26%26%20w%20%3D%3D%20ivec2(-3%2C%202)%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 201 202 203 3 aP 0 aF 1 aI 2
+up 201
+ul 204 201 T0
+ul 205 201 T1
+ul 206 201 T2
+u 204 i 1 0
+u 205 i 1 1
+u 206 i 1 2
+vw 88 0 4 8
+da 4 0 6 1
+ss 208 v %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aflat%20out%20float%20vOk%3B%0Afloat%20A%3B%20float%20B%3B%20float%20C%3B%20float%20D%3B%20int%20I%3B%20int%20J%3B%20int%20K%3B%20int%20L%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Avec3%20v%20%3D%20A%20%3E%200.0%20%3F%20vec3(1.0%2C%202.0%2C%203.0)%20%3A%20vec3(4.0)%3B%20ivec2%20w%20%3D%20I%20%3C%200%20%3F%20ivec2(1)%20%3A%20ivec2(J%2C%20K)%3B%20return%20v%20%3D%3D%20vec3(1.0%2C%202.0%2C%203.0)%20%26%26%20w%20%3D%3D%20ivec2(-3%2C%202)%3B%0A%7D%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20vOk%20%3D%20test()%20%3F%201.0%20%3A%200.0%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 209 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20float%20vOk%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%20%3D%20vOk%20%3E%200.5%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 207 208 209 3 aP 0 aF 1 aI 2
+up 207
+ul 210 207 T0
+ul 211 207 T1
+ul 212 207 T2
+u 210 i 1 0
+u 211 i 1 1
+u 212 i 1 2
+vw 92 0 4 8
+da 4 0 6 1
+ss 214 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 215 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Auniform%20float%20A%3B%20uniform%20float%20B%3B%20uniform%20float%20C%3B%20uniform%20float%20D%3B%20uniform%20int%20I%3B%20uniform%20int%20J%3B%20uniform%20int%20K%3B%20uniform%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Abool%20t%20%3D%20A%20%3E%200.0%3B%20return%20!(!t)%20%26%26%20!(A%20%3C%200.0)%20%26%26%20!false%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 213 214 215 1 aP 0
+up 213
+ul 216 213 A
+u 216 f 1 1.5
+ul 217 213 B
+u 217 f 1 -2.25
+ul 218 213 C
+u 218 f 1 0.5
+ul 219 213 D
+u 219 f 1 4
+ul 220 213 I
+u 220 i 1 7
+ul 221 213 J
+u 221 i 1 -3
+ul 222 213 K
+u 222 i 1 2
+ul 223 213 L
+u 223 i 1 0
+ul 224 213 T0
+ul 225 213 T1
+ul 226 213 T2
+u 224 i 1 0
+u 225 i 1 1
+u 226 i 1 2
+vw 96 0 4 8
+da 4 0 6 1
+ss 228 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Aflat%20out%20float%20A%3B%20flat%20out%20float%20B%3B%20flat%20out%20float%20C%3B%20flat%20out%20float%20D%3B%20flat%20out%20int%20I%3B%20flat%20out%20int%20J%3B%20flat%20out%20int%20K%3B%20flat%20out%20int%20L%3B%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 229 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Aflat%20in%20float%20A%3B%20flat%20in%20float%20B%3B%20flat%20in%20float%20C%3B%20flat%20in%20float%20D%3B%20flat%20in%20int%20I%3B%20flat%20in%20int%20J%3B%20flat%20in%20int%20K%3B%20flat%20in%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Abool%20t%20%3D%20A%20%3E%200.0%3B%20return%20!(!t)%20%26%26%20!(A%20%3C%200.0)%20%26%26%20!false%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 227 228 229 3 aP 0 aF 1 aI 2
+up 227
+ul 230 227 T0
+ul 231 227 T1
+ul 232 227 T2
+u 230 i 1 0
+u 231 i 1 1
+u 232 i 1 2
+vw 100 0 4 8
+da 4 0 6 1
+ss 234 v %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aflat%20out%20float%20vOk%3B%0Afloat%20A%3B%20float%20B%3B%20float%20C%3B%20float%20D%3B%20int%20I%3B%20int%20J%3B%20int%20K%3B%20int%20L%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Abool%20t%20%3D%20A%20%3E%200.0%3B%20return%20!(!t)%20%26%26%20!(A%20%3C%200.0)%20%26%26%20!false%3B%0A%7D%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20vOk%20%3D%20test()%20%3F%201.0%20%3A%200.0%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 235 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20float%20vOk%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%20%3D%20vOk%20%3E%200.5%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 233 234 235 3 aP 0 aF 1 aI 2
+up 233
+ul 236 233 T0
+ul 237 233 T1
+ul 238 233 T2
+u 236 i 1 0
+u 237 i 1 1
+u 238 i 1 2
+vw 104 0 4 8
+da 4 0 6 1
+ss 240 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 241 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Auniform%20float%20A%3B%20uniform%20float%20B%3B%20uniform%20float%20C%3B%20uniform%20float%20D%3B%20uniform%20int%20I%3B%20uniform%20int%20J%3B%20uniform%20int%20K%3B%20uniform%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Abool%20a%20%3D%20A%20%3E%200.0%2C%20b%20%3D%20B%20%3E%200.0%3B%20bool%20c%20%3D%20a%20%3D%3D%20b%2C%20d%20%3D%20a%20!%3D%20b%3B%20return%20!c%20%26%26%20d%20%26%26%20(a%20%7C%7C%20b)%20%26%26%20!(a%20%26%26%20b)%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 239 240 241 1 aP 0
+up 239
+ul 242 239 A
+u 242 f 1 1.5
+ul 243 239 B
+u 243 f 1 -2.25
+ul 244 239 C
+u 244 f 1 0.5
+ul 245 239 D
+u 245 f 1 4
+ul 246 239 I
+u 246 i 1 7
+ul 247 239 J
+u 247 i 1 -3
+ul 248 239 K
+u 248 i 1 2
+ul 249 239 L
+u 249 i 1 0
+ul 250 239 T0
+ul 251 239 T1
+ul 252 239 T2
+u 250 i 1 0
+u 251 i 1 1
+u 252 i 1 2
+vw 108 0 4 8
+da 4 0 6 1
+ss 254 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Aflat%20out%20float%20A%3B%20flat%20out%20float%20B%3B%20flat%20out%20float%20C%3B%20flat%20out%20float%20D%3B%20flat%20out%20int%20I%3B%20flat%20out%20int%20J%3B%20flat%20out%20int%20K%3B%20flat%20out%20int%20L%3B%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 255 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Aflat%20in%20float%20A%3B%20flat%20in%20float%20B%3B%20flat%20in%20float%20C%3B%20flat%20in%20float%20D%3B%20flat%20in%20int%20I%3B%20flat%20in%20int%20J%3B%20flat%20in%20int%20K%3B%20flat%20in%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Abool%20a%20%3D%20A%20%3E%200.0%2C%20b%20%3D%20B%20%3E%200.0%3B%20bool%20c%20%3D%20a%20%3D%3D%20b%2C%20d%20%3D%20a%20!%3D%20b%3B%20return%20!c%20%26%26%20d%20%26%26%20(a%20%7C%7C%20b)%20%26%26%20!(a%20%26%26%20b)%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 253 254 255 3 aP 0 aF 1 aI 2
+up 253
+ul 256 253 T0
+ul 257 253 T1
+ul 258 253 T2
+u 256 i 1 0
+u 257 i 1 1
+u 258 i 1 2
+vw 112 0 4 8
+da 4 0 6 1
+ss 260 v %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aflat%20out%20float%20vOk%3B%0Afloat%20A%3B%20float%20B%3B%20float%20C%3B%20float%20D%3B%20int%20I%3B%20int%20J%3B%20int%20K%3B%20int%20L%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Abool%20a%20%3D%20A%20%3E%200.0%2C%20b%20%3D%20B%20%3E%200.0%3B%20bool%20c%20%3D%20a%20%3D%3D%20b%2C%20d%20%3D%20a%20!%3D%20b%3B%20return%20!c%20%26%26%20d%20%26%26%20(a%20%7C%7C%20b)%20%26%26%20!(a%20%26%26%20b)%3B%0A%7D%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20vOk%20%3D%20test()%20%3F%201.0%20%3A%200.0%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 261 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20float%20vOk%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%20%3D%20vOk%20%3E%200.5%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 259 260 261 3 aP 0 aF 1 aI 2
+up 259
+ul 262 259 T0
+ul 263 259 T1
+ul 264 259 T2
+u 262 i 1 0
+u 263 i 1 1
+u 264 i 1 2
+vw 116 0 4 8
+da 4 0 6 1
+ss 266 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20void%20main()%7B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 267 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Auniform%20float%20A%3B%20uniform%20float%20B%3B%20uniform%20float%20C%3B%20uniform%20float%20D%3B%20uniform%20int%20I%3B%20uniform%20int%20J%3B%20uniform%20int%20K%3B%20uniform%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Afloat%20x%20%3D%200.0%3B%20float%20y%20%3D%20(x%20%3D%202.0%2C%20x%20%2B%201.0)%3B%20int%20n%20%3D%200%3B%20for%20(int%20i%20%3D%200%2C%20j%20%3D%2010%3B%20i%20%3C%20j%3B%20i%2B%2B%2C%20j--)%20n%2B%2B%3B%20return%20x%20%3D%3D%202.0%20%26%26%20y%20%3D%3D%203.0%20%26%26%20n%20%3D%3D%205%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 265 266 267 1 aP 0
+up 265
+ul 268 265 A
+u 268 f 1 1.5
+ul 269 265 B
+u 269 f 1 -2.25
+ul 270 265 C
+u 270 f 1 0.5
+ul 271 265 D
+u 271 f 1 4
+ul 272 265 I
+u 272 i 1 7
+ul 273 265 J
+u 273 i 1 -3
+ul 274 265 K
+u 274 i 1 2
+ul 275 265 L
+u 275 i 1 0
+ul 276 265 T0
+ul 277 265 T1
+ul 278 265 T2
+u 276 i 1 0
+u 277 i 1 1
+u 278 i 1 2
+vw 120 0 4 8
+da 4 0 6 1
+ss 280 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Aflat%20out%20float%20A%3B%20flat%20out%20float%20B%3B%20flat%20out%20float%20C%3B%20flat%20out%20float%20D%3B%20flat%20out%20int%20I%3B%20flat%20out%20int%20J%3B%20flat%20out%20int%20K%3B%20flat%20out%20int%20L%3B%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 281 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Aflat%20in%20float%20A%3B%20flat%20in%20float%20B%3B%20flat%20in%20float%20C%3B%20flat%20in%20float%20D%3B%20flat%20in%20int%20I%3B%20flat%20in%20int%20J%3B%20flat%20in%20int%20K%3B%20flat%20in%20int%20L%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aout%20vec4%20o%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Afloat%20x%20%3D%200.0%3B%20float%20y%20%3D%20(x%20%3D%202.0%2C%20x%20%2B%201.0)%3B%20int%20n%20%3D%200%3B%20for%20(int%20i%20%3D%200%2C%20j%20%3D%2010%3B%20i%20%3C%20j%3B%20i%2B%2B%2C%20j--)%20n%2B%2B%3B%20return%20x%20%3D%3D%202.0%20%26%26%20y%20%3D%3D%203.0%20%26%26%20n%20%3D%3D%205%3B%0A%7D%0Avoid%20main()%7B%20o%20%3D%20test()%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 279 280 281 3 aP 0 aF 1 aI 2
+up 279
+ul 282 279 T0
+ul 283 279 T1
+ul 284 279 T2
+u 282 i 1 0
+u 283 i 1 1
+u 284 i 1 2
+vw 124 0 4 8
+da 4 0 6 1
+ss 286 v %23version%20300%20es%0Aprecision%20highp%20float%3B%20precision%20highp%20int%3B%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aF%3B%20layout(location%3D2)%20in%20vec4%20aI%3B%0Auniform%20sampler2D%20T0%3B%20uniform%20sampler2D%20T1%3B%20uniform%20sampler2D%20T2%3B%0Aflat%20out%20float%20vOk%3B%0Afloat%20A%3B%20float%20B%3B%20float%20C%3B%20float%20D%3B%20int%20I%3B%20int%20J%3B%20int%20K%3B%20int%20L%3B%0Abool%20near(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%201e-4*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(float%20a%2C%20float%20b)%7B%20return%20abs(a-b)%20%3C%3D%202e-3*max(1.0%2C%20max(abs(a)%2C%20abs(b)))%3B%20%7D%0Abool%20about(vec2%20a%2C%20vec2%20b)%7B%20return%20about(a.x%2Cb.x)%20%26%26%20about(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec2%20a%2C%20vec2%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%3B%20%7D%0Abool%20near(vec3%20a%2C%20vec3%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%3B%20%7D%0Abool%20near(vec4%20a%2C%20vec4%20b)%7B%20return%20near(a.x%2Cb.x)%20%26%26%20near(a.y%2Cb.y)%20%26%26%20near(a.z%2Cb.z)%20%26%26%20near(a.w%2Cb.w)%3B%20%7D%0A%0Abool%20test()%7B%0Afloat%20x%20%3D%200.0%3B%20float%20y%20%3D%20(x%20%3D%202.0%2C%20x%20%2B%201.0)%3B%20int%20n%20%3D%200%3B%20for%20(int%20i%20%3D%200%2C%20j%20%3D%2010%3B%20i%20%3C%20j%3B%20i%2B%2B%2C%20j--)%20n%2B%2B%3B%20return%20x%20%3D%3D%202.0%20%26%26%20y%20%3D%3D%203.0%20%26%26%20n%20%3D%3D%205%3B%0A%7D%0Avoid%20main()%7B%20A%3DaF.x%3B%20B%3DaF.y%3B%20C%3DaF.z%3B%20D%3DaF.w%3B%20I%3Dint(aI.x)%3B%20J%3Dint(aI.y)%3B%20K%3Dint(aI.z)%3B%20L%3Dint(aI.w)%3B%20vOk%20%3D%20test()%20%3F%201.0%20%3A%200.0%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D%0A
+ss 287 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20float%20vOk%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%20%3D%20vOk%20%3E%200.5%20%3F%20vec4(0.0%2C1.0%2C0.0%2C1.0)%20%3A%20vec4(1.0%2C0.0%2C0.0%2C1.0)%3B%20%7D%0A
+lp 285 286 287 3 aP 0 aF 1 aI 2
+up 285
+ul 288 285 T0
+ul 289 285 T1
+ul 290 285 T2
+u 288 i 1 0
+u 289 i 1 1
+u 290 i 1 2
+vw 128 0 4 8
+da 4 0 6 1
+pr

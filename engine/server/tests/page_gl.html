@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D canvas</title>
+<style>
+/* a page that draws with WebGL 2 the way the app's sky and game pages do: a canvas sized
+   from its box once the box is known, shaders with uniforms and loops, points, lines,
+   blending, the page's own boxes over the canvas (a solid one, a see-through one), a second
+   3D canvas with alpha, a 2D canvas beside them */
+body { margin: 8px; background: #0e1116; color: #d8dee6; font-family: sans-serif; font-size: 13px; }
+#wrap { position: relative; height: 320px; border: 1px solid #334; background: #02050c; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#badge { position: absolute; left: 10px; top: 10px; padding: 4px 8px; border-left: 12px solid #ff3355; background: rgba(8, 16, 32, 0.6); color: #fff; }
+#veil { position: absolute; left: 56%; top: 57%; width: 4%; height: 6%; background: rgba(255, 255, 255, 0.5); }
+#row { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+#hero { width: 96px; height: 96px; background: #223; }
+#map { width: 120px; height: 68px; border: 1px solid #334; }
+</style>
+</head>
+<body>
+<h2 id="title">3D canvas</h2>
+<div id="wrap"><canvas id="gl"></canvas><div id="badge">over the canvas</div><div id="veil"></div></div>
+<div id="row"><canvas id="hero" width="96" height="96"></canvas><canvas id="map" width="120" height="68"></canvas><span id="said">starting</span></div>
+<script>
+(function () {
+  "use strict";
+  var wrap = document.getElementById("wrap"), cvs = document.getElementById("gl"), said = document.getElementById("said");
+  var gl = cvs.getContext("webgl2", { antialias: false, alpha: false });
+  if (!gl) { said.textContent = "no webgl2"; return; }
+  var W = 0, H = 0;
+  function resize() {
+    var r = wrap.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    W = Math.floor(r.width * dpr); H = Math.floor(r.height * dpr);
+    cvs.width = W; cvs.height = H; gl.viewport(0, 0, W, H);
+  }
+  window.addEventListener("resize", resize); resize();
+  function sh(t, src) { var s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  function prog(vs, fs) { var p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; }
+  // the ground: one triangle over everything, a shader with a loop, noise and a uniform it branches on
+  var pBg = prog("#version 300 es\nvoid main(){ vec2 v=vec2((gl_VertexID==1)?3.0:-1.0,(gl_VertexID==2)?3.0:-1.0); gl_Position=vec4(v,0.0,1.0); }",
+    "#version 300 es\nprecision highp float; uniform vec2 uRes; uniform float uTime; uniform int uMode; out vec4 o;\n" +
+    "float hash(vec2 p){ p=fract(p*vec2(123.34,345.45)); p+=dot(p,p+34.345); return fract(p.x*p.y); }\n" +
+    "float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }\n" +
+    "float fbm(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<4;i++){ v+=a*noise(p); p*=2.02; a*=0.5; } return v; }\n" +
+    "void main(){ vec2 uv=gl_FragCoord.xy/uRes; vec3 c=mix(vec3(0.02,0.05,0.10), vec3(0.10,0.22,0.30), uv.y);\n" +
+    "  if(uMode==1){ c+=vec3(0.10,0.20,0.12)*fbm(uv*6.0+vec2(uTime*0.1,0.0)); } else { c=vec3(1.0,0.0,1.0); }\n" +
+    "  float d=length(uv-vec2(0.5,0.45))-0.18; c=mix(c, vec3(0.95,0.75,0.3), smoothstep(0.01,-0.01,d)); o=vec4(c,1.0); }");
+  // points and lines with their own colours
+  var pPts = prog("#version 300 es\nlayout(location=0) in vec3 aP; layout(location=1) in vec4 aC; uniform float uTime; out vec4 vC;\n" +
+    "void main(){ vC=aC; gl_Position=vec4(aP.xy,0.0,1.0); gl_PointSize=aP.z*(1.0+0.2*sin(uTime*3.0)); }",
+    "#version 300 es\nprecision highp float; in vec4 vC; out vec4 o; void main(){ vec2 q=gl_PointCoord*2.0-1.0; float a=exp(-dot(q,q)*3.0)*vC.a; if(a<0.02) discard; o=vec4(vC.rgb,a); }");
+  var pLin = prog("#version 300 es\nlayout(location=0) in vec3 aP; layout(location=1) in vec4 aC; out vec4 vC; void main(){ vC=aC; gl_Position=vec4(aP.xy,0.0,1.0); }",
+    "#version 300 es\nprecision highp float; in vec4 vC; out vec4 o; void main(){ o=vC; }");
+  var pts = [], cols = [], lines = [], lcols = [];
+  for (var i = 0; i < 24; i++) { var a = i / 24 * 6.2832, r = 0.35 + 0.4 * ((i * 7) % 5) / 5; pts.push(Math.cos(a) * r, Math.sin(a) * r * 0.9, 6 + (i % 4) * 5); cols.push(0.6 + 0.4 * (i % 2), 0.8, 1.0 - 0.5 * (i % 3) / 2, 0.9); }
+  for (var j = 0; j < 12; j++) { var b = j / 12 * 6.2832; lines.push(0, 0, 0, Math.cos(b) * 0.9, Math.sin(b) * 0.85, 0); lcols.push(0.3, 0.5, 0.8, 0.0, 0.3, 0.5, 0.8, 0.7); }
+  function vao(a, b) {
+    var v = gl.createVertexArray(); gl.bindVertexArray(v);
+    var x = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, x); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    var y = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, y); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(b), gl.STATIC_DRAW); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
+    gl.bindVertexArray(null); return v;
+  }
+  var vPts = vao(pts, cols), vLin = vao(lines, lcols), frames = 0, taps = 0;
+  // the second 3D canvas: a see-through one (the page shows through where nothing is drawn)
+  var hero = document.getElementById("hero"), hgl = hero.getContext("webgl2", { alpha: true, antialias: false });
+  var hp = null;
+  if (hgl) {
+    var hs = function (t, src) { var s = hgl.createShader(t); hgl.shaderSource(s, src); hgl.compileShader(s); return s; };
+    hp = hgl.createProgram();
+    hgl.attachShader(hp, hs(hgl.VERTEX_SHADER, "#version 300 es\nin vec2 a; out vec2 vP; void main(){ vP=a*2.0-1.0; gl_Position=vec4(vP,0.0,1.0); }"));
+    hgl.attachShader(hp, hs(hgl.FRAGMENT_SHADER, "#version 300 es\nprecision highp float; in vec2 vP; uniform float uT; out vec4 o; void main(){ float d=length(vP)-0.6-0.1*sin(uT); float a=smoothstep(0.02,-0.02,d); if(a<0.01) discard; o=vec4(vec3(0.2,0.8,0.7)*a,a); }"));
+    hgl.bindAttribLocation(hp, 0, "a"); hgl.linkProgram(hp);
+    var hb = hgl.createBuffer(); hgl.bindBuffer(hgl.ARRAY_BUFFER, hb); hgl.bufferData(hgl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]), hgl.STATIC_DRAW);
+    hgl.enableVertexAttribArray(0); hgl.vertexAttribPointer(0, 2, hgl.FLOAT, false, 0, 0);
+  }
+  var map = document.getElementById("map").getContext("2d");
+  cvs.addEventListener("pointerdown", function () { taps++; });
+  function frame(t) {
+    var s = t * 0.001;
+    gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.disable(gl.BLEND);
+    gl.useProgram(pBg); gl.uniform2f(gl.getUniformLocation(pBg, "uRes"), W, H); gl.uniform1f(gl.getUniformLocation(pBg, "uTime"), s); gl.uniform1i(gl.getUniformLocation(pBg, "uMode"), 1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(pLin); gl.bindVertexArray(vLin); gl.drawArrays(gl.LINES, 0, 24);
+    gl.useProgram(pPts); gl.uniform1f(gl.getUniformLocation(pPts, "uTime"), s); gl.bindVertexArray(vPts); gl.drawArrays(gl.POINTS, 0, 24);
+    gl.bindVertexArray(null);
+    if (hp) { hgl.viewport(0, 0, 96, 96); hgl.clearColor(0, 0, 0, 0); hgl.clear(hgl.COLOR_BUFFER_BIT); hgl.useProgram(hp); hgl.uniform1f(hgl.getUniformLocation(hp, "uT"), s); hgl.drawArrays(hgl.TRIANGLES, 0, 6); }
+    map.fillStyle = "#0a1420"; map.fillRect(0, 0, 120, 68); map.fillStyle = "#e6c84a"; map.fillRect(10 + (frames % 100), 30, 6, 6);
+    frames++;
+    if (frames % 10 === 0) said.textContent = "frames " + (frames >= 30 ? "30+" : frames) + " size " + (W > 300 && H > 200 ? "set" : W + "x" + H) + " taps " + taps;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

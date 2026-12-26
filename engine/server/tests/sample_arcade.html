@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Arcade</title>
+<style>
+body { margin: 0; background: #0b0f0e; color: #d8e8de; font-size: 15px; }
+.lb-btn { background: #16221d; border: 1px solid #2c4a3a; color: #9fc7b0; }
+</style></head>
+<body>
+<div data-reorderable>
+<section id="arc-sec-1" class="span-12" style="border:1px solid #2e4d3c;border-radius:8px;padding:12px 16px;">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+<h2 style="margin:0;font-size:15px;letter-spacing:.08em;">ARCADE — play, own, preserve</h2>
+<button class="lb-btn" style="padding:4px 12px;cursor:pointer;">Lite</button>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;font:12px monospace;">
+<button class="lb-btn arc-pick" style="padding:4px 14px;cursor:pointer;">WORMIE</button>
+<button class="lb-btn arc-pick" style="padding:4px 14px;cursor:pointer;">BRICKFALL</button>
+<button class="lb-btn arc-pick" style="padding:4px 14px;cursor:pointer;">DRIFTER</button>
+<button class="lb-btn arc-pick" style="padding:4px 14px;cursor:pointer;">STACK-16</button>
+<span id="arc-score" style="margin-left:auto;align-self:center;color:#d4c879;">score 0</span>
+</div>
+<div style="margin-top:8px;background:#000;border:1px solid #2e4d3c;border-radius:6px;display:flex;justify-content:center;">
+<canvas id="arc-canvas" width="640" height="640" style="width:100%;max-width:640px;height:auto;aspect-ratio:1/1;display:block;"></canvas>
+</div>
+<div style="font:11px monospace;opacity:.55;margin-top:4px;">arrows move · space fires/retries/resets</div>
+</section>
+<p>A small one in a line of text: <canvas width="60" height="20" style="background:#3564b4"></canvas> and one with no size given:</p>
+<canvas style="background:#18222a"></canvas>
+</div>
+</body></html>

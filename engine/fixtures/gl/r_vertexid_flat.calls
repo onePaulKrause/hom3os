@@ -1,0 +1,7 @@
+ctx 48 48 1 1 0 0 0 0 2
+ss 2 v %23version%20300%20es%0Aflat%20out%20int%20vK%3B%20out%20float%20vS%3B%20void%20main()%7B%20vec2%20v%3Dvec2((gl_VertexID%3D%3D1)%3F3.0%3A-1.0%2C(gl_VertexID%3D%3D2)%3F3.0%3A-1.0)%3B%20vK%3Dgl_VertexID%2B5%3B%20vS%3Dfloat(gl_VertexID)%3B%20gl_Position%3Dvec4(v%2C0.0%2C1.0)%3B%20%7D
+ss 3 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20flat%20in%20int%20vK%3B%20in%20float%20vS%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3Dvec4(float(vK)%2F10.0%2C%20vS*0.5%2C%200.25%2C%201.0)%3B%20%7D
+lp 1 2 3 0
+up 1
+da 4 0 3 1
+pr

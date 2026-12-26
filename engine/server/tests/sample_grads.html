@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Gradients</title>
+<style>
+/* backgrounds a browser paints: linear gradients at any angle with their stops where the page
+   puts them, radial ones, repeating ones, several layers, over what is under them (the engine
+   and the reference lay them out the same, layoutcheck.py) */
+body { background: #0b0e0c; color: #e8eef5; font-size: 14px; margin: 12px;
+  background-image: linear-gradient(#14201a 1px, transparent 1px), linear-gradient(90deg, #14201a 1px, transparent 1px);
+  background-size: 32px 32px; background-position: -1px -1px; }
+.g { height: 64px; margin: 0 0 12px; padding: 8px 12px; }
+.bar { background: linear-gradient(180deg, rgba(18,23,20,0.95), rgba(11,14,12,0.85)); border-bottom: 1px solid #2a3a30; }
+.fade { width: 120px; background: linear-gradient(90deg, #1d2a22 55%, transparent); }
+.card { background: linear-gradient(165deg, #1a1a26 0%, #14141e 100%); border: 1px solid #2a2a3a; border-radius: 10px; }
+.corner { background: linear-gradient(to top right, #3fb6ff, #7cffb0 40%, #f5c542); }
+.three { background: linear-gradient(90deg, #e5133c, #f5c542 30% 45%, #3fb950 80%); }
+.dim { height: 120px; background: radial-gradient(circle at center, #2a2a2a 0%, #000 100%); }
+.sky { height: 120px; background: radial-gradient(ellipse at 50% -10%, rgba(90,170,220,0.5), transparent 55%), linear-gradient(180deg, #0a1d30 0%, #071523 45%, #050f1a 100%); }
+.room { height: 120px; background: radial-gradient(120% 90% at 50% 30%, #123048 0%, #081826 55%, #020a12 100%); }
+.helm { width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #0e2a42, #05101c); border: 2px solid #3fb6ff; }
+.stripes { background: repeating-linear-gradient(45deg, #2f81f7 0 10px, #16202c 10px 20px); }
+.rings { height: 100px; background: repeating-radial-gradient(circle at 30% 50%, #f5c542 0 4px, transparent 4px 12px), #101820; }
+.side { background: linear-gradient(to right, #7a5518 10px, transparent 10px), #16202c; }
+.glow { height: 90px; background: radial-gradient(closest-side, rgba(124,255,176,0.6), transparent); }
+</style></head><body>
+<div class="g bar">A bar a little see-through, darker to its foot</div>
+<div class="g fade">Solid to 55%, then fading</div>
+<div class="g card">A card at 165 degrees, rounded</div>
+<div class="g corner">Toward the top right corner, three stops</div>
+<div class="g three">Stops with two places: a band of one colour</div>
+<div class="g dim">A circle from the middle out to the corners</div>
+<div class="g sky">An ellipse above the box over a linear layer</div>
+<div class="g room">An ellipse of its own size</div>
+<div class="g helm"></div>
+<div class="g stripes">Repeating stripes</div>
+<div class="g rings">Repeating rings over a colour</div>
+<div class="g side">A hard edge 10 px in</div>
+<div class="g glow">Out to the closest side</div>
+</body></html>

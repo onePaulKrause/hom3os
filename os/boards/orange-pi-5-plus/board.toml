@@ -1,0 +1,27 @@
+# One file per board. tools/boards.py builds the tables in BOARDS.md and README.md from these files.
+name = "Orange Pi 5 Plus"
+chip = "RK3588"
+status = "tested"            # tested, community or in progress
+kept_by = "HOM3"             # for your own port: your GitHub name, like "@yourname"
+place = 1                    # optional: where it stands in the tables
+image = "alpha 1"            # optional: the newest official image for this board
+ram_tested = ["16 GB"]
+
+# state: yes, partly, no, planned or untested
+# seen:  the last day it was seen working on this board
+# note:  anything a reader has to know (it becomes a footnote)
+[works]
+card         = { state = "yes", seen = 2026-12-25 }
+serial       = { state = "yes", seen = 2026-11-16 }
+panel        = { state = "yes", seen = 2026-12-25, note = "MIPI panels of 800 x 1280 with a Goodix GT9271 touch controller. The image has no panel's settings: panel.txt on the card says how to write yours" }
+hdmi         = { state = "yes", seen = 2026-12-25 }
+mouse        = { state = "yes", seen = 2026-12-25 }
+keyboard     = { state = "yes", seen = 2026-12-25 }
+sound        = { state = "partly", seen = 2026-12-25, note = "HOM3OS plays its own start sound on the headphone jack and the speaker connector. The app has no sound yet" }
+app          = { state = "yes", seen = 2026-12-25 }
+linux_window = { state = "yes", seen = 2026-11-16, note = "HOM3 Linux isn't in alpha 1's image" }
+linux_full   = { state = "yes", seen = 2026-12-11, note = "HOM3 Linux isn't in alpha 1's image" }
+storage      = { state = "no" }
+network      = { state = "no", note = "HOM3OS has no driver for the board's network ports yet" }
+wifi_bt      = { state = "planned" }
+mesh         = { state = "planned" }

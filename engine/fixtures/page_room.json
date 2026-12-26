@@ -1,0 +1,38 @@
+{
+ "t": "screen",
+ "x": "Vault",
+ "c": [
+  {
+   "t": "text",
+   "x": "Enter the room PIN."
+  },
+  {
+   "t": "field",
+   "x": "",
+   "n": "rpin",
+   "v": "",
+   "ph": "room PIN",
+   "s": "secret",
+   "km": "num"
+  },
+  {
+   "t": "button",
+   "x": "unlock",
+   "send": [
+    {
+     "action": "/api/room/vault/unlock",
+     "method": "post",
+     "enc": "json",
+     "vals": {
+      "pin": "$rpin"
+     },
+     "after": "/"
+    }
+   ],
+   "s": "primary"
+  }
+ ],
+ "page": true,
+ "at": "/room/vault/unlock?next=%2F",
+ "theme": "gamer"
+}

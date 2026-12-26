@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Turned boxes and a player</title>
+<style>
+/* transforms (turned, scaled, skewed and flipped boxes; a room seen in perspective, as the
+   Library page's; a room whose walls keep their depth, preserve-3d, as the Parlor's, its back
+   wall and floor larger than a layer), an audio player's controls (as the Comms page's radio),
+   and grids with rows written out, items put on rows and aligned in their cells (the Parlor's
+   pad), drop shadows (filter: drop-shadow, the HOM3 mark's glow), fields with a border that
+   names a variable never set (none, as Comms' send form) and textareas' resize grips, a row of
+   words shrunk to them exactly (the top bar's figures), a form whose fields and button stand on
+   lines of their own (their exact heights and the line's leading, as Comms' send form), boxes
+   shaped by aspect-ratio (Last Light's canvas, the media tiles), and empty inline elements whose
+   line height still stands in their line (Library's stats) or whose box shows (a chip): laid
+   out and drawn the same by the engine and the reference (layoutcheck.py) */
+body { background: #0b0f14; color: #e8eef5; font-size: 15px; margin: 12px; }
+.tfrow { display: flex; gap: 24px; margin: 24px 16px; align-items: center; }
+.tb { width: 70px; height: 40px; background: #3564b4; color: #fff; border: 2px solid #9cf; display: flex; align-items: center; justify-content: center; }
+.tr1 { transform: rotate(30deg); }
+.ts1 { transform: scale(1.3, 0.8); }
+.tk1 { transform: skewX(20deg); }
+.to1 { transform: rotate(45deg); transform-origin: left top; }
+.tflip { transform: rotateY(180deg); backface-visibility: hidden; }
+.tm1 { transform: matrix(1, 0.2, 0, 1, 6, 0); }
+.room3 { position: relative; width: 260px; height: 160px; margin: 20px 16px; perspective: 400px; perspective-origin: 50% 40%; background: #18222a; overflow: hidden; }
+.room3 .w { position: absolute; left: 0; top: 10%; bottom: 10%; width: 40%; background: linear-gradient(90deg, #2c6, #163); transform-origin: left center; transform: rotateY(50deg); }
+.room3 .f { position: absolute; left: -10%; right: -10%; bottom: 0; height: 40%; background: #456; transform-origin: bottom center; transform: rotateX(-60deg); }
+.aud { margin: 8px 16px; padding: 8px; background: #0b1410; }
+.vp3 { position: relative; width: 300px; height: 190px; margin: 16px; overflow: hidden; background: #05080a; perspective: 600px; }
+.world3 { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateY(-20deg) translate3d(0, 0, -200px); }
+.fc { position: absolute; transform-style: preserve-3d; backface-visibility: hidden; }
+.gr { background-color: #05080a; background-image: linear-gradient(rgba(124,255,176,0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(124,255,176,0.45) 1px, transparent 1px); background-size: 50px 50px; }
+.sw3 { background: #12261c; }
+.pt3 { background: #0a1a12; border: 1px solid #7cffb0; color: #dff7ea; font-size: 12px; padding: 6px; }
+.tot3 { background: #03090d; border: 2px solid #7cffb0; color: #7cffb0; font-size: 14px; padding: 8px; }
+.pad3 { position: absolute; right: 10px; bottom: 10px; display: grid; grid-template-columns: repeat(3, 28px); grid-template-rows: repeat(2, 28px); gap: 4px; }
+.pb3 { display: grid; place-items: center; background: rgba(124,255,176,0.12); border: 1px solid rgba(124,255,176,0.4); border-radius: 6px; color: #7cffb0; font-size: 12px; }
+.g3 { display: grid; grid-template-columns: 80px 1fr 60px; grid-template-rows: 40px minmax(30px, auto) 50px; gap: 6px; margin: 12px 16px; background: #102030; }
+.g3 > div { background: #2a4a6a; padding: 4px; }
+.g4 { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; align-items: end; gap: 4px; margin: 12px 16px; background: #201030; }
+.g4 > div { background: #5a3a7a; padding: 4px 8px; }
+.ds3 { display: flex; gap: 24px; align-items: center; margin: 12px 16px; padding: 16px; background: #0b0f14; }
+.mk3 { width: 40px; height: 40px; fill: #0affc0; filter: drop-shadow(0 0 4px #34f5a0); }
+.dsb { padding: 6px 12px; background: #3564b4; border-radius: 6px; filter: drop-shadow(4px 6px 3px rgba(0, 0, 0, .6)); }
+.dst { color: #ffd15c; filter: drop-shadow(0 0 2px #ff5c7a); }
+.f3 { margin: 12px 16px; padding: 12px; background: #0e0e16; }
+.f3 textarea, .f3 input { width: 100%; background: #1c1c2a; color: #d7e6dd; border: 1px solid var(--never-set); padding: 6px 8px; font-size: 12px; margin-bottom: 6px; border-radius: 3px; box-sizing: border-box; }
+.f3 .f3b { border: 1px solid #456; }
+.meta3 { display: flex; gap: 24px; font-size: 11px; letter-spacing: 0.5px; width: 230px; margin: 12px 16px; color: #8a9; }
+.meta3 b { color: #dfe; }
+.sf3 { margin: 12px 16px; padding: 12px; background: #0e0e16; font: 13px/19.5px monospace; }
+.sf3 select, .sf3 textarea { width: 100%; min-height: 44px; box-sizing: border-box; background: #1c1c2a; color: #cde; border: 0; padding: 6px 8px; font-size: 16px; margin-bottom: 6px; }
+.sf3 button { min-height: 44px; background: #2d4a8f; border: none; color: white; padding: 6px 14px; font-size: 12px; }
+.sf3 span { margin-left: 10px; font-size: 11px; line-height: 16.5px; }
+.ar3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 12px 16px; }
+.ar3 div { aspect-ratio: 16/10; background: #16283f; border: 1px solid #22384f; }
+.arc3 { width: 60%; aspect-ratio: 16/9; height: auto; display: block; margin: 12px 16px; border: 2px solid #14b8a6; box-sizing: border-box; background: #04090c; }
+.arw3 { width: 40%; aspect-ratio: 4/1; margin: 12px 16px; background: #234; font-size: 12px; }
+.st3 { margin: 12px 16px; font: 11px/16.5px monospace; color: #9ab; }
+.st3 .num { font-size: 16px; line-height: 24px; }
+.st3 .chip { padding: 0 6px; background: #4a6; border: 1px solid #8c8; margin: 0 4px; }
+</style></head><body>
+<div class="tfrow"><div class="tb tr1">rot</div><div class="tb ts1">scale</div><div class="tb tk1">skew</div><div class="tb to1">origin</div><div class="tb tflip">back</div><div class="tb tm1">matrix</div></div>
+<div class="room3"><div class="w"></div><div class="f"></div></div>
+<div class="aud"><audio controls style="width: 100%; margin-top: 8px"></audio><audio controls></audio> <audio controls style="width: 150px"></audio><audio><source src="none.mp3">no controls: not shown</audio><audio controls style="display: block; width: 260px; height: 80px"></audio><audio controls style="display: block; width: 90px"></audio></div>
+<div class="vp3"><div class="world3">
+<div class="fc gr" style="width: 700px; height: 1000px; left: -350px; top: -500px; transform: translate3d(0, 80px, 0) rotateX(90deg)"></div>
+<div class="fc gr" style="width: 700px; height: 200px; left: -350px; top: -100px; transform: translate3d(0, -20px, -500px) rotateY(0deg)"><div class="fc pt3" style="left: 420px; top: 40px; width: 180px; height: 90px; transform: translateZ(2px)">a painting on the back wall</div></div>
+<div class="fc sw3" style="width: 1000px; height: 200px; left: -500px; top: -100px; transform: translate3d(-350px, -20px, 0) rotateY(90deg)"></div>
+<div class="fc sw3" style="width: 1000px; height: 200px; left: -500px; top: -100px; transform: translate3d(350px, -20px, 0) rotateY(-90deg)"></div>
+<div class="fc gr" style="width: 700px; height: 200px; left: -350px; top: -100px; transform: translate3d(0, -20px, 500px) rotateY(180deg)"></div>
+<div class="fc tot3" style="width: 110px; height: 140px; left: -55px; top: -70px; transform: translate3d(30px, 0, -250px) rotateY(0deg)">STATUS<br>all well</div>
+<div class="fc tot3" style="width: 110px; height: 140px; left: -55px; top: -70px; transform: translate3d(30px, 0, -248px) rotateY(180deg)">the back</div>
+</div><div class="pad3"><div class="pb3" style="grid-column:2;grid-row:1;">&#9650;</div><div class="pb3" style="grid-column:1;grid-row:2;">&#9664;</div><div class="pb3" style="grid-column:2;grid-row:2;">&#9660;</div><div class="pb3" style="grid-column:3;grid-row:2;">&#9654;</div></div></div>
+<div class="g3"><div>one</div>loose words in the grid<div style="grid-row: 1 / span 2; grid-column: 3">tall</div><div style="place-self: center">mid</div><div style="justify-self: end; align-self: start">end</div><div style="grid-row: 3">third row</div></div>
+<div class="ds3"><svg class="mk3" viewBox="0 0 24 24"><rect x="7" y="0" width="10" height="9"/><rect x="2" y="7" width="7" height="15"/><rect x="15" y="7" width="7" height="15"/></svg><span class="dsb">shadowed</span><span class="dst">glowing words</span></div>
+<div class="f3"><textarea rows="3" placeholder="message body"></textarea><textarea class="f3b" rows="2">a framed one</textarea><textarea rows="2" style="resize: none">no grip</textarea><input value="no border"></div>
+<div class="meta3"><span>LOCAL :: <b></b></span><span>CLOUD :: <b></b></span><span>RAM <b>0%</b></span><span>
+    BTC <b>9.1</b>
+  </span></div>
+<div class="sf3"><div style="font-size: 12px; line-height: 18px; margin-bottom: 6px"><b>Send to a peer</b></div><select><option>-- pick a trusted peer --</option></select><textarea rows="3" placeholder="message body"></textarea><button>Send</button><span>sent</span></div>
+<div class="ar3"><div></div><div>tile</div><div></div></div>
+<canvas class="arc3" width="960" height="540"></canvas>
+<div class="arw3">a box shaped four to one that its words outgrow: it grows to hold them, as a browser's does</div>
+<div class="st3"><div><span class="num"></span> artifacts</div><div>0.0 MB compressed</div><div>before <span class="chip"></span> after</div><div><span class="chip"></span></div><div><span class="num"></span></div><div>one<br><span class="num"></span><br>three</div></div>
+<div class="g4"><div>a</div><div style="padding: 14px 8px">taller</div><div style="align-self: start; justify-self: stretch">top</div><div style="place-self: end start">corner</div>words</div>
+</body></html>

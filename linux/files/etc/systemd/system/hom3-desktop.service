@@ -1,0 +1,11 @@
+[Unit]
+Description=HOM3: the desktop HOM3OS asked for
+After=local-fs.target
+Before=accounts-daemon.service display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/hom3-desktop
+
+[Install]
+WantedBy=multi-user.target

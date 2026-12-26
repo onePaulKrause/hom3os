@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edges</title>
+<style>
+/* where boxes meet: margins that meet across a box's edge (a heading at the top of a section, a
+   paragraph at its foot), and the lines drawn on some sides only or in colours of their own (a
+   rule under a row, an accent bar down one side) */
+body { margin: 8px; background: #0e1116; color: #ccc; font-family: sans-serif; font-size: 13px; }
+h3 { font-size: 14px; margin: 16px 0 6px; color: #9fb3c8; }
+section { background: #151a21; }
+.pad { padding: 10px; }
+.flex { display: flex; gap: 8px; background: #1b2028; }
+.clip { overflow: hidden; background: #1b2028; }
+.row { border-bottom: 1px solid #556; padding: 6px; }
+.acc { border-left: 3px solid #e6c84a; padding: 6px 10px; margin: 6px 0; background: #161b22; }
+.mix { border: 1px solid #334; border-left: 4px solid #4ec27a; padding: 8px; margin: 6px 0; }
+.top { border-top: 2px solid #e0605a; padding: 6px; }
+.sides { border-style: solid; border-width: 2px 6px; border-color: #e0605a #4ec27a; padding: 6px; margin: 6px 0; }
+.cur { color: #6cb4ff; border: 2px solid; padding: 6px; margin: 6px 0; }
+.lc { border: 1px solid #445; border-left-color: #e6c84a; padding: 6px; margin: 6px 0; }
+.plain { list-style: none; padding: 0; }
+.tall li { line-height: 1.6; }
+.roman { list-style-type: upper-roman; }
+</style>
+</head>
+<body>
+<section id="s1">
+  <h3 id="h1">a heading at the top of a section with no padding</h3>
+  <p id="p1">Its margin goes out past the section's top, as a browser's does.</p>
+  <p id="p2">The last paragraph's margin goes out past its foot.</p>
+</section>
+<section class="pad" id="s2">
+  <h3 id="h2">padding keeps the margins in</h3>
+  <p id="p3">Inside the padding.</p>
+</section>
+<div id="d1"><div id="d2"><p id="p4">two boxes deep</p></div></div>
+<div class="flex" id="f1"><p id="p5">in a flex row</p><p id="p6">its own margins</p></div>
+<div class="clip" id="c1"><p id="p7">in a box that clips</p></div>
+<pre id="pre1">pre keeps its margins</pre>
+<h5 id="h5">h5</h5>
+<h6 id="h6">h6</h6>
+<dl id="dl1"><dt id="dt1">term</dt><dd id="dd1">its description, set in</dd></dl>
+<div class="row" id="r1">row one: a line under it</div>
+<div class="row" id="r2">row two</div>
+<div class="acc" id="a1">an accent bar on the left</div>
+<div class="mix" id="m1">a frame with a green left edge</div>
+<div class="top" id="t1">a red line on top</div>
+<div class="sides" id="sd1">red top and bottom, green sides</div>
+<div class="cur" id="cu1">a frame in the text's own colour</div>
+<div class="lc" id="lc1">a frame with a yellow left edge (its -color)</div>
+<ul id="ul1"><li id="li1">a disc before each item</li><li>second item<ul><li id="li3">a circle, one list in</li></ul></li></ul>
+<ol id="ol1"><li id="li4">numbered</li><li>from one</li></ol>
+<ol start="5" class="tall" id="ol2"><li id="li6">from five, taller lines</li><li>six</li></ol>
+<ul class="plain" id="ul2"><li id="li8">no marker</li></ul>
+<ol class="roman"><li id="li9">upper roman</li><li>two</li></ol>
+</body>
+</html>

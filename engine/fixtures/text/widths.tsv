@@ -1,0 +1,1752 @@
+# Text widths as Chromium 153 lays them out (CSS px, laid out for an 800-px panel at 615 CSS px; DejaVu faces;
+# measured Nov 25 2026): kind (0 sans, 1 bold, 2 mono, 4 serif, 5 serif bold), size px, width, text
+0	11	177.375	Hello world, the quick brown fox
+0	11	70.515625	DASHBOARD
+0	11	43.140625	PARLOR
+0	11	36.875	TRADE
+0	11	59.109375	RESEARCH
+0	11	45.3125	LIBRARY
+0	11	54.171875	SETTINGS
+0	11	60.5	LASTLIGHT
+0	11	77	MEMORABILIA
+0	11	154.703125	First time here? Finish setup
+0	11	83.125	Input & display
+0	11	86.09375	Touch keyboard
+0	11	281.1875	Auto shows it on touch screens without a keyboard
+0	11	104.609375	Scrambled PIN pad
+0	11	267.296875	Randomizes digit order for unlock and approvals
+0	11	150.515625	Two quick spaces insert ". "
+0	11	229.65625	PREPARES EVERYTHING · SIGNS NOTHING
+0	11	41.359375	AVATAR
+0	11	38.640625	Toward
+0	11	27.15625	LYNX
+0	11	30.203125	Wave
+0	11	28.828125	To be
+0	11	17.765625	Yes
+0	11	19.25	P.A.
+0	11	18.515625	T.V.
+0	11	30.59375	AWAY
+0	11	31.578125	WAVE
+0	11	16.046875	Tyr
+0	11	13.40625	Vo
+0	11	17	We
+0	11	11.953125	Ya
+0	11	45.5	$0.0000
+0	11	48.984375	1,234.56
+0	11	35.140625	0 calls
+0	11	97.203125	ALL-TIME TOKENS
+0	11	84.078125	revenue − cost
+0	11	190.515625	The Lord bless thee and keep thee
+0	11	68.421875	listening: off
+0	11	79.046875	Launch Avatar
+0	11	30.5625	iiiiiiiiii
+0	11	107.15625	mmmmmmmmmm
+0	11	54.390625	WWWWW
+0	11	31.5	fi fl ffi
+0	11	38.203125	a-b c-d
+0	11	253.5625	(set your PIN, keys, and voice — two minutes)
+0	11	134.296875	kernel panic at 0x0000ff
+0	11	160.3125	python scripts/setup_keys.py
+0	11	38.28125	Ctrl+M
+0	11	40.171875	✓ done
+0	11	17.859375	été
+0	12	193.5	Hello world, the quick brown fox
+0	12	76.921875	DASHBOARD
+0	12	47.0625	PARLOR
+0	12	40.21875	TRADE
+0	12	64.484375	RESEARCH
+0	12	49.421875	LIBRARY
+0	12	59.09375	SETTINGS
+0	12	66	LASTLIGHT
+0	12	84	MEMORABILIA
+0	12	168.765625	First time here? Finish setup
+0	12	90.671875	Input & display
+0	12	93.921875	Touch keyboard
+0	12	306.75	Auto shows it on touch screens without a keyboard
+0	12	114.125	Scrambled PIN pad
+0	12	291.59375	Randomizes digit order for unlock and approvals
+0	12	164.203125	Two quick spaces insert ". "
+0	12	250.53125	PREPARES EVERYTHING · SIGNS NOTHING
+0	12	45.109375	AVATAR
+0	12	42.140625	Toward
+0	12	29.625	LYNX
+0	12	32.9375	Wave
+0	12	31.453125	To be
+0	12	19.375	Yes
+0	12	21	P.A.
+0	12	20.203125	T.V.
+0	12	33.375	AWAY
+0	12	34.453125	WAVE
+0	12	17.5	Tyr
+0	12	14.625	Vo
+0	12	18.546875	We
+0	12	13.03125	Ya
+0	12	49.625	$0.0000
+0	12	53.4375	1,234.56
+0	12	38.328125	0 calls
+0	12	106.046875	ALL-TIME TOKENS
+0	12	91.71875	revenue − cost
+0	12	207.84375	The Lord bless thee and keep thee
+0	12	74.640625	listening: off
+0	12	86.234375	Launch Avatar
+0	12	33.34375	iiiiiiiiii
+0	12	116.90625	mmmmmmmmmm
+0	12	59.328125	WWWWW
+0	12	34.359375	fi fl ffi
+0	12	41.671875	a-b c-d
+0	12	276.609375	(set your PIN, keys, and voice — two minutes)
+0	12	146.515625	kernel panic at 0x0000ff
+0	12	174.890625	python scripts/setup_keys.py
+0	12	41.765625	Ctrl+M
+0	12	43.828125	✓ done
+0	12	19.484375	été
+0	13	209.625	Hello world, the quick brown fox
+0	13	83.34375	DASHBOARD
+0	13	50.984375	PARLOR
+0	13	43.578125	TRADE
+0	13	69.84375	RESEARCH
+0	13	53.546875	LIBRARY
+0	13	64.015625	SETTINGS
+0	13	71.5	LASTLIGHT
+0	13	91	MEMORABILIA
+0	13	182.828125	First time here? Finish setup
+0	13	98.234375	Input & display
+0	13	101.75	Touch keyboard
+0	13	332.3125	Auto shows it on touch screens without a keyboard
+0	13	123.625	Scrambled PIN pad
+0	13	315.90625	Randomizes digit order for unlock and approvals
+0	13	177.890625	Two quick spaces insert ". "
+0	13	271.40625	PREPARES EVERYTHING · SIGNS NOTHING
+0	13	48.875	AVATAR
+0	13	45.65625	Toward
+0	13	32.09375	LYNX
+0	13	35.6875	Wave
+0	13	34.078125	To be
+0	13	21	Yes
+0	13	22.75	P.A.
+0	13	21.890625	T.V.
+0	13	36.15625	AWAY
+0	13	37.3125	WAVE
+0	13	18.96875	Tyr
+0	13	15.84375	Vo
+0	13	20.09375	We
+0	13	14.125	Ya
+0	13	53.765625	$0.0000
+0	13	57.890625	1,234.56
+0	13	41.515625	0 calls
+0	13	114.875	ALL-TIME TOKENS
+0	13	99.359375	revenue − cost
+0	13	225.15625	The Lord bless thee and keep thee
+0	13	80.859375	listening: off
+0	13	93.40625	Launch Avatar
+0	13	36.125	iiiiiiiiii
+0	13	126.640625	mmmmmmmmmm
+0	13	64.28125	WWWWW
+0	13	37.21875	fi fl ffi
+0	13	45.140625	a-b c-d
+0	13	299.671875	(set your PIN, keys, and voice — two minutes)
+0	13	158.71875	kernel panic at 0x0000ff
+0	13	189.453125	python scripts/setup_keys.py
+0	13	45.25	Ctrl+M
+0	13	47.46875	✓ done
+0	13	21.09375	été
+0	15	241.875	Hello world, the quick brown fox
+0	15	96.15625	DASHBOARD
+0	15	58.828125	PARLOR
+0	15	50.28125	TRADE
+0	15	80.59375	RESEARCH
+0	15	61.78125	LIBRARY
+0	15	73.859375	SETTINGS
+0	15	82.5	LASTLIGHT
+0	15	105	MEMORABILIA
+0	15	210.953125	First time here? Finish setup
+0	15	113.34375	Input & display
+0	15	117.40625	Touch keyboard
+0	15	383.4375	Auto shows it on touch screens without a keyboard
+0	15	142.640625	Scrambled PIN pad
+0	15	364.5	Randomizes digit order for unlock and approvals
+0	15	205.25	Two quick spaces insert ". "
+0	15	313.15625	PREPARES EVERYTHING · SIGNS NOTHING
+0	15	56.390625	AVATAR
+0	15	52.6875	Toward
+0	15	37.03125	LYNX
+0	15	41.171875	Wave
+0	15	39.3125	To be
+0	15	24.21875	Yes
+0	15	26.25	P.A.
+0	15	25.25	T.V.
+0	15	41.71875	AWAY
+0	15	43.0625	WAVE
+0	15	21.875	Tyr
+0	15	18.28125	Vo
+0	15	23.1875	We
+0	15	16.296875	Ya
+0	15	62.03125	$0.0000
+0	15	66.796875	1,234.56
+0	15	47.90625	0 calls
+0	15	132.546875	ALL-TIME TOKENS
+0	15	114.640625	revenue − cost
+0	15	259.796875	The Lord bless thee and keep thee
+0	15	93.296875	listening: off
+0	15	107.78125	Launch Avatar
+0	15	41.6875	iiiiiiiiii
+0	15	146.125	mmmmmmmmmm
+0	15	74.171875	WWWWW
+0	15	42.9375	fi fl ffi
+0	15	52.078125	a-b c-d
+0	15	345.765625	(set your PIN, keys, and voice — two minutes)
+0	15	183.140625	kernel panic at 0x0000ff
+0	15	218.609375	python scripts/setup_keys.py
+0	15	52.203125	Ctrl+M
+0	15	54.78125	✓ done
+0	15	24.34375	été
+0	18	290.234375	Hello world, the quick brown fox
+0	18	115.390625	DASHBOARD
+0	18	70.59375	PARLOR
+0	18	60.328125	TRADE
+0	18	96.71875	RESEARCH
+0	18	74.140625	LIBRARY
+0	18	88.625	SETTINGS
+0	18	99	LASTLIGHT
+0	18	126	MEMORABILIA
+0	18	253.140625	First time here? Finish setup
+0	18	136.015625	Input & display
+0	18	140.875	Touch keyboard
+0	18	460.125	Auto shows it on touch screens without a keyboard
+0	18	171.171875	Scrambled PIN pad
+0	18	437.390625	Randomizes digit order for unlock and approvals
+0	18	246.296875	Two quick spaces insert ". "
+0	18	375.796875	PREPARES EVERYTHING · SIGNS NOTHING
+0	18	67.671875	AVATAR
+0	18	63.21875	Toward
+0	18	44.4375	LYNX
+0	18	49.40625	Wave
+0	18	47.171875	To be
+0	18	29.0625	Yes
+0	18	31.5	P.A.
+0	18	30.296875	T.V.
+0	18	50.0625	AWAY
+0	18	51.671875	WAVE
+0	18	26.25	Tyr
+0	18	21.9375	Vo
+0	18	27.828125	We
+0	18	19.546875	Ya
+0	18	74.4375	$0.0000
+0	18	80.15625	1,234.56
+0	18	57.484375	0 calls
+0	18	159.0625	ALL-TIME TOKENS
+0	18	137.578125	revenue − cost
+0	18	311.75	The Lord bless thee and keep thee
+0	18	111.96875	listening: off
+0	18	129.34375	Launch Avatar
+0	18	50.015625	iiiiiiiiii
+0	18	175.34375	mmmmmmmmmm
+0	18	89	WWWWW
+0	18	51.53125	fi fl ffi
+0	18	62.5	a-b c-d
+0	18	414.921875	(set your PIN, keys, and voice — two minutes)
+0	18	219.765625	kernel panic at 0x0000ff
+0	18	262.328125	python scripts/setup_keys.py
+0	18	62.640625	Ctrl+M
+0	18	65.734375	✓ done
+0	18	29.21875	été
+0	24	386.984375	Hello world, the quick brown fox
+0	24	153.84375	DASHBOARD
+0	24	94.125	PARLOR
+0	24	80.4375	TRADE
+0	24	128.953125	RESEARCH
+0	24	98.84375	LIBRARY
+0	24	118.171875	SETTINGS
+0	24	132	LASTLIGHT
+0	24	168	MEMORABILIA
+0	24	337.515625	First time here? Finish setup
+0	24	181.34375	Input & display
+0	24	187.828125	Touch keyboard
+0	24	613.5	Auto shows it on touch screens without a keyboard
+0	24	228.234375	Scrambled PIN pad
+0	24	583.1875	Randomizes digit order for unlock and approvals
+0	24	328.40625	Two quick spaces insert ". "
+0	24	501.046875	PREPARES EVERYTHING · SIGNS NOTHING
+0	24	90.21875	AVATAR
+0	24	84.28125	Toward
+0	24	59.25	LYNX
+0	24	65.875	Wave
+0	24	62.90625	To be
+0	24	38.75	Yes
+0	24	42	P.A.
+0	24	40.40625	T.V.
+0	24	66.75	AWAY
+0	24	68.890625	WAVE
+0	24	35	Tyr
+0	24	29.25	Vo
+0	24	37.09375	We
+0	24	26.0625	Ya
+0	24	99.25	$0.0000
+0	24	106.875	1,234.56
+0	24	76.640625	0 calls
+0	24	212.078125	ALL-TIME TOKENS
+0	24	183.421875	revenue − cost
+0	24	415.671875	The Lord bless thee and keep thee
+0	24	149.28125	listening: off
+0	24	172.453125	Launch Avatar
+0	24	66.6875	iiiiiiiiii
+0	24	233.796875	mmmmmmmmmm
+0	24	118.65625	WWWWW
+0	24	68.703125	fi fl ffi
+0	24	83.328125	a-b c-d
+0	24	553.21875	(set your PIN, keys, and voice — two minutes)
+0	24	293.015625	kernel panic at 0x0000ff
+0	24	349.765625	python scripts/setup_keys.py
+0	24	83.53125	Ctrl+M
+0	24	87.640625	✓ done
+0	24	38.953125	été
+0	34	548.21875	Hello world, the quick brown fox
+0	34	217.953125	DASHBOARD
+0	34	133.328125	PARLOR
+0	34	113.9375	TRADE
+0	34	182.671875	RESEARCH
+0	34	140.03125	LIBRARY
+0	34	167.40625	SETTINGS
+0	34	186.984375	LASTLIGHT
+0	34	238	MEMORABILIA
+0	34	478.15625	First time here? Finish setup
+0	34	256.90625	Input & display
+0	34	266.09375	Touch keyboard
+0	34	869.125	Auto shows it on touch screens without a keyboard
+0	34	323.328125	Scrambled PIN pad
+0	34	826.1875	Randomizes digit order for unlock and approvals
+0	34	465.234375	Two quick spaces insert ". "
+0	34	709.828125	PREPARES EVERYTHING · SIGNS NOTHING
+0	34	127.8125	AVATAR
+0	34	119.40625	Toward
+0	34	83.921875	LYNX
+0	34	93.328125	Wave
+0	34	89.109375	To be
+0	34	54.890625	Yes
+0	34	59.484375	P.A.
+0	34	57.234375	T.V.
+0	34	94.546875	AWAY
+0	34	97.59375	WAVE
+0	34	49.578125	Tyr
+0	34	41.421875	Vo
+0	34	52.546875	We
+0	34	36.921875	Ya
+0	34	140.609375	$0.0000
+0	34	151.40625	1,234.56
+0	34	108.578125	0 calls
+0	34	300.453125	ALL-TIME TOKENS
+0	34	259.859375	revenue − cost
+0	34	588.859375	The Lord bless thee and keep thee
+0	34	211.484375	listening: off
+0	34	244.296875	Launch Avatar
+0	34	94.46875	iiiiiiiiii
+0	34	331.203125	mmmmmmmmmm
+0	34	168.09375	WWWWW
+0	34	97.328125	fi fl ffi
+0	34	118.046875	a-b c-d
+0	34	783.734375	(set your PIN, keys, and voice — two minutes)
+0	34	415.09375	kernel panic at 0x0000ff
+0	34	495.5	python scripts/setup_keys.py
+0	34	118.328125	Ctrl+M
+0	34	124.15625	✓ done
+0	34	55.171875	été
+1	11	202.03125	Hello world, the quick brown fox
+1	11	78.328125	DASHBOARD
+1	11	48.484375	PARLOR
+1	11	41.140625	TRADE
+1	11	65.6875	RESEARCH
+1	11	52.3125	LIBRARY
+1	11	60.953125	SETTINGS
+1	11	67.796875	LASTLIGHT
+1	11	87.84375	MEMORABILIA
+1	11	178.578125	First time here? Finish setup
+1	11	94.234375	Input & display
+1	11	97.421875	Touch keyboard
+1	11	318.546875	Auto shows it on touch screens without a keyboard
+1	11	117.9375	Scrambled PIN pad
+1	11	302.859375	Randomizes digit order for unlock and approvals
+1	11	170.78125	Two quick spaces insert ". "
+1	11	257.203125	PREPARES EVERYTHING · SIGNS NOTHING
+1	11	46.828125	AVATAR
+1	11	44.484375	Toward
+1	11	30.953125	LYNX
+1	11	33.796875	Wave
+1	11	32.765625	To be
+1	11	20.96875	Yes
+1	11	23.125	P.A.
+1	11	21.296875	T.V.
+1	11	35.09375	AWAY
+1	11	35.4375	WAVE
+1	11	18.796875	Tyr
+1	11	15.46875	Vo
+1	11	19.203125	We
+1	11	14.390625	Ya
+1	11	50.109375	$0.0000
+1	11	54.28125	1,234.56
+1	11	39.515625	0 calls
+1	11	109.390625	ALL-TIME TOKENS
+1	11	93.40625	revenue − cost
+1	11	214.8125	The Lord bless thee and keep thee
+1	11	78.8125	listening: off
+1	11	89.109375	Launch Avatar
+1	11	37.71875	iiiiiiiiii
+1	11	114.625	mmmmmmmmmm
+1	11	60.671875	WWWWW
+1	11	36.234375	fi fl ffi
+1	11	42.65625	a-b c-d
+1	11	285.609375	(set your PIN, keys, and voice — two minutes)
+1	11	150.84375	kernel panic at 0x0000ff
+1	11	181.21875	python scripts/setup_keys.py
+1	11	42.703125	Ctrl+M
+1	11	43.78125	✓ done
+1	11	20.1875	été
+1	12	220.40625	Hello world, the quick brown fox
+1	12	85.453125	DASHBOARD
+1	12	52.890625	PARLOR
+1	12	44.875	TRADE
+1	12	71.65625	RESEARCH
+1	12	57.0625	LIBRARY
+1	12	66.5	SETTINGS
+1	12	73.953125	LASTLIGHT
+1	12	95.828125	MEMORABILIA
+1	12	194.8125	First time here? Finish setup
+1	12	102.796875	Input & display
+1	12	106.28125	Touch keyboard
+1	12	347.515625	Auto shows it on touch screens without a keyboard
+1	12	128.65625	Scrambled PIN pad
+1	12	330.390625	Randomizes digit order for unlock and approvals
+1	12	186.3125	Two quick spaces insert ". "
+1	12	280.578125	PREPARES EVERYTHING · SIGNS NOTHING
+1	12	51.09375	AVATAR
+1	12	48.53125	Toward
+1	12	33.765625	LYNX
+1	12	36.875	Wave
+1	12	35.75	To be
+1	12	22.875	Yes
+1	12	25.21875	P.A.
+1	12	23.234375	T.V.
+1	12	38.28125	AWAY
+1	12	38.65625	WAVE
+1	12	20.515625	Tyr
+1	12	16.875	Vo
+1	12	20.953125	We
+1	12	15.6875	Ya
+1	12	54.65625	$0.0000
+1	12	59.21875	1,234.56
+1	12	43.109375	0 calls
+1	12	119.34375	ALL-TIME TOKENS
+1	12	101.890625	revenue − cost
+1	12	234.328125	The Lord bless thee and keep thee
+1	12	85.984375	listening: off
+1	12	97.203125	Launch Avatar
+1	12	41.140625	iiiiiiiiii
+1	12	125.046875	mmmmmmmmmm
+1	12	66.1875	WWWWW
+1	12	39.53125	fi fl ffi
+1	12	46.53125	a-b c-d
+1	12	311.578125	(set your PIN, keys, and voice — two minutes)
+1	12	164.546875	kernel panic at 0x0000ff
+1	12	197.6875	python scripts/setup_keys.py
+1	12	46.578125	Ctrl+M
+1	12	47.75	✓ done
+1	12	22.015625	été
+1	13	238.765625	Hello world, the quick brown fox
+1	13	92.578125	DASHBOARD
+1	13	57.296875	PARLOR
+1	13	48.625	TRADE
+1	13	77.640625	RESEARCH
+1	13	61.828125	LIBRARY
+1	13	72.03125	SETTINGS
+1	13	80.125	LASTLIGHT
+1	13	103.8125	MEMORABILIA
+1	13	211.046875	First time here? Finish setup
+1	13	111.375	Input & display
+1	13	115.140625	Touch keyboard
+1	13	376.46875	Auto shows it on touch screens without a keyboard
+1	13	139.375	Scrambled PIN pad
+1	13	357.921875	Randomizes digit order for unlock and approvals
+1	13	201.84375	Two quick spaces insert ". "
+1	13	303.96875	PREPARES EVERYTHING · SIGNS NOTHING
+1	13	55.34375	AVATAR
+1	13	52.578125	Toward
+1	13	36.578125	LYNX
+1	13	39.953125	Wave
+1	13	38.734375	To be
+1	13	24.78125	Yes
+1	13	27.328125	P.A.
+1	13	25.15625	T.V.
+1	13	41.46875	AWAY
+1	13	41.890625	WAVE
+1	13	22.21875	Tyr
+1	13	18.28125	Vo
+1	13	22.703125	We
+1	13	17	Ya
+1	13	59.21875	$0.0000
+1	13	64.15625	1,234.56
+1	13	46.703125	0 calls
+1	13	129.28125	ALL-TIME TOKENS
+1	13	110.390625	revenue − cost
+1	13	253.859375	The Lord bless thee and keep thee
+1	13	93.140625	listening: off
+1	13	105.296875	Launch Avatar
+1	13	44.5625	iiiiiiiiii
+1	13	135.46875	mmmmmmmmmm
+1	13	71.703125	WWWWW
+1	13	42.828125	fi fl ffi
+1	13	50.421875	a-b c-d
+1	13	337.53125	(set your PIN, keys, and voice — two minutes)
+1	13	178.265625	kernel panic at 0x0000ff
+1	13	214.15625	python scripts/setup_keys.py
+1	13	50.453125	Ctrl+M
+1	13	51.734375	✓ done
+1	13	23.859375	été
+1	15	275.5	Hello world, the quick brown fox
+1	15	106.8125	DASHBOARD
+1	15	66.109375	PARLOR
+1	15	56.09375	TRADE
+1	15	89.578125	RESEARCH
+1	15	71.328125	LIBRARY
+1	15	83.109375	SETTINGS
+1	15	92.453125	LASTLIGHT
+1	15	119.78125	MEMORABILIA
+1	15	243.515625	First time here? Finish setup
+1	15	128.5	Input & display
+1	15	132.84375	Touch keyboard
+1	15	434.390625	Auto shows it on touch screens without a keyboard
+1	15	160.8125	Scrambled PIN pad
+1	15	412.984375	Randomizes digit order for unlock and approvals
+1	15	232.890625	Two quick spaces insert ". "
+1	15	350.734375	PREPARES EVERYTHING · SIGNS NOTHING
+1	15	63.859375	AVATAR
+1	15	60.671875	Toward
+1	15	42.203125	LYNX
+1	15	46.09375	Wave
+1	15	44.6875	To be
+1	15	28.59375	Yes
+1	15	31.53125	P.A.
+1	15	29.03125	T.V.
+1	15	47.84375	AWAY
+1	15	48.328125	WAVE
+1	15	25.640625	Tyr
+1	15	21.09375	Vo
+1	15	26.1875	We
+1	15	19.609375	Ya
+1	15	68.328125	$0.0000
+1	15	74.03125	1,234.56
+1	15	53.890625	0 calls
+1	15	149.171875	ALL-TIME TOKENS
+1	15	127.375	revenue − cost
+1	15	292.921875	The Lord bless thee and keep thee
+1	15	107.46875	listening: off
+1	15	121.5	Launch Avatar
+1	15	51.421875	iiiiiiiiii
+1	15	156.3125	mmmmmmmmmm
+1	15	82.734375	WWWWW
+1	15	49.421875	fi fl ffi
+1	15	58.171875	a-b c-d
+1	15	389.46875	(set your PIN, keys, and voice — two minutes)
+1	15	205.6875	kernel panic at 0x0000ff
+1	15	247.109375	python scripts/setup_keys.py
+1	15	58.21875	Ctrl+M
+1	15	59.6875	✓ done
+1	15	27.53125	été
+1	18	330.59375	Hello world, the quick brown fox
+1	18	128.171875	DASHBOARD
+1	18	79.328125	PARLOR
+1	18	67.3125	TRADE
+1	18	107.484375	RESEARCH
+1	18	85.59375	LIBRARY
+1	18	99.734375	SETTINGS
+1	18	110.9375	LASTLIGHT
+1	18	143.734375	MEMORABILIA
+1	18	292.21875	First time here? Finish setup
+1	18	154.203125	Input & display
+1	18	159.421875	Touch keyboard
+1	18	521.265625	Auto shows it on touch screens without a keyboard
+1	18	192.96875	Scrambled PIN pad
+1	18	495.578125	Randomizes digit order for unlock and approvals
+1	18	279.46875	Two quick spaces insert ". "
+1	18	420.875	PREPARES EVERYTHING · SIGNS NOTHING
+1	18	76.625	AVATAR
+1	18	72.796875	Toward
+1	18	50.65625	LYNX
+1	18	55.3125	Wave
+1	18	53.625	To be
+1	18	34.3125	Yes
+1	18	37.828125	P.A.
+1	18	34.84375	T.V.
+1	18	57.421875	AWAY
+1	18	57.984375	WAVE
+1	18	30.765625	Tyr
+1	18	25.3125	Vo
+1	18	31.421875	We
+1	18	23.53125	Ya
+1	18	81.984375	$0.0000
+1	18	88.828125	1,234.56
+1	18	64.671875	0 calls
+1	18	179	ALL-TIME TOKENS
+1	18	152.84375	revenue − cost
+1	18	351.5	The Lord bless thee and keep thee
+1	18	128.96875	listening: off
+1	18	145.796875	Launch Avatar
+1	18	61.703125	iiiiiiiiii
+1	18	187.5625	mmmmmmmmmm
+1	18	99.28125	WWWWW
+1	18	59.296875	fi fl ffi
+1	18	69.796875	a-b c-d
+1	18	467.359375	(set your PIN, keys, and voice — two minutes)
+1	18	246.828125	kernel panic at 0x0000ff
+1	18	296.53125	python scripts/setup_keys.py
+1	18	69.859375	Ctrl+M
+1	18	71.625	✓ done
+1	18	33.03125	été
+1	24	440.796875	Hello world, the quick brown fox
+1	24	170.90625	DASHBOARD
+1	24	105.765625	PARLOR
+1	24	89.75	TRADE
+1	24	143.3125	RESEARCH
+1	24	114.125	LIBRARY
+1	24	132.984375	SETTINGS
+1	24	147.90625	LASTLIGHT
+1	24	191.640625	MEMORABILIA
+1	24	389.625	First time here? Finish setup
+1	24	205.59375	Input & display
+1	24	212.546875	Touch keyboard
+1	24	695.015625	Auto shows it on touch screens without a keyboard
+1	24	257.296875	Scrambled PIN pad
+1	24	660.765625	Randomizes digit order for unlock and approvals
+1	24	372.609375	Two quick spaces insert ". "
+1	24	561.15625	PREPARES EVERYTHING · SIGNS NOTHING
+1	24	102.171875	AVATAR
+1	24	97.0625	Toward
+1	24	67.53125	LYNX
+1	24	73.734375	Wave
+1	24	71.484375	To be
+1	24	45.75	Yes
+1	24	50.4375	P.A.
+1	24	46.453125	T.V.
+1	24	76.546875	AWAY
+1	24	77.3125	WAVE
+1	24	41.015625	Tyr
+1	24	33.75	Vo
+1	24	41.90625	We
+1	24	31.375	Ya
+1	24	109.3125	$0.0000
+1	24	118.4375	1,234.56
+1	24	86.21875	0 calls
+1	24	238.671875	ALL-TIME TOKENS
+1	24	203.78125	revenue − cost
+1	24	468.65625	The Lord bless thee and keep thee
+1	24	171.953125	listening: off
+1	24	194.390625	Launch Avatar
+1	24	82.265625	iiiiiiiiii
+1	24	250.078125	mmmmmmmmmm
+1	24	132.375	WWWWW
+1	24	79.0625	fi fl ffi
+1	24	93.0625	a-b c-d
+1	24	623.140625	(set your PIN, keys, and voice — two minutes)
+1	24	329.09375	kernel panic at 0x0000ff
+1	24	395.359375	python scripts/setup_keys.py
+1	24	93.140625	Ctrl+M
+1	24	95.5	✓ done
+1	24	44.03125	été
+1	34	624.453125	Hello world, the quick brown fox
+1	34	242.109375	DASHBOARD
+1	34	149.84375	PARLOR
+1	34	127.140625	TRADE
+1	34	203.03125	RESEARCH
+1	34	161.671875	LIBRARY
+1	34	188.390625	SETTINGS
+1	34	209.53125	LASTLIGHT
+1	34	271.5	MEMORABILIA
+1	34	551.96875	First time here? Finish setup
+1	34	291.265625	Input & display
+1	34	301.109375	Touch keyboard
+1	34	984.59375	Auto shows it on touch screens without a keyboard
+1	34	364.5	Scrambled PIN pad
+1	34	936.09375	Randomizes digit order for unlock and approvals
+1	34	527.875	Two quick spaces insert ". "
+1	34	794.96875	PREPARES EVERYTHING · SIGNS NOTHING
+1	34	144.734375	AVATAR
+1	34	137.5	Toward
+1	34	95.671875	LYNX
+1	34	104.46875	Wave
+1	34	101.28125	To be
+1	34	64.796875	Yes
+1	34	71.453125	P.A.
+1	34	65.796875	T.V.
+1	34	108.453125	AWAY
+1	34	109.53125	WAVE
+1	34	58.09375	Tyr
+1	34	47.8125	Vo
+1	34	59.359375	We
+1	34	44.453125	Ya
+1	34	154.859375	$0.0000
+1	34	167.78125	1,234.56
+1	34	122.140625	0 calls
+1	34	338.109375	ALL-TIME TOKENS
+1	34	288.6875	revenue − cost
+1	34	663.9375	The Lord bless thee and keep thee
+1	34	243.609375	listening: off
+1	34	275.390625	Launch Avatar
+1	34	116.546875	iiiiiiiiii
+1	34	354.28125	mmmmmmmmmm
+1	34	187.515625	WWWWW
+1	34	112	fi fl ffi
+1	34	131.84375	a-b c-d
+1	34	882.78125	(set your PIN, keys, and voice — two minutes)
+1	34	466.21875	kernel panic at 0x0000ff
+1	34	560.09375	python scripts/setup_keys.py
+1	34	131.953125	Ctrl+M
+1	34	135.296875	✓ done
+1	34	62.375	été
+2	11	211.921875	Hello world, the quick brown fox
+2	11	59.609375	DASHBOARD
+2	11	39.75	PARLOR
+2	11	33.125	TRADE
+2	11	52.984375	RESEARCH
+2	11	46.359375	LIBRARY
+2	11	52.984375	SETTINGS
+2	11	59.609375	LASTLIGHT
+2	11	72.859375	MEMORABILIA
+2	11	192.0625	First time here? Finish setup
+2	11	99.34375	Input & display
+2	11	92.71875	Touch keyboard
+2	11	324.515625	Auto shows it on touch screens without a keyboard
+2	11	112.59375	Scrambled PIN pad
+2	11	311.265625	Randomizes digit order for unlock and approvals
+2	11	185.4375	Two quick spaces insert ". "
+2	11	231.796875	PREPARES EVERYTHING · SIGNS NOTHING
+2	11	39.75	AVATAR
+2	11	39.75	Toward
+2	11	26.5	LYNX
+2	11	26.5	Wave
+2	11	33.125	To be
+2	11	19.875	Yes
+2	11	26.5	P.A.
+2	11	26.5	T.V.
+2	11	26.5	AWAY
+2	11	26.5	WAVE
+2	11	19.875	Tyr
+2	11	13.25	Vo
+2	11	13.25	We
+2	11	13.25	Ya
+2	11	46.359375	$0.0000
+2	11	52.984375	1,234.56
+2	11	46.359375	0 calls
+2	11	99.34375	ALL-TIME TOKENS
+2	11	92.71875	revenue − cost
+2	11	218.546875	The Lord bless thee and keep thee
+2	11	92.71875	listening: off
+2	11	86.09375	Launch Avatar
+2	11	66.234375	iiiiiiiiii
+2	11	66.234375	mmmmmmmmmm
+2	11	33.125	WWWWW
+2	11	59.609375	fi fl ffi
+2	11	46.359375	a-b c-d
+2	11	298.015625	(set your PIN, keys, and voice — two minutes)
+2	11	158.953125	kernel panic at 0x0000ff
+2	11	185.4375	python scripts/setup_keys.py
+2	11	39.75	Ctrl+M
+2	11	39.75	✓ done
+2	11	19.875	été
+2	12	231.1875	Hello world, the quick brown fox
+2	12	65.03125	DASHBOARD
+2	12	43.359375	PARLOR
+2	12	36.125	TRADE
+2	12	57.796875	RESEARCH
+2	12	50.578125	LIBRARY
+2	12	57.796875	SETTINGS
+2	12	65.03125	LASTLIGHT
+2	12	79.484375	MEMORABILIA
+2	12	209.515625	First time here? Finish setup
+2	12	108.375	Input & display
+2	12	101.15625	Touch keyboard
+2	12	354.015625	Auto shows it on touch screens without a keyboard
+2	12	122.828125	Scrambled PIN pad
+2	12	339.5625	Randomizes digit order for unlock and approvals
+2	12	202.296875	Two quick spaces insert ". "
+2	12	252.875	PREPARES EVERYTHING · SIGNS NOTHING
+2	12	43.359375	AVATAR
+2	12	43.359375	Toward
+2	12	28.90625	LYNX
+2	12	28.90625	Wave
+2	12	36.125	To be
+2	12	21.6875	Yes
+2	12	28.90625	P.A.
+2	12	28.90625	T.V.
+2	12	28.90625	AWAY
+2	12	28.90625	WAVE
+2	12	21.6875	Tyr
+2	12	14.453125	Vo
+2	12	14.453125	We
+2	12	14.453125	Ya
+2	12	50.578125	$0.0000
+2	12	57.796875	1,234.56
+2	12	50.578125	0 calls
+2	12	108.375	ALL-TIME TOKENS
+2	12	101.15625	revenue − cost
+2	12	238.421875	The Lord bless thee and keep thee
+2	12	101.15625	listening: off
+2	12	93.921875	Launch Avatar
+2	12	72.25	iiiiiiiiii
+2	12	72.25	mmmmmmmmmm
+2	12	36.125	WWWWW
+2	12	65.03125	fi fl ffi
+2	12	50.578125	a-b c-d
+2	12	325.109375	(set your PIN, keys, and voice — two minutes)
+2	12	173.390625	kernel panic at 0x0000ff
+2	12	202.296875	python scripts/setup_keys.py
+2	12	43.359375	Ctrl+M
+2	12	43.359375	✓ done
+2	12	21.6875	été
+2	13	250.453125	Hello world, the quick brown fox
+2	13	70.453125	DASHBOARD
+2	13	46.96875	PARLOR
+2	13	39.140625	TRADE
+2	13	62.625	RESEARCH
+2	13	54.796875	LIBRARY
+2	13	62.625	SETTINGS
+2	13	70.453125	LASTLIGHT
+2	13	86.09375	MEMORABILIA
+2	13	226.984375	First time here? Finish setup
+2	13	117.40625	Input & display
+2	13	109.578125	Touch keyboard
+2	13	383.515625	Auto shows it on touch screens without a keyboard
+2	13	133.0625	Scrambled PIN pad
+2	13	367.859375	Randomizes digit order for unlock and approvals
+2	13	219.15625	Two quick spaces insert ". "
+2	13	273.9375	PREPARES EVERYTHING · SIGNS NOTHING
+2	13	46.96875	AVATAR
+2	13	46.96875	Toward
+2	13	31.3125	LYNX
+2	13	31.3125	Wave
+2	13	39.140625	To be
+2	13	23.484375	Yes
+2	13	31.3125	P.A.
+2	13	31.3125	T.V.
+2	13	31.3125	AWAY
+2	13	31.3125	WAVE
+2	13	23.484375	Tyr
+2	13	15.65625	Vo
+2	13	15.65625	We
+2	13	15.65625	Ya
+2	13	54.796875	$0.0000
+2	13	62.625	1,234.56
+2	13	54.796875	0 calls
+2	13	117.40625	ALL-TIME TOKENS
+2	13	109.578125	revenue − cost
+2	13	258.28125	The Lord bless thee and keep thee
+2	13	109.578125	listening: off
+2	13	101.75	Launch Avatar
+2	13	78.28125	iiiiiiiiii
+2	13	78.28125	mmmmmmmmmm
+2	13	39.140625	WWWWW
+2	13	70.453125	fi fl ffi
+2	13	54.796875	a-b c-d
+2	13	352.203125	(set your PIN, keys, and voice — two minutes)
+2	13	187.84375	kernel panic at 0x0000ff
+2	13	219.15625	python scripts/setup_keys.py
+2	13	46.96875	Ctrl+M
+2	13	46.96875	✓ done
+2	13	23.484375	été
+2	15	288.984375	Hello world, the quick brown fox
+2	15	81.28125	DASHBOARD
+2	15	54.1875	PARLOR
+2	15	45.15625	TRADE
+2	15	72.25	RESEARCH
+2	15	63.21875	LIBRARY
+2	15	72.25	SETTINGS
+2	15	81.28125	LASTLIGHT
+2	15	99.34375	MEMORABILIA
+2	15	261.90625	First time here? Finish setup
+2	15	135.46875	Input & display
+2	15	126.4375	Touch keyboard
+2	15	442.515625	Auto shows it on touch screens without a keyboard
+2	15	153.53125	Scrambled PIN pad
+2	15	424.453125	Randomizes digit order for unlock and approvals
+2	15	252.875	Two quick spaces insert ". "
+2	15	316.078125	PREPARES EVERYTHING · SIGNS NOTHING
+2	15	54.1875	AVATAR
+2	15	54.1875	Toward
+2	15	36.125	LYNX
+2	15	36.125	Wave
+2	15	45.15625	To be
+2	15	27.09375	Yes
+2	15	36.125	P.A.
+2	15	36.125	T.V.
+2	15	36.125	AWAY
+2	15	36.125	WAVE
+2	15	27.09375	Tyr
+2	15	18.0625	Vo
+2	15	18.0625	We
+2	15	18.0625	Ya
+2	15	63.21875	$0.0000
+2	15	72.25	1,234.56
+2	15	63.21875	0 calls
+2	15	135.46875	ALL-TIME TOKENS
+2	15	126.4375	revenue − cost
+2	15	298.015625	The Lord bless thee and keep thee
+2	15	126.4375	listening: off
+2	15	117.40625	Launch Avatar
+2	15	90.3125	iiiiiiiiii
+2	15	90.3125	mmmmmmmmmm
+2	15	45.15625	WWWWW
+2	15	81.28125	fi fl ffi
+2	15	63.21875	a-b c-d
+2	15	406.390625	(set your PIN, keys, and voice — two minutes)
+2	15	216.75	kernel panic at 0x0000ff
+2	15	252.875	python scripts/setup_keys.py
+2	15	54.1875	Ctrl+M
+2	15	54.1875	✓ done
+2	15	27.09375	été
+2	18	346.78125	Hello world, the quick brown fox
+2	18	97.546875	DASHBOARD
+2	18	65.03125	PARLOR
+2	18	54.1875	TRADE
+2	18	86.703125	RESEARCH
+2	18	75.859375	LIBRARY
+2	18	86.703125	SETTINGS
+2	18	97.546875	LASTLIGHT
+2	18	119.21875	MEMORABILIA
+2	18	314.28125	First time here? Finish setup
+2	18	162.5625	Input & display
+2	18	151.71875	Touch keyboard
+2	18	531.015625	Auto shows it on touch screens without a keyboard
+2	18	184.234375	Scrambled PIN pad
+2	18	509.34375	Randomizes digit order for unlock and approvals
+2	18	303.4375	Two quick spaces insert ". "
+2	18	379.296875	PREPARES EVERYTHING · SIGNS NOTHING
+2	18	65.03125	AVATAR
+2	18	65.03125	Toward
+2	18	43.359375	LYNX
+2	18	43.359375	Wave
+2	18	54.1875	To be
+2	18	32.515625	Yes
+2	18	43.359375	P.A.
+2	18	43.359375	T.V.
+2	18	43.359375	AWAY
+2	18	43.359375	WAVE
+2	18	32.515625	Tyr
+2	18	21.6875	Vo
+2	18	21.6875	We
+2	18	21.6875	Ya
+2	18	75.859375	$0.0000
+2	18	86.703125	1,234.56
+2	18	75.859375	0 calls
+2	18	162.5625	ALL-TIME TOKENS
+2	18	151.71875	revenue − cost
+2	18	357.625	The Lord bless thee and keep thee
+2	18	151.71875	listening: off
+2	18	140.890625	Launch Avatar
+2	18	108.375	iiiiiiiiii
+2	18	108.375	mmmmmmmmmm
+2	18	54.1875	WWWWW
+2	18	97.546875	fi fl ffi
+2	18	75.859375	a-b c-d
+2	18	487.671875	(set your PIN, keys, and voice — two minutes)
+2	18	260.09375	kernel panic at 0x0000ff
+2	18	303.4375	python scripts/setup_keys.py
+2	18	65.03125	Ctrl+M
+2	18	65.03125	✓ done
+2	18	32.515625	été
+2	24	462.375	Hello world, the quick brown fox
+2	24	130.046875	DASHBOARD
+2	24	86.703125	PARLOR
+2	24	72.25	TRADE
+2	24	115.59375	RESEARCH
+2	24	101.15625	LIBRARY
+2	24	115.59375	SETTINGS
+2	24	130.046875	LASTLIGHT
+2	24	158.953125	MEMORABILIA
+2	24	419.03125	First time here? Finish setup
+2	24	216.75	Input & display
+2	24	202.296875	Touch keyboard
+2	24	708.015625	Auto shows it on touch screens without a keyboard
+2	24	245.640625	Scrambled PIN pad
+2	24	679.125	Randomizes digit order for unlock and approvals
+2	24	404.578125	Two quick spaces insert ". "
+2	24	505.734375	PREPARES EVERYTHING · SIGNS NOTHING
+2	24	86.703125	AVATAR
+2	24	86.703125	Toward
+2	24	57.796875	LYNX
+2	24	57.796875	Wave
+2	24	72.25	To be
+2	24	43.359375	Yes
+2	24	57.796875	P.A.
+2	24	57.796875	T.V.
+2	24	57.796875	AWAY
+2	24	57.796875	WAVE
+2	24	43.359375	Tyr
+2	24	28.90625	Vo
+2	24	28.90625	We
+2	24	28.90625	Ya
+2	24	101.15625	$0.0000
+2	24	115.59375	1,234.56
+2	24	101.15625	0 calls
+2	24	216.75	ALL-TIME TOKENS
+2	24	202.296875	revenue − cost
+2	24	476.828125	The Lord bless thee and keep thee
+2	24	202.296875	listening: off
+2	24	187.84375	Launch Avatar
+2	24	144.5	iiiiiiiiii
+2	24	144.5	mmmmmmmmmm
+2	24	72.25	WWWWW
+2	24	130.046875	fi fl ffi
+2	24	101.15625	a-b c-d
+2	24	650.21875	(set your PIN, keys, and voice — two minutes)
+2	24	346.78125	kernel panic at 0x0000ff
+2	24	404.578125	python scripts/setup_keys.py
+2	24	86.703125	Ctrl+M
+2	24	86.703125	✓ done
+2	24	43.359375	été
+2	34	655.03125	Hello world, the quick brown fox
+2	34	184.234375	DASHBOARD
+2	34	122.828125	PARLOR
+2	34	102.359375	TRADE
+2	34	163.765625	RESEARCH
+2	34	143.296875	LIBRARY
+2	34	163.765625	SETTINGS
+2	34	184.234375	LASTLIGHT
+2	34	225.171875	MEMORABILIA
+2	34	593.625	First time here? Finish setup
+2	34	307.046875	Input & display
+2	34	286.578125	Touch keyboard
+2	34	1003.03125	Auto shows it on touch screens without a keyboard
+2	34	348	Scrambled PIN pad
+2	34	962.078125	Randomizes digit order for unlock and approvals
+2	34	573.15625	Two quick spaces insert ". "
+2	34	716.453125	PREPARES EVERYTHING · SIGNS NOTHING
+2	34	122.828125	AVATAR
+2	34	122.828125	Toward
+2	34	81.890625	LYNX
+2	34	81.890625	Wave
+2	34	102.359375	To be
+2	34	61.421875	Yes
+2	34	81.890625	P.A.
+2	34	81.890625	T.V.
+2	34	81.890625	AWAY
+2	34	81.890625	WAVE
+2	34	61.421875	Tyr
+2	34	40.953125	Vo
+2	34	40.953125	We
+2	34	40.953125	Ya
+2	34	143.296875	$0.0000
+2	34	163.765625	1,234.56
+2	34	143.296875	0 calls
+2	34	307.046875	ALL-TIME TOKENS
+2	34	286.578125	revenue − cost
+2	34	675.515625	The Lord bless thee and keep thee
+2	34	286.578125	listening: off
+2	34	266.109375	Launch Avatar
+2	34	204.703125	iiiiiiiiii
+2	34	204.703125	mmmmmmmmmm
+2	34	102.359375	WWWWW
+2	34	184.234375	fi fl ffi
+2	34	143.296875	a-b c-d
+2	34	921.140625	(set your PIN, keys, and voice — two minutes)
+2	34	491.28125	kernel panic at 0x0000ff
+2	34	573.15625	python scripts/setup_keys.py
+2	34	122.828125	Ctrl+M
+2	34	122.828125	✓ done
+2	34	61.421875	été
+4	11	183.40625	Hello world, the quick brown fox
+4	11	76.25	DASHBOARD
+4	11	47.234375	PARLOR
+4	11	40.421875	TRADE
+4	11	66.125	RESEARCH
+4	11	51.171875	LIBRARY
+4	11	60.75	SETTINGS
+4	11	67.5	LASTLIGHT
+4	11	87.828125	MEMORABILIA
+4	11	161.796875	First time here? Finish setup
+4	11	86.3125	Input & display
+4	11	88.84375	Touch keyboard
+4	11	285.328125	Auto shows it on touch screens without a keyboard
+4	11	109.0625	Scrambled PIN pad
+4	11	273.1875	Randomizes digit order for unlock and approvals
+4	11	154.5625	Two quick spaces insert ". "
+4	11	254.4375	PREPARES EVERYTHING · SIGNS NOTHING
+4	11	44.90625	AVATAR
+4	11	41.390625	Toward
+4	11	31.328125	LYNX
+4	11	29.640625	Wave
+4	11	30.15625	To be
+4	11	18.46875	Yes
+4	11	20.109375	P.A.
+4	11	18.734375	T.V.
+4	11	33.03125	AWAY
+4	11	34.140625	WAVE
+4	11	18.8125	Tyr
+4	11	13.5625	Vo
+4	11	16.921875	We
+4	11	12.96875	Ya
+4	11	45.5	$0.0000
+4	11	48.984375	1,234.56
+4	11	35.90625	0 calls
+4	11	110.125	ALL-TIME TOKENS
+4	11	84.234375	revenue − cost
+4	11	192.96875	The Lord bless thee and keep thee
+4	11	69.984375	listening: off
+4	11	81.28125	Launch Avatar
+4	11	35.1875	iiiiiiiiii
+4	11	104.3125	mmmmmmmmmm
+4	11	56.53125	WWWWW
+4	11	33	fi fl ffi
+4	11	37.734375	a-b c-d
+4	11	256.875	(set your PIN, keys, and voice — two minutes)
+4	11	136.390625	kernel panic at 0x0000ff
+4	11	161.359375	python scripts/setup_keys.py
+4	11	42.09375	Ctrl+M
+4	11	39.984375	✓ done
+4	11	17.453125	été
+4	12	200.078125	Hello world, the quick brown fox
+4	12	83.1875	DASHBOARD
+4	12	51.515625	PARLOR
+4	12	44.09375	TRADE
+4	12	72.125	RESEARCH
+4	12	55.828125	LIBRARY
+4	12	66.265625	SETTINGS
+4	12	73.625	LASTLIGHT
+4	12	95.8125	MEMORABILIA
+4	12	176.5	First time here? Finish setup
+4	12	94.15625	Input & display
+4	12	96.921875	Touch keyboard
+4	12	311.265625	Auto shows it on touch screens without a keyboard
+4	12	118.984375	Scrambled PIN pad
+4	12	298.015625	Randomizes digit order for unlock and approvals
+4	12	168.609375	Two quick spaces insert ". "
+4	12	277.578125	PREPARES EVERYTHING · SIGNS NOTHING
+4	12	48.984375	AVATAR
+4	12	45.140625	Toward
+4	12	34.171875	LYNX
+4	12	32.328125	Wave
+4	12	32.90625	To be
+4	12	20.140625	Yes
+4	12	21.9375	P.A.
+4	12	20.4375	T.V.
+4	12	36.03125	AWAY
+4	12	37.234375	WAVE
+4	12	20.53125	Tyr
+4	12	14.796875	Vo
+4	12	18.46875	We
+4	12	14.15625	Ya
+4	12	49.625	$0.0000
+4	12	53.4375	1,234.56
+4	12	39.171875	0 calls
+4	12	120.125	ALL-TIME TOKENS
+4	12	91.890625	revenue − cost
+4	12	210.5	The Lord bless thee and keep thee
+4	12	76.34375	listening: off
+4	12	88.671875	Launch Avatar
+4	12	38.390625	iiiiiiiiii
+4	12	113.796875	mmmmmmmmmm
+4	12	61.671875	WWWWW
+4	12	36	fi fl ffi
+4	12	41.171875	a-b c-d
+4	12	280.21875	(set your PIN, keys, and voice — two minutes)
+4	12	148.796875	kernel panic at 0x0000ff
+4	12	176.015625	python scripts/setup_keys.py
+4	12	45.921875	Ctrl+M
+4	12	43.609375	✓ done
+4	12	19.03125	été
+4	13	216.75	Hello world, the quick brown fox
+4	13	90.109375	DASHBOARD
+4	13	55.8125	PARLOR
+4	13	47.765625	TRADE
+4	13	78.140625	RESEARCH
+4	13	60.46875	LIBRARY
+4	13	71.78125	SETTINGS
+4	13	79.765625	LASTLIGHT
+4	13	103.796875	MEMORABILIA
+4	13	191.203125	First time here? Finish setup
+4	13	102	Input & display
+4	13	105	Touch keyboard
+4	13	337.203125	Auto shows it on touch screens without a keyboard
+4	13	128.890625	Scrambled PIN pad
+4	13	322.859375	Randomizes digit order for unlock and approvals
+4	13	182.65625	Two quick spaces insert ". "
+4	13	300.703125	PREPARES EVERYTHING · SIGNS NOTHING
+4	13	53.0625	AVATAR
+4	13	48.90625	Toward
+4	13	37.015625	LYNX
+4	13	35.03125	Wave
+4	13	35.640625	To be
+4	13	21.828125	Yes
+4	13	23.765625	P.A.
+4	13	22.140625	T.V.
+4	13	39.03125	AWAY
+4	13	40.34375	WAVE
+4	13	22.234375	Tyr
+4	13	16.03125	Vo
+4	13	20	We
+4	13	15.328125	Ya
+4	13	53.765625	$0.0000
+4	13	57.890625	1,234.56
+4	13	42.421875	0 calls
+4	13	130.140625	ALL-TIME TOKENS
+4	13	99.546875	revenue − cost
+4	13	228.046875	The Lord bless thee and keep thee
+4	13	82.71875	listening: off
+4	13	96.0625	Launch Avatar
+4	13	41.578125	iiiiiiiiii
+4	13	123.28125	mmmmmmmmmm
+4	13	66.8125	WWWWW
+4	13	39	fi fl ffi
+4	13	44.59375	a-b c-d
+4	13	303.578125	(set your PIN, keys, and voice — two minutes)
+4	13	161.1875	kernel panic at 0x0000ff
+4	13	190.6875	python scripts/setup_keys.py
+4	13	49.75	Ctrl+M
+4	13	47.25	✓ done
+4	13	20.625	été
+4	15	250.09375	Hello world, the quick brown fox
+4	15	103.96875	DASHBOARD
+4	15	64.40625	PARLOR
+4	15	55.109375	TRADE
+4	15	90.15625	RESEARCH
+4	15	69.78125	LIBRARY
+4	15	82.828125	SETTINGS
+4	15	92.03125	LASTLIGHT
+4	15	119.765625	MEMORABILIA
+4	15	220.625	First time here? Finish setup
+4	15	117.6875	Input & display
+4	15	121.15625	Touch keyboard
+4	15	389.078125	Auto shows it on touch screens without a keyboard
+4	15	148.71875	Scrambled PIN pad
+4	15	372.53125	Randomizes digit order for unlock and approvals
+4	15	210.75	Two quick spaces insert ". "
+4	15	346.96875	PREPARES EVERYTHING · SIGNS NOTHING
+4	15	61.234375	AVATAR
+4	15	56.4375	Toward
+4	15	42.71875	LYNX
+4	15	40.421875	Wave
+4	15	41.125	To be
+4	15	25.1875	Yes
+4	15	27.421875	P.A.
+4	15	25.546875	T.V.
+4	15	45.03125	AWAY
+4	15	46.546875	WAVE
+4	15	25.65625	Tyr
+4	15	18.5	Vo
+4	15	23.078125	We
+4	15	17.6875	Ya
+4	15	62.03125	$0.0000
+4	15	66.796875	1,234.56
+4	15	48.953125	0 calls
+4	15	150.15625	ALL-TIME TOKENS
+4	15	114.859375	revenue − cost
+4	15	263.125	The Lord bless thee and keep thee
+4	15	95.4375	listening: off
+4	15	110.84375	Launch Avatar
+4	15	47.984375	iiiiiiiiii
+4	15	142.25	mmmmmmmmmm
+4	15	77.09375	WWWWW
+4	15	45	fi fl ffi
+4	15	51.453125	a-b c-d
+4	15	350.28125	(set your PIN, keys, and voice — two minutes)
+4	15	185.984375	kernel panic at 0x0000ff
+4	15	220.03125	python scripts/setup_keys.py
+4	15	57.40625	Ctrl+M
+4	15	54.515625	✓ done
+4	15	23.796875	été
+4	18	300.125	Hello world, the quick brown fox
+4	18	124.765625	DASHBOARD
+4	18	77.28125	PARLOR
+4	18	66.140625	TRADE
+4	18	108.1875	RESEARCH
+4	18	83.734375	LIBRARY
+4	18	99.390625	SETTINGS
+4	18	110.4375	LASTLIGHT
+4	18	143.71875	MEMORABILIA
+4	18	264.75	First time here? Finish setup
+4	18	141.21875	Input & display
+4	18	145.390625	Touch keyboard
+4	18	466.90625	Auto shows it on touch screens without a keyboard
+4	18	178.46875	Scrambled PIN pad
+4	18	447.03125	Randomizes digit order for unlock and approvals
+4	18	252.90625	Two quick spaces insert ". "
+4	18	416.359375	PREPARES EVERYTHING · SIGNS NOTHING
+4	18	73.46875	AVATAR
+4	18	67.71875	Toward
+4	18	51.25	LYNX
+4	18	48.5	Wave
+4	18	49.34375	To be
+4	18	30.21875	Yes
+4	18	32.90625	P.A.
+4	18	30.65625	T.V.
+4	18	54.03125	AWAY
+4	18	55.859375	WAVE
+4	18	30.78125	Tyr
+4	18	22.1875	Vo
+4	18	27.6875	We
+4	18	21.21875	Ya
+4	18	74.4375	$0.0000
+4	18	80.15625	1,234.56
+4	18	58.75	0 calls
+4	18	180.1875	ALL-TIME TOKENS
+4	18	137.84375	revenue − cost
+4	18	315.75	The Lord bless thee and keep thee
+4	18	114.515625	listening: off
+4	18	133.015625	Launch Avatar
+4	18	57.578125	iiiiiiiiii
+4	18	170.6875	mmmmmmmmmm
+4	18	92.515625	WWWWW
+4	18	54	fi fl ffi
+4	18	61.75	a-b c-d
+4	18	420.328125	(set your PIN, keys, and voice — two minutes)
+4	18	223.1875	kernel panic at 0x0000ff
+4	18	264.03125	python scripts/setup_keys.py
+4	18	68.890625	Ctrl+M
+4	18	65.421875	✓ done
+4	18	28.546875	été
+4	24	400.15625	Hello world, the quick brown fox
+4	24	166.359375	DASHBOARD
+4	24	103.03125	PARLOR
+4	24	88.171875	TRADE
+4	24	144.25	RESEARCH
+4	24	111.640625	LIBRARY
+4	24	132.515625	SETTINGS
+4	24	147.25	LASTLIGHT
+4	24	191.625	MEMORABILIA
+4	24	352.984375	First time here? Finish setup
+4	24	188.296875	Input & display
+4	24	193.84375	Touch keyboard
+4	24	622.53125	Auto shows it on touch screens without a keyboard
+4	24	237.953125	Scrambled PIN pad
+4	24	596.03125	Randomizes digit order for unlock and approvals
+4	24	337.203125	Two quick spaces insert ". "
+4	24	555.140625	PREPARES EVERYTHING · SIGNS NOTHING
+4	24	97.96875	AVATAR
+4	24	90.28125	Toward
+4	24	68.34375	LYNX
+4	24	64.65625	Wave
+4	24	65.796875	To be
+4	24	40.28125	Yes
+4	24	43.875	P.A.
+4	24	40.875	T.V.
+4	24	72.046875	AWAY
+4	24	74.46875	WAVE
+4	24	41.046875	Tyr
+4	24	29.578125	Vo
+4	24	36.921875	We
+4	24	28.296875	Ya
+4	24	99.25	$0.0000
+4	24	106.875	1,234.56
+4	24	78.328125	0 calls
+4	24	240.25	ALL-TIME TOKENS
+4	24	183.78125	revenue − cost
+4	24	421	The Lord bless thee and keep thee
+4	24	152.6875	listening: off
+4	24	177.34375	Launch Avatar
+4	24	76.765625	iiiiiiiiii
+4	24	227.578125	mmmmmmmmmm
+4	24	123.34375	WWWWW
+4	24	72	fi fl ffi
+4	24	82.328125	a-b c-d
+4	24	560.4375	(set your PIN, keys, and voice — two minutes)
+4	24	297.578125	kernel panic at 0x0000ff
+4	24	352.03125	python scripts/setup_keys.py
+4	24	91.84375	Ctrl+M
+4	24	87.21875	✓ done
+4	24	38.0625	été
+4	34	566.890625	Hello world, the quick brown fox
+4	34	235.671875	DASHBOARD
+4	34	145.96875	PARLOR
+4	34	124.921875	TRADE
+4	34	204.359375	RESEARCH
+4	34	158.15625	LIBRARY
+4	34	187.734375	SETTINGS
+4	34	208.609375	LASTLIGHT
+4	34	271.453125	MEMORABILIA
+4	34	500.0625	First time here? Finish setup
+4	34	266.75	Input & display
+4	34	274.609375	Touch keyboard
+4	34	881.921875	Auto shows it on touch screens without a keyboard
+4	34	337.109375	Scrambled PIN pad
+4	34	844.375	Randomizes digit order for unlock and approvals
+4	34	477.703125	Two quick spaces insert ". "
+4	34	786.4375	PREPARES EVERYTHING · SIGNS NOTHING
+4	34	138.78125	AVATAR
+4	34	127.90625	Toward
+4	34	96.8125	LYNX
+4	34	91.59375	Wave
+4	34	93.203125	To be
+4	34	57.0625	Yes
+4	34	62.15625	P.A.
+4	34	57.90625	T.V.
+4	34	102.0625	AWAY
+4	34	105.5	WAVE
+4	34	58.140625	Tyr
+4	34	41.90625	Vo
+4	34	52.296875	We
+4	34	40.078125	Ya
+4	34	140.609375	$0.0000
+4	34	151.40625	1,234.56
+4	34	110.953125	0 calls
+4	34	340.359375	ALL-TIME TOKENS
+4	34	260.359375	revenue − cost
+4	34	596.421875	The Lord bless thee and keep thee
+4	34	216.3125	listening: off
+4	34	251.234375	Launch Avatar
+4	34	108.75	iiiiiiiiii
+4	34	322.40625	mmmmmmmmmm
+4	34	174.734375	WWWWW
+4	34	102	fi fl ffi
+4	34	116.640625	a-b c-d
+4	34	793.953125	(set your PIN, keys, and voice — two minutes)
+4	34	421.578125	kernel panic at 0x0000ff
+4	34	498.71875	python scripts/setup_keys.py
+4	34	130.109375	Ctrl+M
+4	34	123.5625	✓ done
+4	34	53.90625	été
+5	11	201.71875	Hello world, the quick brown fox
+5	11	82.71875	DASHBOARD
+5	11	51.609375	PARLOR
+5	11	43.796875	TRADE
+5	11	70.6875	RESEARCH
+5	11	56.515625	LIBRARY
+5	11	64.859375	SETTINGS
+5	11	73.265625	LASTLIGHT
+5	11	95.859375	MEMORABILIA
+5	11	178.828125	First time here? Finish setup
+5	11	94.96875	Input & display
+5	11	97.4375	Touch keyboard
+5	11	314.28125	Auto shows it on touch screens without a keyboard
+5	11	119.40625	Scrambled PIN pad
+5	11	302.265625	Randomizes digit order for unlock and approvals
+5	11	169.5625	Two quick spaces insert ". "
+5	11	274.859375	PREPARES EVERYTHING · SIGNS NOTHING
+5	11	48.609375	AVATAR
+5	11	44.34375	Toward
+5	11	33.484375	LYNX
+5	11	31.921875	Wave
+5	11	32.78125	To be
+5	11	20.09375	Yes
+5	11	22.65625	P.A.
+5	11	21.046875	T.V.
+5	11	35.484375	AWAY
+5	11	36.3125	WAVE
+5	11	19.171875	Tyr
+5	11	14.875	Vo
+5	11	18.46875	We
+5	11	14.140625	Ya
+5	11	49.765625	$0.0000
+5	11	53.59375	1,234.56
+5	11	39.859375	0 calls
+5	11	118.1875	ALL-TIME TOKENS
+5	11	91.375	revenue − cost
+5	11	212.25	The Lord bless thee and keep thee
+5	11	78.765625	listening: off
+5	11	89	Launch Avatar
+5	11	41.796875	iiiiiiiiii
+5	11	116.40625	mmmmmmmmmm
+5	11	61.78125	WWWWW
+5	11	36.875	fi fl ffi
+5	11	42.171875	a-b c-d
+5	11	281.875	(set your PIN, keys, and voice — two minutes)
+5	11	150.84375	kernel panic at 0x0000ff
+5	11	176.765625	python scripts/setup_keys.py
+5	11	45.203125	Ctrl+M
+5	11	43.078125	✓ done
+5	11	19.078125	été
+5	12	220.0625	Hello world, the quick brown fox
+5	12	90.234375	DASHBOARD
+5	12	56.296875	PARLOR
+5	12	47.765625	TRADE
+5	12	77.109375	RESEARCH
+5	12	61.65625	LIBRARY
+5	12	70.75	SETTINGS
+5	12	79.921875	LASTLIGHT
+5	12	104.578125	MEMORABILIA
+5	12	195.09375	First time here? Finish setup
+5	12	103.59375	Input & display
+5	12	106.296875	Touch keyboard
+5	12	342.859375	Auto shows it on touch screens without a keyboard
+5	12	130.265625	Scrambled PIN pad
+5	12	329.75	Randomizes digit order for unlock and approvals
+5	12	184.96875	Two quick spaces insert ". "
+5	12	299.84375	PREPARES EVERYTHING · SIGNS NOTHING
+5	12	53.03125	AVATAR
+5	12	48.375	Toward
+5	12	36.515625	LYNX
+5	12	34.828125	Wave
+5	12	35.765625	To be
+5	12	21.921875	Yes
+5	12	24.703125	P.A.
+5	12	22.953125	T.V.
+5	12	38.703125	AWAY
+5	12	39.609375	WAVE
+5	12	20.90625	Tyr
+5	12	16.21875	Vo
+5	12	20.140625	We
+5	12	15.421875	Ya
+5	12	54.28125	$0.0000
+5	12	58.453125	1,234.56
+5	12	43.484375	0 calls
+5	12	128.9375	ALL-TIME TOKENS
+5	12	99.671875	revenue − cost
+5	12	231.546875	The Lord bless thee and keep thee
+5	12	85.921875	listening: off
+5	12	97.09375	Launch Avatar
+5	12	45.59375	iiiiiiiiii
+5	12	126.984375	mmmmmmmmmm
+5	12	67.390625	WWWWW
+5	12	40.21875	fi fl ffi
+5	12	46.015625	a-b c-d
+5	12	307.5	(set your PIN, keys, and voice — two minutes)
+5	12	164.5625	kernel panic at 0x0000ff
+5	12	192.828125	python scripts/setup_keys.py
+5	12	49.3125	Ctrl+M
+5	12	47	✓ done
+5	12	20.8125	été
+5	13	238.40625	Hello world, the quick brown fox
+5	13	97.75	DASHBOARD
+5	13	61	PARLOR
+5	13	51.75	TRADE
+5	13	83.53125	RESEARCH
+5	13	66.796875	LIBRARY
+5	13	76.640625	SETTINGS
+5	13	86.578125	LASTLIGHT
+5	13	113.28125	MEMORABILIA
+5	13	211.34375	First time here? Finish setup
+5	13	112.234375	Input & display
+5	13	115.15625	Touch keyboard
+5	13	371.421875	Auto shows it on touch screens without a keyboard
+5	13	141.125	Scrambled PIN pad
+5	13	357.234375	Randomizes digit order for unlock and approvals
+5	13	200.390625	Two quick spaces insert ". "
+5	13	324.828125	PREPARES EVERYTHING · SIGNS NOTHING
+5	13	57.453125	AVATAR
+5	13	52.40625	Toward
+5	13	39.5625	LYNX
+5	13	37.71875	Wave
+5	13	38.75	To be
+5	13	23.75	Yes
+5	13	26.765625	P.A.
+5	13	24.875	T.V.
+5	13	41.9375	AWAY
+5	13	42.90625	WAVE
+5	13	22.65625	Tyr
+5	13	17.578125	Vo
+5	13	21.8125	We
+5	13	16.703125	Ya
+5	13	58.8125	$0.0000
+5	13	63.328125	1,234.56
+5	13	47.109375	0 calls
+5	13	139.671875	ALL-TIME TOKENS
+5	13	107.984375	revenue − cost
+5	13	250.84375	The Lord bless thee and keep thee
+5	13	93.078125	listening: off
+5	13	105.1875	Launch Avatar
+5	13	49.390625	iiiiiiiiii
+5	13	137.5625	mmmmmmmmmm
+5	13	73	WWWWW
+5	13	43.578125	fi fl ffi
+5	13	49.84375	a-b c-d
+5	13	333.125	(set your PIN, keys, and voice — two minutes)
+5	13	178.265625	kernel panic at 0x0000ff
+5	13	208.890625	python scripts/setup_keys.py
+5	13	53.421875	Ctrl+M
+5	13	50.90625	✓ done
+5	13	22.546875	été
+5	15	275.078125	Hello world, the quick brown fox
+5	15	112.796875	DASHBOARD
+5	15	70.375	PARLOR
+5	15	59.71875	TRADE
+5	15	96.390625	RESEARCH
+5	15	77.0625	LIBRARY
+5	15	88.4375	SETTINGS
+5	15	99.890625	LASTLIGHT
+5	15	130.71875	MEMORABILIA
+5	15	243.859375	First time here? Finish setup
+5	15	129.5	Input & display
+5	15	132.875	Touch keyboard
+5	15	428.5625	Auto shows it on touch screens without a keyboard
+5	15	162.828125	Scrambled PIN pad
+5	15	412.1875	Randomizes digit order for unlock and approvals
+5	15	231.21875	Two quick spaces insert ". "
+5	15	374.796875	PREPARES EVERYTHING · SIGNS NOTHING
+5	15	66.296875	AVATAR
+5	15	60.46875	Toward
+5	15	45.65625	LYNX
+5	15	43.53125	Wave
+5	15	44.703125	To be
+5	15	27.40625	Yes
+5	15	30.890625	P.A.
+5	15	28.703125	T.V.
+5	15	48.390625	AWAY
+5	15	49.515625	WAVE
+5	15	26.140625	Tyr
+5	15	20.28125	Vo
+5	15	25.171875	We
+5	15	19.265625	Ya
+5	15	67.859375	$0.0000
+5	15	73.078125	1,234.56
+5	15	54.359375	0 calls
+5	15	161.15625	ALL-TIME TOKENS
+5	15	124.59375	revenue − cost
+5	15	289.4375	The Lord bless thee and keep thee
+5	15	107.390625	listening: off
+5	15	121.359375	Launch Avatar
+5	15	56.984375	iiiiiiiiii
+5	15	158.71875	mmmmmmmmmm
+5	15	84.234375	WWWWW
+5	15	50.28125	fi fl ffi
+5	15	57.515625	a-b c-d
+5	15	384.375	(set your PIN, keys, and voice — two minutes)
+5	15	205.6875	kernel panic at 0x0000ff
+5	15	241.03125	python scripts/setup_keys.py
+5	15	61.640625	Ctrl+M
+5	15	58.734375	✓ done
+5	15	26.015625	été
+5	18	330.09375	Hello world, the quick brown fox
+5	18	135.34375	DASHBOARD
+5	18	84.453125	PARLOR
+5	18	71.65625	TRADE
+5	18	115.65625	RESEARCH
+5	18	92.484375	LIBRARY
+5	18	106.125	SETTINGS
+5	18	119.875	LASTLIGHT
+5	18	156.859375	MEMORABILIA
+5	18	292.625	First time here? Finish setup
+5	18	155.390625	Input & display
+5	18	159.453125	Touch keyboard
+5	18	514.28125	Auto shows it on touch screens without a keyboard
+5	18	195.390625	Scrambled PIN pad
+5	18	494.625	Randomizes digit order for unlock and approvals
+5	18	277.453125	Two quick spaces insert ". "
+5	18	449.75	PREPARES EVERYTHING · SIGNS NOTHING
+5	18	79.546875	AVATAR
+5	18	72.5625	Toward
+5	18	54.78125	LYNX
+5	18	52.234375	Wave
+5	18	53.640625	To be
+5	18	32.875	Yes
+5	18	37.0625	P.A.
+5	18	34.4375	T.V.
+5	18	58.0625	AWAY
+5	18	59.40625	WAVE
+5	18	31.359375	Tyr
+5	18	24.328125	Vo
+5	18	30.203125	We
+5	18	23.125	Ya
+5	18	81.421875	$0.0000
+5	18	87.6875	1,234.56
+5	18	65.234375	0 calls
+5	18	193.390625	ALL-TIME TOKENS
+5	18	149.515625	revenue − cost
+5	18	347.328125	The Lord bless thee and keep thee
+5	18	128.875	listening: off
+5	18	145.640625	Launch Avatar
+5	18	68.390625	iiiiiiiiii
+5	18	190.46875	mmmmmmmmmm
+5	18	101.078125	WWWWW
+5	18	60.328125	fi fl ffi
+5	18	69.015625	a-b c-d
+5	18	461.234375	(set your PIN, keys, and voice — two minutes)
+5	18	246.828125	kernel panic at 0x0000ff
+5	18	289.234375	python scripts/setup_keys.py
+5	18	73.96875	Ctrl+M
+5	18	70.484375	✓ done
+5	18	31.21875	été
+5	24	440.109375	Hello world, the quick brown fox
+5	24	180.46875	DASHBOARD
+5	24	112.59375	PARLOR
+5	24	95.53125	TRADE
+5	24	154.21875	RESEARCH
+5	24	123.296875	LIBRARY
+5	24	141.484375	SETTINGS
+5	24	159.828125	LASTLIGHT
+5	24	209.140625	MEMORABILIA
+5	24	390.171875	First time here? Finish setup
+5	24	207.1875	Input & display
+5	24	212.59375	Touch keyboard
+5	24	685.703125	Auto shows it on touch screens without a keyboard
+5	24	260.53125	Scrambled PIN pad
+5	24	659.484375	Randomizes digit order for unlock and approvals
+5	24	369.9375	Two quick spaces insert ". "
+5	24	599.671875	PREPARES EVERYTHING · SIGNS NOTHING
+5	24	106.0625	AVATAR
+5	24	96.75	Toward
+5	24	73.03125	LYNX
+5	24	69.640625	Wave
+5	24	71.53125	To be
+5	24	43.828125	Yes
+5	24	49.40625	P.A.
+5	24	45.90625	T.V.
+5	24	77.40625	AWAY
+5	24	79.21875	WAVE
+5	24	41.8125	Tyr
+5	24	32.4375	Vo
+5	24	40.265625	We
+5	24	30.828125	Ya
+5	24	108.5625	$0.0000
+5	24	116.90625	1,234.56
+5	24	86.96875	0 calls
+5	24	257.859375	ALL-TIME TOKENS
+5	24	199.34375	revenue − cost
+5	24	463.09375	The Lord bless thee and keep thee
+5	24	171.828125	listening: off
+5	24	194.171875	Launch Avatar
+5	24	91.171875	iiiiiiiiii
+5	24	253.953125	mmmmmmmmmm
+5	24	134.765625	WWWWW
+5	24	80.4375	fi fl ffi
+5	24	92.015625	a-b c-d
+5	24	614.984375	(set your PIN, keys, and voice — two minutes)
+5	24	329.109375	kernel panic at 0x0000ff
+5	24	385.640625	python scripts/setup_keys.py
+5	24	98.625	Ctrl+M
+5	24	93.984375	✓ done
+5	24	41.625	été
+5	34	623.5	Hello world, the quick brown fox
+5	34	255.65625	DASHBOARD
+5	34	159.515625	PARLOR
+5	34	135.34375	TRADE
+5	34	218.46875	RESEARCH
+5	34	174.671875	LIBRARY
+5	34	200.4375	SETTINGS
+5	34	226.421875	LASTLIGHT
+5	34	296.28125	MEMORABILIA
+5	34	552.734375	First time here? Finish setup
+5	34	293.5	Input & display
+5	34	301.171875	Touch keyboard
+5	34	971.421875	Auto shows it on touch screens without a keyboard
+5	34	369.078125	Scrambled PIN pad
+5	34	934.28125	Randomizes digit order for unlock and approvals
+5	34	524.078125	Two quick spaces insert ". "
+5	34	849.53125	PREPARES EVERYTHING · SIGNS NOTHING
+5	34	150.25	AVATAR
+5	34	137.0625	Toward
+5	34	103.46875	LYNX
+5	34	98.65625	Wave
+5	34	101.328125	To be
+5	34	62.09375	Yes
+5	34	70	P.A.
+5	34	65.03125	T.V.
+5	34	109.65625	AWAY
+5	34	112.21875	WAVE
+5	34	59.234375	Tyr
+5	34	45.9375	Vo
+5	34	57.046875	We
+5	34	43.671875	Ya
+5	34	153.78125	$0.0000
+5	34	165.625	1,234.56
+5	34	123.203125	0 calls
+5	34	365.296875	ALL-TIME TOKENS
+5	34	282.40625	revenue − cost
+5	34	656.046875	The Lord bless thee and keep thee
+5	34	243.421875	listening: off
+5	34	275.078125	Launch Avatar
+5	34	129.171875	iiiiiiiiii
+5	34	359.765625	mmmmmmmmmm
+5	34	190.921875	WWWWW
+5	34	113.9375	fi fl ffi
+5	34	130.34375	a-b c-d
+5	34	871.21875	(set your PIN, keys, and voice — two minutes)
+5	34	466.234375	kernel panic at 0x0000ff
+5	34	546.328125	python scripts/setup_keys.py
+5	34	139.71875	Ctrl+M
+5	34	133.140625	✓ done
+5	34	58.96875	été

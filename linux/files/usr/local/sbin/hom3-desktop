@@ -1,0 +1,36 @@
+#!/bin/sh
+# HOM3 Linux: the desktop HOM3OS asked for (hom3.desktop= on the command line), before the login screen
+R=${HOM3_ROOT:-}
+W=$(tr " " "\n" < "$R/proc/cmdline" 2>/dev/null | sed -n "s/^hom3\.desktop=//p" | tail -1)
+if [ -z "$W" ]; then
+  echo "desktop: not said on the command line (a direct start): left as it is"
+  exit 0
+fi
+pick() {
+  for n in "$@"; do
+    for d in wayland-sessions xsessions; do
+      if [ -f "$R/usr/share/$d/$n.desktop" ]; then echo "$n"; return 0; fi
+    done
+  done
+  return 1
+}
+case "$W" in
+  plasma|kde) S=$(pick plasma plasmawayland plasmax11) || { echo "desktop: KDE Plasma asked for but not installed: left as it is"; exit 0; } ;;
+  *) S=$(pick ubuntu ubuntu-wayland gnome gnome-wayland) || { echo "desktop: no GNOME session found: left as it is"; exit 0; } ;;
+esac
+A="$R/var/lib/AccountsService/users"
+mkdir -p "$A"
+N=0
+for u in $(awk -F: "\$3 >= 1000 && \$3 < 60000 { print \$1 }" "$R/etc/passwd"); do
+  f="$A/$u"
+  if [ -f "$f" ] && grep -q "^Session=" "$f"; then
+    sed -i "s/^Session=.*/Session=$S/" "$f"
+  elif [ -f "$f" ] && grep -q "^\[User\]" "$f"; then
+    sed -i "s/^\[User\]/[User]\nSession=$S/" "$f"
+  else
+    printf "[User]\nSession=%s\nSystemAccount=false\n" "$S" >> "$f"
+  fi
+  if grep -q "^XSession=" "$f"; then sed -i "s/^XSession=.*/XSession=$S/" "$f"; fi
+  N=$((N + 1))
+done
+echo "desktop: $S for $N user(s) (asked for: $W)"

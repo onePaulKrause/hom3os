@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Checkboxes and radio buttons as Chromium paints them</title><style>body{margin:0;background:#1a1a2e;height:700px}input{position:absolute;margin:0}</style></head><body>
+<input type="checkbox" name="r0c0"  style="left:10px;top:10px;width:13px;height:13px;">
+<input type="checkbox" name="r0c1" checked style="left:50px;top:10px;width:13px;height:13px;">
+<input type="radio" name="r0c2"  style="left:90px;top:10px;width:13px;height:13px;">
+<input type="radio" name="r0c3" checked style="left:130px;top:10px;width:13px;height:13px;">
+<input type="checkbox" name="r0c4" disabled style="left:170px;top:10px;width:13px;height:13px;">
+<input type="checkbox" name="r0c5" disabled checked style="left:210px;top:10px;width:13px;height:13px;">
+<input type="radio" name="r0c6" disabled style="left:250px;top:10px;width:13px;height:13px;">
+<input type="radio" name="r0c7" disabled checked style="left:290px;top:10px;width:13px;height:13px;">
+<input type="checkbox" name="r1c0"  style="left:10px;top:50px;width:22px;height:22px;">
+<input type="checkbox" name="r1c1" checked style="left:50px;top:50px;width:22px;height:22px;">
+<input type="radio" name="r1c2"  style="left:90px;top:50px;width:22px;height:22px;">
+<input type="radio" name="r1c3" checked style="left:130px;top:50px;width:22px;height:22px;">
+<input type="checkbox" name="r1c4" disabled style="left:170px;top:50px;width:22px;height:22px;">
+<input type="checkbox" name="r1c5" disabled checked style="left:210px;top:50px;width:22px;height:22px;">
+<input type="radio" name="r1c6" disabled style="left:250px;top:50px;width:22px;height:22px;">
+<input type="radio" name="r1c7" disabled checked style="left:290px;top:50px;width:22px;height:22px;">
+<input type="checkbox" name="r2c0"  style="left:10px;top:90px;width:15px;height:15px;">
+<input type="checkbox" name="r2c1" checked style="left:50px;top:90px;width:15px;height:15px;">
+<input type="radio" name="r2c2"  style="left:90px;top:90px;width:15px;height:15px;">
+<input type="radio" name="r2c3" checked style="left:130px;top:90px;width:15px;height:15px;">
+<input type="checkbox" name="r2c4" disabled style="left:170px;top:90px;width:15px;height:15px;">
+<input type="checkbox" name="r2c5" disabled checked style="left:210px;top:90px;width:15px;height:15px;">
+<input type="radio" name="r2c6" disabled style="left:250px;top:90px;width:15px;height:15px;">
+<input type="radio" name="r2c7" disabled checked style="left:290px;top:90px;width:15px;height:15px;">
+<input type="checkbox" name="r3c0"  style="left:10px;top:130px;width:16px;height:16px;">
+<input type="checkbox" name="r3c1" checked style="left:50px;top:130px;width:16px;height:16px;">
+<input type="radio" name="r3c2"  style="left:90px;top:130px;width:16px;height:16px;">
+<input type="radio" name="r3c3" checked style="left:130px;top:130px;width:16px;height:16px;">
+<input type="checkbox" name="r3c4" disabled style="left:170px;top:130px;width:16px;height:16px;">
+<input type="checkbox" name="r3c5" disabled checked style="left:210px;top:130px;width:16px;height:16px;">
+<input type="radio" name="r3c6" disabled style="left:250px;top:130px;width:16px;height:16px;">
+<input type="radio" name="r3c7" disabled checked style="left:290px;top:130px;width:16px;height:16px;">
+<input type="checkbox" name="r4c0"  style="left:10px;top:170px;width:30px;height:30px;">
+<input type="checkbox" name="r4c1" checked style="left:50px;top:170px;width:30px;height:30px;">
+<input type="radio" name="r4c2"  style="left:90px;top:170px;width:30px;height:30px;">
+<input type="radio" name="r4c3" checked style="left:130px;top:170px;width:30px;height:30px;">
+<input type="checkbox" name="r4c4" disabled style="left:170px;top:170px;width:30px;height:30px;">
+<input type="checkbox" name="r4c5" disabled checked style="left:210px;top:170px;width:30px;height:30px;">
+<input type="radio" name="r4c6" disabled style="left:250px;top:170px;width:30px;height:30px;">
+<input type="radio" name="r4c7" disabled checked style="left:290px;top:170px;width:30px;height:30px;">
+<input type="checkbox" name="r7c0"  style="left:10px;top:290px;width:22px;height:22px;accent-color:#3d7bd9">
+<input type="checkbox" name="r7c1" checked style="left:50px;top:290px;width:22px;height:22px;accent-color:#3d7bd9">
+<input type="radio" name="r7c2"  style="left:90px;top:290px;width:22px;height:22px;accent-color:#3d7bd9">
+<input type="radio" name="r7c3" checked style="left:130px;top:290px;width:22px;height:22px;accent-color:#3d7bd9">
+<input type="checkbox" name="r7c4" disabled style="left:170px;top:290px;width:22px;height:22px;accent-color:#3d7bd9">
+<input type="checkbox" name="r7c5" disabled checked style="left:210px;top:290px;width:22px;height:22px;accent-color:#3d7bd9">
+<input type="radio" name="r7c6" disabled style="left:250px;top:290px;width:22px;height:22px;accent-color:#3d7bd9">
+<input type="radio" name="r7c7" disabled checked style="left:290px;top:290px;width:22px;height:22px;accent-color:#3d7bd9">
+<input type="checkbox" name="r8c0"  style="left:10px;top:330px;width:22px;height:22px;accent-color:#34f5a0">
+<input type="checkbox" name="r8c1" checked style="left:50px;top:330px;width:22px;height:22px;accent-color:#34f5a0">
+<input type="radio" name="r8c2"  style="left:90px;top:330px;width:22px;height:22px;accent-color:#34f5a0">
+<input type="radio" name="r8c3" checked style="left:130px;top:330px;width:22px;height:22px;accent-color:#34f5a0">
+<input type="checkbox" name="r8c4" disabled style="left:170px;top:330px;width:22px;height:22px;accent-color:#34f5a0">
+<input type="checkbox" name="r8c5" disabled checked style="left:210px;top:330px;width:22px;height:22px;accent-color:#34f5a0">
+<input type="radio" name="r8c6" disabled style="left:250px;top:330px;width:22px;height:22px;accent-color:#34f5a0">
+<input type="radio" name="r8c7" disabled checked style="left:290px;top:330px;width:22px;height:22px;accent-color:#34f5a0">
+<input type="checkbox" name="r9c0"  style="left:10px;top:370px;width:22px;height:22px;accent-color:#ffe066">
+<input type="checkbox" name="r9c1" checked style="left:50px;top:370px;width:22px;height:22px;accent-color:#ffe066">
+<input type="radio" name="r9c2"  style="left:90px;top:370px;width:22px;height:22px;accent-color:#ffe066">
+<input type="radio" name="r9c3" checked style="left:130px;top:370px;width:22px;height:22px;accent-color:#ffe066">
+<input type="checkbox" name="r9c4" disabled style="left:170px;top:370px;width:22px;height:22px;accent-color:#ffe066">
+<input type="checkbox" name="r9c5" disabled checked style="left:210px;top:370px;width:22px;height:22px;accent-color:#ffe066">
+<input type="radio" name="r9c6" disabled style="left:250px;top:370px;width:22px;height:22px;accent-color:#ffe066">
+<input type="radio" name="r9c7" disabled checked style="left:290px;top:370px;width:22px;height:22px;accent-color:#ffe066">
+<input type="checkbox" name="r10c0"  style="left:10px;top:410px;width:22px;height:22px;accent-color:#202020">
+<input type="checkbox" name="r10c1" checked style="left:50px;top:410px;width:22px;height:22px;accent-color:#202020">
+<input type="radio" name="r10c2"  style="left:90px;top:410px;width:22px;height:22px;accent-color:#202020">
+<input type="radio" name="r10c3" checked style="left:130px;top:410px;width:22px;height:22px;accent-color:#202020">
+<input type="checkbox" name="r10c4" disabled style="left:170px;top:410px;width:22px;height:22px;accent-color:#202020">
+<input type="checkbox" name="r10c5" disabled checked style="left:210px;top:410px;width:22px;height:22px;accent-color:#202020">
+<input type="radio" name="r10c6" disabled style="left:250px;top:410px;width:22px;height:22px;accent-color:#202020">
+<input type="radio" name="r10c7" disabled checked style="left:290px;top:410px;width:22px;height:22px;accent-color:#202020">
+<input type="checkbox" name="r11c0"  style="left:10px;top:450px;width:22px;height:22px;background:#f00;border:3px solid #0f0">
+<input type="checkbox" name="r11c1" checked style="left:50px;top:450px;width:22px;height:22px;background:#f00;border:3px solid #0f0">
+<input type="radio" name="r11c2"  style="left:90px;top:450px;width:22px;height:22px;background:#f00;border:3px solid #0f0">
+<input type="radio" name="r11c3" checked style="left:130px;top:450px;width:22px;height:22px;background:#f00;border:3px solid #0f0">
+<input type="checkbox" name="r11c4" disabled style="left:170px;top:450px;width:22px;height:22px;background:#f00;border:3px solid #0f0">
+<input type="checkbox" name="r11c5" disabled checked style="left:210px;top:450px;width:22px;height:22px;background:#f00;border:3px solid #0f0">
+<input type="radio" name="r11c6" disabled style="left:250px;top:450px;width:22px;height:22px;background:#f00;border:3px solid #0f0">
+<input type="radio" name="r11c7" disabled checked style="left:290px;top:450px;width:22px;height:22px;background:#f00;border:3px solid #0f0">
+<input type="checkbox" name="r12c0"  style="left:10px;top:490px;width:30px;height:20px;">
+<input type="checkbox" name="r12c1" checked style="left:50px;top:490px;width:30px;height:20px;">
+<input type="radio" name="r12c2"  style="left:90px;top:490px;width:30px;height:20px;">
+<input type="radio" name="r12c3" checked style="left:130px;top:490px;width:30px;height:20px;">
+<input type="checkbox" name="r12c4" disabled style="left:170px;top:490px;width:30px;height:20px;">
+<input type="checkbox" name="r12c5" disabled checked style="left:210px;top:490px;width:30px;height:20px;">
+<input type="radio" name="r12c6" disabled style="left:250px;top:490px;width:30px;height:20px;">
+<input type="radio" name="r12c7" disabled checked style="left:290px;top:490px;width:30px;height:20px;">
+</body></html>

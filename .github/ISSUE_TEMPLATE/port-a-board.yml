@@ -1,0 +1,62 @@
+name: Port a board
+description: You want to bring HOM3OS up on a board, or you have started
+title: "Port: <board>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue per board, so nobody does the same one twice. PORTING.md has the steps.
+        Link to source and documents only. We remove links to images and programs.
+  - type: input
+    id: board
+    attributes:
+      label: Board
+      description: Maker and exact model, with a link to its page
+    validations:
+      required: true
+  - type: dropdown
+    id: chip
+    attributes:
+      label: Chip
+      options:
+        - RK3588
+        - RK3588S
+        - Another chip (say which one below)
+    validations:
+      required: true
+  - type: input
+    id: memory
+    attributes:
+      label: Memory
+      placeholder: 16 GB
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: How far are you?
+      options:
+        - I have the board and want to start
+        - "Step 1: U-Boot answers"
+        - "Step 2: first line of HOM3OS"
+        - "Step 3: it reads the card"
+        - "Step 4: picture on HDMI"
+        - "Step 5: mouse and keyboard"
+        - "Step 6: the app runs"
+        - "Step 7 or later"
+    validations:
+      required: true
+  - type: checkboxes
+    id: have
+    attributes:
+      label: What do you have?
+      options:
+        - label: A USB serial adapter that runs at 1,500,000 baud
+        - label: The board's schematic
+        - label: A touch panel for it
+        - label: Time to start each new release on it
+  - type: textarea
+    id: more
+    attributes:
+      label: What happened so far, and where are you stuck?
+      description: Paste serial output as text, not as a picture

@@ -1,0 +1,84 @@
+{
+ "t": "screen",
+ "x": "Text",
+ "c": [
+  {
+   "t": "text",
+   "x": "Unicode: caf\u00e9 \u00b7 na\u00efve \u00b7 \u03a9\u03bc\u03ad\u03b3\u03b1 \u00b7 \u041f\u0440\u0438\u0432\u0435\u0442 \u00b7 \u2192 \u2713 \u2605",
+   "s": "h2"
+  },
+  {
+   "t": "text",
+   "x": "Logbook \u2014 sealed 21:40 \u00b7 \u20ac1,240.00 \u00b7 \u00b0C \u00b5s \u00b1",
+   "s": ""
+  },
+  {
+   "t": "text",
+   "x": "mono: 0x7e09dc84  sha256 c6d07517  [ok]",
+   "s": "mono"
+  },
+  {
+   "t": "text",
+   "x": "Emoji: \ud83d\ude00 \u2705 \ud83d\udd25 \u2764\ufe0f \ud83d\udc4d\ud83c\udffd \ud83d\ude80 \u2600\ufe0f \u2600 \u4e2d",
+   "s": ""
+  },
+  {
+   "t": "text",
+   "x": "Big \ud83c\udfe0\ud83d\udd12",
+   "s": "h1"
+  },
+  {
+   "t": "kv",
+   "x": "Status \u2705",
+   "r": "sealed \ud83d\udd12"
+  },
+  {
+   "t": "text",
+   "x": "A heading",
+   "s": "h1"
+  },
+  {
+   "t": "img",
+   "x": "Sample image",
+   "src": "/static/sample.png"
+  },
+  {
+   "t": "img",
+   "x": "Wide image",
+   "src": "/static/wide.png",
+   "w": 900,
+   "h": 300
+  },
+  {
+   "t": "img",
+   "x": "Missing image alt text",
+   "src": "/static/missing.png"
+  },
+  {
+   "t": "img",
+   "x": "Half width",
+   "src": "/static/sample.png",
+   "w": 120
+  },
+  {
+   "t": "img",
+   "x": "A photo",
+   "src": "/static/photo.jpg"
+  },
+  {
+   "t": "img",
+   "x": "Grey",
+   "src": "/static/grey.jpg",
+   "w": 240
+  }
+ ],
+ "nav": [
+  {
+   "t": "chip",
+   "x": "Settings demo",
+   "go": "/ui/demo"
+  }
+ ],
+ "at": "/ui/demo",
+ "theme": "nautical"
+}

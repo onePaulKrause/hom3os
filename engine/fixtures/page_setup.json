@@ -1,0 +1,105 @@
+{
+ "t": "screen",
+ "x": "Setup",
+ "c": [
+  {
+   "t": "text",
+   "x": "This page exists only until your PIN is set."
+  },
+  {
+   "t": "card",
+   "x": "1 - Your license",
+   "c": [
+    {
+     "t": "toggle",
+     "x": "I have read and accept the HOM3 license",
+     "n": "lic",
+     "on": false,
+     "val": "on",
+     "send": [
+      {
+       "action": "/api/setup/license",
+       "method": "post",
+       "enc": "json",
+       "vals": {
+        "accepted": "$lic"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "card",
+   "x": "2 - Set your PIN",
+   "c": [
+    {
+     "t": "field",
+     "x": "",
+     "n": "pin",
+     "v": "",
+     "ph": "choose a PIN (4+ chars)",
+     "s": "secret",
+     "km": "num"
+    },
+    {
+     "t": "field",
+     "x": "",
+     "n": "pin2",
+     "v": "",
+     "ph": "repeat it",
+     "s": "secret",
+     "km": "num"
+    },
+    {
+     "t": "button",
+     "x": "set PIN",
+     "send": [
+      {
+       "action": "/api/setup/pin",
+       "method": "post",
+       "enc": "json",
+       "vals": {
+        "pin": "$pin",
+        "repeat": "$pin2"
+       },
+       "after": "/"
+      }
+     ],
+     "s": "primary"
+    }
+   ]
+  },
+  {
+   "t": "card",
+   "x": "3 - AI keys (optional)",
+   "c": [
+    {
+     "t": "field",
+     "x": "",
+     "n": "modelkey",
+     "v": "",
+     "ph": "Cloud model key - optional"
+    },
+    {
+     "t": "button",
+     "x": "save keys",
+     "send": [
+      {
+       "action": "/api/setup/keys",
+       "method": "post",
+       "enc": "json",
+       "vals": {
+        "modelkey": "$modelkey"
+       }
+      }
+     ],
+     "confirm": "Save keys to this machine?",
+     "s": "primary"
+    }
+   ]
+  }
+ ],
+ "page": true,
+ "theme": "cyber"
+}

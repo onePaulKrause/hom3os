@@ -1,0 +1,3 @@
+# No line-ending conversion, for any file: the checks compare files byte for byte, the scripts
+# must keep their LF endings on Windows too, and QuickJS's pinned files must stay as they are.
+* -text

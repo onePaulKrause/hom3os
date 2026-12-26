@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Grid floors</title>
+<style>
+body { margin: 0; background: #0b0f0e; color: #d8e8de; font-size: 15px; }
+main.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; padding: 14px; }
+.card { grid-column: span 12; border: 1px solid #2c4a3a; padding: 12px; background: #121a17; }
+.half { grid-column: span 6; border: 1px solid #2c4a3a; padding: 12px; }
+fieldset { border: 1px solid #2c4a3a; padding: 8px; margin: 0 0 8px 0; }
+.theme { width: 200px; height: 40px; background: #3564b4; margin-bottom: 6px; }
+.tight { min-width: 0; background: #18222a; }
+.g2 { display: grid; grid-template-columns: minmax(0, 1fr) 1fr; gap: 8px; }
+.g2 div { background: #1d2a25; }
+</style></head>
+<body>
+<main class="grid">
+<div><section class="appearance"><h3>Appearance</h3><fieldset><legend>Theme</legend><div class="theme"></div><div class="theme"></div></fieldset>
+<fieldset class="tab-presets"><legend>Header tabs for cyber</legend><p class="hint">Each theme starts from a preset of header tabs.</p></fieldset></section></div>
+<div><section class="agents"><p>caps apply to agents and multi-agent runs</p></section></div>
+<div class="tight">a box that agrees to be squeezed</div>
+<section class="card"><h3>Deck overlay</h3><p>A card that spans all twelve columns keeps the full width.</p></section>
+<section class="half"><p>Half one.</p></section><section class="half"><p>Half two.</p></section>
+<section class="card"><div class="g2"><div>unbreakablewordnumberone here</div><div>unbreakablewordnumbertwo here</div></div></section>
+</main>
+</body></html>

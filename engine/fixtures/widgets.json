@@ -1,0 +1,203 @@
+{
+ "t": "screen",
+ "x": "Settings",
+ "c": [
+  {
+   "t": "card",
+   "x": "Appearance",
+   "c": [
+    {
+     "t": "toggle",
+     "x": "Airgap",
+     "n": "airgap",
+     "on": true
+    },
+    {
+     "t": "select",
+     "x": "Theme",
+     "n": "theme",
+     "v": "nautical",
+     "o": [
+      {
+       "t": "option",
+       "v": "nautical",
+       "x": "nautical"
+      },
+      {
+       "t": "option",
+       "v": "cyber",
+       "x": "cyber"
+      },
+      {
+       "t": "option",
+       "v": "corporate",
+       "x": "corporate"
+      },
+      {
+       "t": "option",
+       "v": "gamer",
+       "x": "gamer"
+      },
+      {
+       "t": "option",
+       "v": "celestial",
+       "x": "celestial"
+      }
+     ]
+    },
+    {
+     "t": "field",
+     "x": "Callsign",
+     "n": "callsign",
+     "v": "HOM3",
+     "ph": "your callsign"
+    }
+   ]
+  },
+  {
+   "t": "row",
+   "c": [
+    {
+     "t": "card",
+     "x": "Device",
+     "c": [
+      {
+       "t": "kv",
+       "x": "Mesh",
+       "r": "online",
+       "s": "ok"
+      },
+      {
+       "t": "progress",
+       "x": "Battery",
+       "p": 64
+      }
+     ],
+     "w": 3
+    },
+    {
+     "t": "card",
+     "x": "Vault",
+     "c": [
+      {
+       "t": "badge",
+       "x": "SEALED",
+       "s": "accent"
+      },
+      {
+       "t": "text",
+       "x": "Vault locked",
+       "s": "muted"
+      }
+     ],
+     "w": 2
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "c": [
+    {
+     "t": "item",
+     "x": "Logbook",
+     "sub": "214 entries, last seal 21:40",
+     "r": "open",
+     "go": "/logbook"
+    },
+    {
+     "t": "item",
+     "x": "Comms",
+     "sub": "mesh 2 peers",
+     "go": "/comms"
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "c": [
+    {
+     "t": "tr",
+     "c": [
+      {
+       "t": "text",
+       "x": "Date",
+       "w": 2
+      },
+      {
+       "t": "text",
+       "x": "Item",
+       "w": 5
+      },
+      {
+       "t": "text",
+       "x": "Amount",
+       "w": 2
+      }
+     ],
+     "s": "head"
+    },
+    {
+     "t": "tr",
+     "c": [
+      {
+       "t": "text",
+       "x": "10-05"
+      },
+      {
+       "t": "text",
+       "x": "Deck prototype deposit"
+      },
+      {
+       "t": "text",
+       "x": "$500.00"
+      }
+     ]
+    },
+    {
+     "t": "tr",
+     "c": [
+      {
+       "t": "text",
+       "x": "10-04"
+      },
+      {
+       "t": "text",
+       "x": "Seal fee"
+      },
+      {
+       "t": "text",
+       "x": "-$2.10",
+       "s": "bad"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "button",
+   "x": "Save",
+   "post": "/ui/demo",
+   "s": "primary"
+  },
+  {
+   "t": "button",
+   "x": "Reset",
+   "post": "/ui/demo",
+   "s": "warn"
+  },
+  {
+   "t": "button",
+   "x": "Cancel",
+   "go": "/ui/"
+  }
+ ],
+ "nav": [
+  {
+   "t": "chip",
+   "x": "Settings demo",
+   "go": "/ui/demo"
+  }
+ ],
+ "at": "/ui/demo",
+ "theme": "nautical"
+}

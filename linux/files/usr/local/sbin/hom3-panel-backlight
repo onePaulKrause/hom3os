@@ -1,0 +1,14 @@
+#!/bin/sh
+# HOM3 Linux: the panel's backlight is never left at 0, or at the 5% floor, after a start
+for b in /sys/class/backlight/*; do
+  [ -w "$b/brightness" ] || continue
+  m=$(cat "$b/max_brightness"); c=$(cat "$b/brightness")
+  if [ "$c" -eq 0 ]; then
+    if [ "$m" -gt 1 ]; then echo $((m * 200 / 255)) > "$b/brightness"; else echo "$m" > "$b/brightness"; fi
+  elif [ "$m" -ge 100 ] && [ "$c" -le $((m / 20 + 1)) ]; then
+    # the 5% floor a restored level is put at: what an older two-level scale
+    # left behind, or a level never saved because the power was cut
+    echo $((m * 200 / 255)) > "$b/brightness"
+  fi
+  echo "panel backlight: $(basename "$b") brightness $(cat "$b/brightness") of $m"
+done

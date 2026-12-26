@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Controls</title>
+<style>
+  /* the app's overlay settings sheet (app/static/overlay/base.css), as Settings shows it */
+  :root { --line: rgba(231, 238, 245, 0.12); --mut: rgba(231, 238, 245, 0.55); --accent: #3fb6ff; }
+  body { margin: 0; background: #0e141b; color: #e7eef5; font: 14px sans-serif; line-height: 1.45; }
+  .sheet { padding: 12px 14px; }
+  .sheet h2 { font-size: 15px; margin: 2px 0 10px; font-weight: 600; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 2px; border-top: 1px solid var(--line); min-height: 44px; }
+  .hint { color: var(--mut); font-size: 12px; margin-top: 2px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { appearance: none; background: transparent; color: var(--mut); border: 0; padding: 8px 12px; font: inherit; min-height: 40px; }
+  .seg button.on { background: var(--accent); color: #071018; font-weight: 600; }
+  .range { width: 140px; }
+  /* the app's own type in the sheet (a monospace theme): the buttons take it too (font: inherit) */
+  .mono { font-family: monospace; }
+  /* a music player's controls: icons from a sprite, as pictures, and as masks over a colour */
+  .player { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
+  .ico { width: 28px; height: 28px; fill: #f0c020; }
+  .mask { display: inline-block; width: 28px; height: 28px; background-color: #20c0a0;
+          -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='6'/></svg>") center / contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='6'/></svg>") center / contain no-repeat; }
+  #vol { width: 200px; }
+  #out { padding: 6px 14px; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4 L20 12 L6 20 Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/></symbol>
+  </defs>
+</svg>
+<div class="player">
+  <svg class="ico" id="play-icon" viewBox="0 0 24 24"><use href="#i-play"></use></svg>
+  <svg class="ico" viewBox="0 0 24 24"><use xlink:href="#i-stop"></use></svg>
+  <img id="pic" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' fill='%23c02060'/%3E%3C/svg%3E" width="28" height="28">
+  <span class="mask" id="mask"></span>
+  <input id="vol" type="range" min="0" max="100" value="85">
+</div>
+<div class="sheet" id="wide">
+  <h2>Input &amp; display</h2>
+  <div class="row"><div><label>Touch keyboard</label><div class="hint">Auto shows it on touch screens without a physical keyboard</div></div>
+    <div class="seg"><button class="on">Auto</button><button>On</button><button>Off</button></div></div>
+  <div class="row"><div><label>Bottom bar</label><div class="hint">Shown on narrow screens</div></div>
+    <div class="seg"><button class="on">Auto</button><button>Off</button></div></div>
+  <div class="row"><div><label>Interface scale</label><div class="hint">0.75x to 1.5x, for docked screens and TVs</div></div>
+    <div><input id="scale" class="range" type="range" min="0.75" max="1.5" step="0.05" value="1"><span class="hint" id="scale-v" style="margin-left: 8px">100%</span></div></div>
+  <div class="row"><div><label>Profile</label><div class="hint">Override capability detection (same as ?caps=)</div></div>
+    <div class="seg"><button class="on">Auto</button><button>Deck</button><button>Phone</button><button>Desktop</button></div></div>
+</div>
+<div class="sheet" style="width: 330px; border: 1px solid var(--line)">
+  <div class="row"><div><label>Touch keyboard</label><div class="hint">Auto shows it on touch screens</div></div>
+    <div class="seg"><button class="on">Auto</button><button>On</button><button>Off</button></div></div>
+  <div class="row"><div><label>Profile</label><div class="hint">Override capability detection</div></div>
+    <div class="seg" id="narrow-seg"><button class="on">Auto</button><button>Deck</button><button>Phone</button><button>Desktop</button></div></div>
+</div>
+<div class="sheet mono">
+  <div class="row"><div><label>Touch keyboard</label><div class="hint">Auto shows it on touch screens without a physical keyboard</div></div>
+    <div class="seg"><button>Auto</button><button>On</button><button class="on">Off</button></div></div>
+  <div class="row"><div><label>Bottom bar</label><div class="hint">Shown on narrow screens</div></div>
+    <div class="seg"><button class="on">Auto</button><button>Off</button></div></div>
+  <div class="row"><div><label>Profile</label><div class="hint">Override capability detection (same as ?caps=)</div></div>
+    <div class="seg" id="mono-seg"><button class="on">Auto</button><button>Deck</button><button>Phone</button><button>Desktop</button></div></div>
+</div>
+<div class="sheet" style="font-family: 'Space Grotesk', sans-serif; text-transform: uppercase; letter-spacing: 0.04em">
+  <div class="row"><div><label>Profile (upper)</label><div class="hint">Override capability detection</div></div>
+    <div class="seg"><button class="on">Auto</button><button>Deck</button><button>Phone</button><button>Desktop</button></div></div>
+</div>
+
+<div id="out">volume 85 / scale 1</div>
+<script>
+  var out = document.getElementById("out"), vol = document.getElementById("vol"), scale = document.getElementById("scale");
+  var said = { input: 0, change: 0 };
+  function show() { out.textContent = "volume " + vol.value + " / scale " + scale.value + " / inputs " + said.input + " / changes " + said.change; }
+  vol.addEventListener("input", function () { said.input++; show(); });
+  vol.addEventListener("change", function () { said.change++; show(); });
+  scale.addEventListener("input", function () { document.getElementById("scale-v").textContent = Math.round(parseFloat(scale.value) * 100) + "%"; said.input++; show(); });
+  scale.addEventListener("change", function () { said.change++; show(); });
+</script>
+</body></html>

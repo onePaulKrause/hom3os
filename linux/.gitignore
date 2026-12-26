@@ -1,0 +1,5 @@
+/kernel/work/
+/kernel/out/
+/kernel/out.partial/
+/boards/*/out/
+__pycache__/

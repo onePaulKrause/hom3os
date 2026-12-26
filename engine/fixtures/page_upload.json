@@ -1,0 +1,54 @@
+{
+ "t": "screen",
+ "x": "Ingest",
+ "c": [
+  {
+   "t": "card",
+   "c": [
+    {
+     "t": "file",
+     "x": "Document",
+     "n": "doc",
+     "id": "doc",
+     "f": "f1"
+    },
+    {
+     "t": "hidden",
+     "n": "kind",
+     "v": "note",
+     "f": "f1"
+    },
+    {
+     "t": "button",
+     "x": "Upload",
+     "submit": "f1",
+     "s": "primary"
+    }
+   ],
+   "form": {
+    "id": "f1",
+    "action": "/api/upload",
+    "method": "post",
+    "enc": "multipart"
+   }
+  },
+  {
+   "t": "file",
+   "x": "Ingest from USB",
+   "n": "lib-file",
+   "id": "lib-file",
+   "send": [
+    {
+     "action": "/api/library/ingest",
+     "method": "post",
+     "enc": "multipart",
+     "vals": {
+      "file": "$file:lib-file"
+     },
+     "after": "/ingest?got=lib"
+    }
+   ]
+  }
+ ],
+ "page": true
+}

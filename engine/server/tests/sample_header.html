@@ -1,0 +1,24 @@
+<html><head><style>
+:root{--bg:#070b12;--panel:#0e1726;--accent:#33ff99;--text:#d8e6f0;--dim:#7d8fa3}
+body{margin:0;background:var(--bg);color:var(--text);font-size:15px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--panel);border-bottom:2px solid var(--accent)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--accent)}
+.mark{width:22px;height:22px;background:#3564b4;border-radius:4px}
+.ticker{color:var(--dim);font-size:13px}
+.tabs{display:flex;gap:6px;padding:8px 12px;background:#0a111d;flex-wrap:wrap}
+.tab{padding:6px 12px;border:1px solid #1d2a3d;border-radius:14px;color:var(--dim);font-size:13px}
+.tab.on{background:var(--accent);color:#04120a;border-color:var(--accent);font-weight:700}
+.row{display:flex;gap:12px;padding:12px}
+.tile{flex:1;background:var(--panel);border-radius:10px;padding:12px;border:1px solid #1d2a3d}
+.tile b{display:block;font-size:24px;color:var(--accent)}
+.col{display:flex;flex-direction:column;gap:8px;padding:0 12px}
+.card{background:var(--panel);border-radius:10px;padding:12px}
+.center{display:flex;justify-content:center;padding:12px}
+.pill{padding:8px 18px;background:#3564b4;border-radius:18px;color:white;font-weight:700}
+</style></head><body>
+<header class="topbar"><div class="brand"><span class="mark"></span>HOM3</div><div class="ticker">BTC 0 · ETH 0 · local</div></header>
+<nav class="tabs"><a class="tab on">Dashboard</a><a class="tab">Sales</a><a class="tab">Library</a><a class="tab">Comms</a><a class="tab">Arcade</a><a class="tab">Settings</a><a class="tab">Media</a></nav>
+<div class="row"><div class="tile"><b>$0</b>open pipeline</div><div class="tile"><b>0</b>artifacts</div><div class="tile"><b>3</b>agents online</div></div>
+<div class="col"><div class="card">The Lord bless thee and keep thee; the Lord make his face shine upon thee, and be gracious unto thee.</div><div class="card">Second card in a column with a gap between.</div></div>
+<div class="center"><span class="pill">Centred action</span></div>
+</body></html>

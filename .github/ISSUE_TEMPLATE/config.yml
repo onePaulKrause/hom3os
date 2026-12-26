@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How it ran on your board
+    url: https://github.com/onePaulKrause/hom3os/blob/main/CONTRIBUTING.md
+    about: Boot reports go to HOM3 by e-mail and aren't published. This page has the address and what to write.
+  - name: A security problem
+    url: https://github.com/onePaulKrause/hom3os/blob/main/SECURITY.md
+    about: Please report it privately. This page says how.
+  - name: A license for a company or a board maker
+    url: https://github.com/onePaulKrause/hom3os/blob/main/README.md#license
+    about: Selling hardware with HOM3OS, or using it in an organization, needs a license from HOM3.

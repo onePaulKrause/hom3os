@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Percentage heights and flex item widths</title>
+<style>
+body{margin:0;background:#0e1726;color:#dfe9f5;font-size:15px;padding:10px}
+.room{position:relative;height:300px;background:#17253d;display:flex;align-items:stretch;justify-content:center;overflow:hidden}
+.view{position:relative;z-index:4;align-self:center;width:66%;height:72%;margin:0;background:#f7fafd;color:#16324f;overflow:auto;border:1px solid #3d7bd9}
+.box{height:200px;background:#22344f;margin-top:10px}
+.half{height:50%;background:#3d7bd9}
+.bar{display:flex;align-items:stretch;height:56px;background:#0b1118;margin-top:10px}
+.wrap{flex:1;min-width:0;position:relative}
+.scroll{display:flex;height:100%}
+.item{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:66px;padding:0 10px;font-size:10.5px;color:#9cc1f0}
+.dot{width:22px;height:22px;background:#9cc1f0;border-radius:50%}
+</style></head><body>
+<div class="room"><div class="view"><p>The viewport is 72% of the room's height and scrolls inside itself.</p><p>line 2</p><p>line 3</p><p>line 4</p><p>line 5</p><p>line 6</p><p>line 7</p><p>line 8</p><p>line 9</p><p>line 10</p><p>line 11</p><p>line 12</p></div></div>
+<div class="box"><div class="half">half of 200 px</div></div>
+<div class="bar"><div class="wrap"><div class="scroll"><a class="item"><span class="dot"></span><span>Home</span></a><a class="item"><span class="dot"></span><span>Library</span></a></div></div></div>
+</body></html>

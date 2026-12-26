@@ -1,0 +1,39 @@
+<!doctype html>
+<html style="--h3-vh: 9.85px; --h3-nav-h: 56px">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlay</title>
+<style>
+/* what the app's overlay stylesheet asks of an engine: calc() with products and quotients,
+   env() for the safe areas, a sheet kept below the screen by its translate, a toast at opacity 0 */
+:root { --h3-sab: env(safe-area-inset-bottom, 0px); --gap: 24px; }
+body { margin: 0; padding: 8px; background: #0e141b; color: #e7eef5; font-family: sans-serif; font-size: 14px;
+       padding-bottom: calc(var(--h3-nav-h) + var(--h3-sab)) !important; }
+.full { height: calc(var(--h3-vh, 1vh) * 10); background: #1d2a36; margin-bottom: 8px; }
+.row { display: flex; gap: var(--gap); margin-bottom: 8px; }
+.half { width: calc((100% - var(--gap)) / 2); height: 40px; background: #26527a; }
+.third { width: calc(100% / 3); height: 30px; background: #3fb6ff; margin-bottom: 8px; }
+.sum { width: calc(2 * (50px + 1rem)); height: 24px; background: #7a5226; margin-bottom: 8px; }
+.pad { padding: calc(4px * 2) calc(2 * 6px); background: #2a3a2a; margin-bottom: 8px; }
+.neg { margin-left: calc(-1 * 8px); background: #3a2a2a; padding: 4px; margin-bottom: 8px; }
+.inset { padding-bottom: calc(10px + env(safe-area-inset-bottom)); background: #333a44; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #3a1d1d; color: #fff;
+         transform: translateY(102%); max-height: calc(var(--h3-vh, 1vh) * 82); padding: 12px 14px calc(12px + var(--h3-sab)); }
+.toast { position: fixed; left: 50%; bottom: calc(var(--h3-nav-h) + var(--h3-sab) + 16px); transform: translateX(-50%);
+         background: #444; padding: 8px 14px; opacity: 0; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--h3-nav-h); background: #18222c; border-top: 1px solid #2c3a48; }
+</style>
+</head>
+<body>
+<div class="full">full: a tenth of the view's height</div>
+<div class="row"><div class="half">half</div><div class="half">half</div></div>
+<div class="third">a third</div>
+<div class="sum">sum</div>
+<div class="pad">padded by products</div>
+<div class="neg">pulled left by a product</div>
+<div class="inset">inset by env()</div>
+<div class="sheet">a sheet kept below the screen</div>
+<div class="toast">a toast at opacity 0</div>
+<div class="bar"></div>
+</body>
+</html>

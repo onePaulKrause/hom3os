@@ -1,0 +1,10 @@
+[Unit]
+Description=HOM3: check the panel 40 s after each start
+
+[Timer]
+OnBootSec=40s
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
+

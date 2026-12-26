@@ -1,0 +1,22 @@
+# What HOM3OS's card changes in U-Boot's own settings for the board
+# (orangepi-5-plus-rk3588_defconfig). Lines as in a .config.
+CONFIG_USE_BOOTCOMMAND=y
+CONFIG_BOOTCOMMAND="setenv kernel_addr_r 0x02080000; setenv fdt_addr_r 0x0a100000; setenv ramdisk_addr_r 0x0a200000; for d in 1 0; do sysboot mmc ${d}:1 any ${scriptaddr} /extlinux/extlinux.conf; done; echo HOM3: no HOM3OS menu on the card"
+# -2: it starts the card at once and doesn't look for a key. With nothing on the
+# serial pins a stray byte can arrive there, and U-Boot takes any byte for a key
+# and stops. While you work on U-Boot itself, 2 gives you two seconds to stop it.
+CONFIG_BOOTDELAY=-2
+CONFIG_SYS_PROMPT="HOM3 => "
+CONFIG_LOCALVERSION="-hom3"
+CONFIG_CMD_SYSBOOT=y
+CONFIG_CMD_FAT=y
+CONFIG_FS_FAT=y
+CONFIG_SUPPORT_RAW_INITRD=y
+CONFIG_ENV_IS_NOWHERE=y
+# CONFIG_ENV_IS_IN_MMC is not set
+# CONFIG_ENV_IS_IN_SPI_FLASH is not set
+# CONFIG_EFI_LOADER is not set
+# CONFIG_MMC_SDHCI_ROCKCHIP is not set
+# CONFIG_VIDEO is not set
+CONFIG_NO_NET=y
+# CONFIG_NET is not set

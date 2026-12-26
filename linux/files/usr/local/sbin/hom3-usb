@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+# HOM3 Linux: USB devices HOM3OS hands over in its window.
+# HOM3 Linux own USB/IP client (vhci-hcd) is the host controller the device
+# appears on; this passes each transfer that client wants to HOM3OS over
+# /dev/virtio-ports/hom3.usb and hands the result back. It does nothing when
+# HOM3 Linux has the whole machine (there is no such port then).
+import os, select, socket, struct, sys, threading, time
+
+PORT = os.environ.get("HOM3_USB_PORT", "/dev/virtio-ports/hom3.usb")
+VHCI = os.environ.get("HOM3_USB_VHCI", "/sys/devices/platform/vhci_hcd.0")
+KSOCK = os.environ.get("HOM3_USB_KERNEL_SOCKET", "")
+HELLO, CTRL, OUT, IN, UNLINK, GONE = 1, 2, 3, 4, 5, 6
+ATTACH, DETACH, DATA, DONE, UNLINKED = 16, 17, 18, 19, 20
+F_MORE, F_ZLP = 1, 2
+PIECE = 32768
+URB_ZERO_PACKET = 0x40
+ECONNRESET, ENOSYS = 104, 38
+
+
+def frame(ty, port=0, ep=0, flags=0, seq=0, value=0, payload=b""):
+    return struct.pack("<BBBBIIi", ty, port, ep, flags, seq, len(payload), value) + payload
+
+
+def ret_submit(seq, status, data=b"", actual=None):
+    n = len(data) if actual is None else actual
+    return struct.pack(">IIIIIiiiii8x", 3, seq, 0, 0, 0, status, n, 0, 0, 0) + data
+
+
+def ret_unlink(seq, status):
+    return struct.pack(">IIIIIi24x", 4, seq, 0, 0, 0, status)
+
+
+class Link:
+    def __init__(self, fd):
+        self.fd = fd
+        self.lock = threading.Lock()
+
+    def send(self, data):
+        with self.lock:
+            view = memoryview(data)
+            while len(view):
+                try:
+                    n = os.write(self.fd, view[:PIECE])
+                    view = view[n:]
+                except BlockingIOError:
+                    select.select([], [self.fd], [], 1.0)
+
+
+class Dev:
+    def __init__(self, port, sock):
+        self.port = port
+        self.sock = sock
+        self.lock = threading.Lock()
+        self.wlock = threading.Lock()
+        self.closing = False
+        self.pending = {}
+        self.unlinks = {}
+
+    def to_kernel(self, data):
+        with self.wlock:
+            self.sock.sendall(data)
+
+
+def recv_all(sock, n):
+    buf = bytearray()
+    while len(buf) < n:
+        chunk = sock.recv(n - len(buf))
+        if not chunk:
+            raise EOFError
+        buf += chunk
+    return bytes(buf)
+
+
+def from_kernel(link, dev):
+    try:
+        while True:
+            hdr = recv_all(dev.sock, 48)
+            command, seq, _devid, direction, ep = struct.unpack(">IIIII", hdr[:20])
+            if command == 1:
+                flags, length, _start, npackets, _interval = struct.unpack(">Iiiii", hdr[20:40])
+                setup = hdr[40:48]
+                length = max(length, 0)
+                data = recv_all(dev.sock, length) if (direction == 0 and length) else b""
+                if npackets > 0:
+                    # isochronous (sound, cameras): not carried; said so to the kernel itself
+                    if direction == 0:
+                        recv_all(dev.sock, 16 * npackets)
+                    dev.to_kernel(ret_submit(seq, -ENOSYS, b"", 0))
+                    continue
+                with dev.lock:
+                    dev.pending[seq] = (direction == 1, bytearray(), length)
+                if ep == 0:
+                    link.send(frame(CTRL, dev.port, 0, 0, seq, 0, setup + data))
+                elif direction == 1:
+                    link.send(frame(IN, dev.port, ep | 0x80, 0, seq, length))
+                else:
+                    zlp = F_ZLP if (flags & URB_ZERO_PACKET) else 0
+                    if not data:
+                        link.send(frame(OUT, dev.port, ep, zlp, seq))
+                    for off in range(0, len(data), PIECE):
+                        last = off + PIECE >= len(data)
+                        link.send(frame(OUT, dev.port, ep, zlp if last else F_MORE, seq, 0, data[off:off + PIECE]))
+            elif command == 2:
+                target = struct.unpack(">I", hdr[20:24])[0]
+                with dev.lock:
+                    dev.unlinks[target] = seq
+                link.send(frame(UNLINK, dev.port, 0, 0, target))
+            else:
+                raise EOFError
+    except (EOFError, OSError):
+        if not dev.closing:
+            link.send(frame(GONE, dev.port))
+
+
+def kernel_socket(port, speed):
+    if KSOCK:
+        s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        s.connect(KSOCK)
+        return s
+    a, b = socket.socketpair(socket.AF_UNIX, socket.SOCK_STREAM)
+    try:
+        with open(VHCI + "/attach", "w") as f:
+            f.write("%u %u %u %u" % (port, a.fileno(), (1 << 16) | (port + 1), speed))
+    except OSError:
+        a.close()
+        b.close()
+        raise
+    a.close()
+    return b
+
+
+def detach(port):
+    if KSOCK:
+        return
+    try:
+        with open(VHCI + "/detach", "w") as f:
+            f.write("%u" % port)
+    except OSError:
+        pass
+
+
+def handle(link, devs, ty, port, seq, value, payload):
+    if ty == ATTACH:
+        old = devs.pop(port, None)
+        if old:
+            old.closing = True
+            detach(port)
+            old.sock.close()
+        vid, pid = struct.unpack("<HH", payload[:4]) if len(payload) >= 4 else (0, 0)
+        try:
+            sock = kernel_socket(port, value)
+        except OSError as e:
+            print("hom3-usb: port %u: %04x:%04x could not be attached (%s)" % (port, vid, pid, e), flush=True)
+            link.send(frame(GONE, port))
+            return
+        dev = Dev(port, sock)
+        devs[port] = dev
+        threading.Thread(target=from_kernel, args=(link, dev), daemon=True).start()
+        print("hom3-usb: port %u: %04x:%04x from HOM3OS" % (port, vid, pid), flush=True)
+        return
+    dev = devs.get(port)
+    if dev is None:
+        return
+    if ty == DETACH:
+        del devs[port]
+        dev.closing = True
+        detach(port)
+        try:
+            dev.sock.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+        dev.sock.close()
+        print("hom3-usb: port %u: back with HOM3OS" % port, flush=True)
+    elif ty == DATA:
+        with dev.lock:
+            p = dev.pending.get(seq)
+        if p:
+            p[1].extend(payload)
+    elif ty == DONE:
+        with dev.lock:
+            p = dev.pending.pop(seq, None)
+        if p:
+            is_in, got, length = p
+            if is_in:
+                dev.to_kernel(ret_submit(seq, value, bytes(got)))
+            else:
+                dev.to_kernel(ret_submit(seq, value, b"", length if value == 0 else 0))
+    elif ty == UNLINKED:
+        with dev.lock:
+            cmd = dev.unlinks.pop(seq, None)
+            if value == 1:
+                dev.pending.pop(seq, None)
+        if cmd is not None:
+            dev.to_kernel(ret_unlink(cmd, -ECONNRESET if value == 1 else 0))
+
+
+def run(fd):
+    link = Link(fd)
+    devs = {}
+    link.send(frame(HELLO))
+    buf = bytearray()
+    while True:
+        r, _, _ = select.select([fd], [], [], 5.0)
+        if not r:
+            continue
+        try:
+            chunk = os.read(fd, 65536)
+        except BlockingIOError:
+            continue
+        if not chunk:
+            time.sleep(0.2)
+            continue
+        buf += chunk
+        while len(buf) >= 16:
+            ty, port, _ep, _flags, seq, length, value = struct.unpack("<BBBBIIi", bytes(buf[:16]))
+            if len(buf) < 16 + length:
+                break
+            payload = bytes(buf[16:16 + length])
+            del buf[:16 + length]
+            try:
+                handle(link, devs, ty, port, seq, value, payload)
+            except OSError:
+                link.send(frame(GONE, port))
+
+
+def main():
+    if not os.path.exists(PORT):
+        print("hom3-usb: no USB link here (HOM3 Linux has the whole machine, or HOM3OS is an older one): nothing to do")
+        return 0
+    if not KSOCK and not os.path.exists(VHCI + "/attach"):
+        print("hom3-usb: this kernel has no USB/IP client (vhci-hcd): the window's own kernel has it (vmimage, which kernel/build.sh makes)")
+        return 0
+    fd = os.open(PORT, os.O_RDWR | os.O_NONBLOCK)
+    print("hom3-usb: the link to HOM3OS is open", flush=True)
+    run(fd)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

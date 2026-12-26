@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Lengths</title>
+<style>
+body { margin: 0; background: #0b0f0e; color: #d8e8de; font-size: 15px; }
+.wrap { width: min(100%, 720px); margin: 0 auto; background: #121a17; }
+.inset { width: calc(100% - 2rem); margin: 8px auto; background: #1d2a25; padding: 8px 0; }
+.cap { max-width: calc(100% - 64px); background: #16221d; margin: 8px 0; }
+.mid { width: clamp(120px, 50%, 300px); background: #18222a; margin: 8px 0; }
+.big { width: max(40%, 100px); background: #2c4a3a; margin: 8px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0; }
+.row .card { flex: 0 0 calc(50% - 8px); background: #1d2a25; box-sizing: border-box; padding: 6px; }
+.push { margin-left: calc(10% + 4px); background: #3564b4; }
+.shell { position: relative; height: 120px; background: #121a17; margin: 8px 0; }
+.half { position: absolute; top: 10px; left: calc(50% - 40px); width: 80px; height: calc(50% + 10px); background: #f4f4e6; }
+</style></head>
+<body>
+<div class="wrap"><p>A column no wider than 720 px, and never wider than its container.</p>
+<div class="inset"><p>Inset by one rem on each side: the sentence wraps inside it and is never a strip of letters.</p></div>
+<div class="cap"><p>Held to its container less 64 px.</p></div>
+<div class="mid"><p>Half, between 120 and 300.</p></div>
+<div class="big"><p>Forty percent or 100 px.</p></div>
+<div class="row"><div class="card">One of two</div><div class="card">Two of two</div><div class="card">Three wraps</div></div>
+<div class="push">Pushed a tenth and 4 px.</div>
+<div class="shell"><div class="half"></div></div>
+</div>
+</body></html>

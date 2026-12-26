@@ -1,0 +1,190 @@
+{
+ "t": "screen",
+ "x": "Dashboard",
+ "c": [
+  {
+   "t": "card",
+   "x": "Overview",
+   "c": [
+    {
+     "t": "kv",
+     "x": "Headline",
+     "r": "All systems nominal. Mesh quiet, vault sealed, 3 agents on watch."
+    },
+    {
+     "t": "kv",
+     "x": "Key provisioned",
+     "r": "no"
+    },
+    {
+     "t": "kv",
+     "x": "Page title",
+     "r": "Dashboard"
+    },
+    {
+     "t": "kv",
+     "x": "Theme",
+     "r": "nautical"
+    },
+    {
+     "t": "kv",
+     "x": "Tokens used",
+     "r": "128,450"
+    }
+   ]
+  },
+  {
+   "t": "card",
+   "x": "Sessions",
+   "c": [
+    {
+     "t": "list",
+     "c": [
+      {
+       "t": "item",
+       "x": "office (unlocked)"
+      },
+      {
+       "t": "item",
+       "x": "settings (locked)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "card",
+   "x": "Tiles",
+   "c": [
+    {
+     "t": "table",
+     "c": [
+      {
+       "t": "tr",
+       "c": [
+        {
+         "t": "text",
+         "x": "Name"
+        },
+        {
+         "t": "text",
+         "x": "Value"
+        },
+        {
+         "t": "text",
+         "x": "Entries"
+        }
+       ],
+       "s": "head"
+      },
+      {
+       "t": "tr",
+       "c": [
+        {
+         "t": "text",
+         "x": "Logbook"
+        },
+        {
+         "t": "text",
+         "x": "sealed"
+        },
+        {
+         "t": "text",
+         "x": "214"
+        }
+       ]
+      },
+      {
+       "t": "tr",
+       "c": [
+        {
+         "t": "text",
+         "x": "Comms"
+        },
+        {
+         "t": "text",
+         "x": "2 new"
+        },
+        {
+         "t": "text",
+         "x": "9"
+        }
+       ]
+      },
+      {
+       "t": "tr",
+       "c": [
+        {
+         "t": "text",
+         "x": "Sales"
+        },
+        {
+         "t": "text",
+         "x": "$1,240.00"
+        },
+        {
+         "t": "text",
+         "x": "31"
+        }
+       ]
+      },
+      {
+       "t": "tr",
+       "c": [
+        {
+         "t": "text",
+         "x": "Agents"
+        },
+        {
+         "t": "text",
+         "x": "3 online"
+        },
+        {
+         "t": "text",
+         "x": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "card",
+   "x": "Vitals",
+   "c": [
+    {
+     "t": "kv",
+     "x": "Cpu pct",
+     "r": "12.50"
+    },
+    {
+     "t": "kv",
+     "x": "Mem pct",
+     "r": "41"
+    },
+    {
+     "t": "kv",
+     "x": "Uptime",
+     "r": "3h 12m"
+    },
+    {
+     "t": "kv",
+     "x": "Airgap",
+     "r": "yes"
+    }
+   ]
+  }
+ ],
+ "auto": true,
+ "tpl": "dashboard.html",
+ "at": "/",
+ "regions": [
+  {
+   "go": "/partials/vitals",
+   "every": 5.0,
+   "id": null
+  }
+ ],
+ "theme": "nautical"
+}

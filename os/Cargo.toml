@@ -1,0 +1,24 @@
+[package]
+name = "hom3os"
+version = "0.3.0"
+edition = "2021"
+publish = false
+# one crate, for the bare chip, with no dependencies: ./build.sh builds it
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+lto = true
+opt-level = "s"
+codegen-units = 1
+
+# One image is built for one board (src/board.rs). No feature: the Orange Pi
+# 5 Plus. ./build.sh <board> names the feature for any other board and gives
+# its image its own file name.
+[features]
+opi5plus = []
+ok3588c = []
+
+[dependencies]

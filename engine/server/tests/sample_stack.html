@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Stacking</title>
+<style>
+body{margin:0;background:#dfe8f2;color:#16324f;font-size:15px}
+.room{position:relative;height:520px;overflow:hidden;background:#c9d8ea}
+.layer{position:absolute;background:#2a2f36;color:#fff}
+.back{left:60px;right:60px;top:200px;height:200px;z-index:0}
+.left{left:0;top:40px;width:130px;height:200px;z-index:1}
+.lamp{left:50%;top:0;width:200px;height:230px;margin-left:-100px;background:#3d7fd6;z-index:2}
+.glow{position:absolute;inset:0;z-index:3;background:rgba(238,243,250,.25)}
+.over{position:absolute;right:20px;bottom:20px;width:150px;height:60px;z-index:9;background:#b7791f;color:#fff}
+.viewport{position:relative;z-index:4;margin:70px auto 0;width:520px;min-height:380px;background:#f7fafd;border:1px solid #7aa8e0;padding:14px}
+.toggle{position:absolute;right:10px;top:10px}
+.plain{margin:20px;padding:10px;background:#fff7d6}
+.zed{position:absolute;left:300px;top:300px;width:200px;height:120px;background:#c53049;color:#fff;z-index:5}
+.under{position:absolute;left:340px;top:330px;width:220px;height:140px;background:#1a9e63;color:#fff;z-index:1}
+</style></head><body>
+<div class="room">
+ <div class="layer back">back wall (an absolute layer, earlier in the page)</div>
+ <div class="layer left">left wall</div>
+ <div class="layer lamp">chandelier</div>
+ <div class="glow"></div>
+ <div class="over">z-index 9: over the viewport</div>
+ <div class="viewport"><button class="toggle">EXPAND</button><h3>LIBRARY</h3><p>The viewport is position: relative and comes after the layers: it paints over them.</p><p>0 artifacts · awaiting first artifact</p><p>More content of the page inside the viewport, which the layers must not cover.</p></div>
+</div>
+<div class="room" style="height:260px;margin-top:10px">
+ <div class="zed" style="top:40px">z-index 5, earlier in the page</div>
+ <div class="under" style="top:70px">z-index 1, later in the page</div>
+ <div class="plain">Plain text in the flow: both coloured boxes paint over it.</div>
+</div>
+</body></html>

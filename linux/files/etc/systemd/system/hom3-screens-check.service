@@ -1,0 +1,7 @@
+[Unit]
+Description=HOM3: the panel proves itself, or the monitor alone
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/hom3-screens-check
+

@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Overflow</title>
+<style>
+body { margin: 0; background: #0b0f0e; color: #d8e8de; font-size: 15px; }
+.shell { height: 100vh; overflow: hidden; }
+.card { margin: 16px; padding: 12px; border: 1px solid #2c4a3a; border-radius: 8px; }
+.drawer { position: fixed; top: 0; bottom: 0; left: 0; width: 0; overflow: hidden; white-space: nowrap; background: #18222a; }
+.thumb { max-height: 20px; width: 60px; }
+.drawer.open { width: 200px; }
+.acc { max-height: 0; overflow: hidden; background: #16221d; }
+.acc.open { max-height: 90px; overflow-y: auto; }
+.toast { opacity: 0; background: #3564b4; padding: 8px; }
+.toast.fade { animation: fadein 0.3s forwards; }
+.chip { transform: scale(0); background: #ff5544; padding: 4px 8px; }
+.ghost { pointer-events: none; }
+.avatar { width: 40px; height: 40px; overflow: hidden; border-radius: 20px; background: #1d2a25; }
+.avatar div { width: 80px; height: 80px; background: #f4f4e6; }
+.pane { height: 110px; overflow-y: auto; background: #121a17; }
+.line { white-space: nowrap; overflow: hidden; width: 220px; background: #1d2a25; }
+.sheet { position: fixed; left: 0; right: 0; top: 80%; bottom: 0; overflow-y: auto; background: #18222a; border-top: 1px solid #33ff66; padding: 8px 16px; }
+.tall { position: fixed; top: 0; bottom: 0; right: 0; width: 120px; background: #16221d; }
+</style></head>
+<body>
+<div class="shell">
+<div class="drawer"><p>Dashboard</p><p>Parlor</p><p>Library</p><p>Settings</p></div>
+<div class="card"><h3>Sections</h3>
+<div class="acc"><p>This section is closed and shows nothing.</p></div>
+<div class="acc open"><p>Open, first line.</p><p>Second line.</p><p>Third line.</p><p>Fourth line.</p><p>Fifth line.</p></div>
+<p>After the sections.</p></div>
+<div class="card"><div class="toast">A toast waiting to be shown keeps its place.</div><div class="toast fade">A toast that fades in is shown.</div><div class="chip">gone</div><p class="ghost">Taps pass through this line.</p></div>
+<div class="card"><svg class="thumb" viewBox="0 0 30 30"><rect x="0" y="0" width="30" height="30" fill="#3564b4"/></svg><p>After the picture.</p></div>
+<div class="card"><div class="avatar"><div></div></div><div class="line">One long line that is cut at the edge of its box, not wrapped.</div></div>
+<div class="card"><div class="pane"><p>Row 1</p><p>Row 2</p><p>Row 3</p><p>Row 4</p><p>Row 5</p><p>Row 6</p><p>Row 7</p><p>Row 8</p></div></div>
+<div class="card"><p>Filler one.</p><p>Filler two.</p><p>Filler three.</p><p>Filler four.</p><p>Filler five.</p><p>Filler six.</p><p>Filler seven.</p><p>Filler eight.</p><p>Filler nine.</p><p>Filler ten.</p><p>Filler eleven.</p><p>Filler twelve.</p><p>Filler thirteen.</p><p>Filler fourteen.</p><p>Filler fifteen.</p><p>Filler sixteen.</p></div>
+<div class="card"><p>More one.</p><p>More two.</p><p>More three.</p><p>More four.</p><p>More five.</p><p>More six.</p><p>More seven.</p><p>More eight.</p><p>More nine.</p><p>More ten.</p><p>More eleven.</p><p>More twelve.</p></div>
+</div>
+<div class="sheet"><p>Sheet 1</p><p>Sheet 2</p><p>Sheet 3</p><p>Sheet 4</p><p>Sheet 5</p><p>Sheet 6</p><p>Sheet 7</p><p>Sheet 8</p><p>Sheet 9</p><p>Sheet 10</p><p>Sheet 11</p><p>Sheet 12</p></div>
+<div class="tall"><p>Side 1</p><p>Side 2</p></div>
+</body></html>

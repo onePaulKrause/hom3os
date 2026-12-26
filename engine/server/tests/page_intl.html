@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Numbers</title>
+<style>body { background: #10151b; color: #dde6ee; font-family: sans-serif; font-size: 15px; margin: 12px; } div { margin: 4px 0; }</style></head>
+<body>
+<div id="n1">-</div><div id="n2">-</div><div id="n3">-</div><div id="d1">-</div><div id="d2">-</div><div id="d3">-</div>
+<script>
+// how the app writes its numbers: the vault's value, the trade table's PnL, a game's score
+var d = new Date(2026, 10, 13, 20, 5, 7);
+document.getElementById('n1').textContent = 'vault $' + Math.round(1234567.4).toLocaleString();
+document.getElementById('n2').textContent = 'pnl ' + new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(-3210.5);
+document.getElementById('n3').textContent = 'score ' + (98765).toLocaleString() + ' share ' + (0.4567).toLocaleString('en-US', { style: 'percent' });
+document.getElementById('d1').textContent = 'at ' + d.toLocaleString();
+document.getElementById('d2').textContent = 'day ' + d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+document.getElementById('d3').textContent = 'time ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' zone ' + typeof Intl.DateTimeFormat().resolvedOptions().timeZone;
+</script>
+</body></html>

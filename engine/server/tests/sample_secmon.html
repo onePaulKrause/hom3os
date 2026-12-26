@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Security console rows</title>
+<style>
+body{margin:0;background:#0b1420;color:#dfe9f5;font-size:15px;padding:12px}
+.sm-bar{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.sm-brand{ font-size:.85rem; letter-spacing:.2em; color:#d9a441; text-transform:uppercase; }
+.sm-policy{ font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; border:1px solid #6fd0a8; color:#6fd0a8; border-radius:999px; padding:.16rem .7rem; }
+.sm-alarm{ margin-left:auto; font-size:.66rem; letter-spacing:.12em; color:#0b1420; background:#e2685f; border-radius:6px; padding:.28rem .8rem; }
+.sm-cols{ display:grid; grid-template-columns:1.4fr 1fr; gap:12px; }
+.sm-col{border:1px solid #345;padding:6px}
+.sm-line{ display:flex; gap:8px; align-items:center; font-size:.72rem; border:1px solid rgba(140,160,180,.15); border-radius:6px; padding:4px 8px; }
+.sm-risk{ margin-left:auto; font-size:.62rem; opacity:.75; }
+.sm-mini{ font:600 .6rem ui-monospace,monospace; letter-spacing:.12em; border:1px solid #7a5518; color:#d9a441; background:none; border-radius:6px; padding:.4rem .7rem; }
+.sm-blockchip{ display:inline-flex; align-items:center; gap:6px; border:1px solid #e2685f; color:#e2685f; border-radius:6px; padding:2px 8px; margin:2px 5px 0 0; font-size:.68rem; }
+</style></head><body>
+<div class="sm-bar"><span class="sm-brand">Security console</span><span class="sm-policy">airgap</span><span class="sm-alarm">2 CRITICAL</span></div>
+<div class="sm-cols"><div class="sm-col"><div class="sm-line"><span>api.example.org</span><span class="sm-risk">risk 12</span></div><div class="sm-line"><span>cdn.host</span><span class="sm-risk">risk 80</span></div></div><div class="sm-col"><button class="sm-mini">BLOCK HOST</button> <span class="sm-blockchip">bad.host <button>x</button></span><span class="sm-blockchip">worse.host <button>x</button></span></div></div>
+</body></html>

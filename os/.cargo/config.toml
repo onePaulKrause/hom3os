@@ -1,0 +1,7 @@
+[build]
+target = "aarch64-unknown-none"
+
+# MMU is off at entry (booti), so every access is Device memory: no unaligned
+# loads/stores allowed. The target already implies strict-align; stated anyway.
+[target.aarch64-unknown-none]
+rustflags = ["-C", "target-feature=+strict-align", "-C", "force-frame-pointers=yes"] # frame pointers: crash reports walk them (exc.rs)

@@ -1,0 +1,1 @@
+SUBSYSTEM=="virtio-ports", ATTR{name}=="hom3.usb", TAG+="systemd", ENV{SYSTEMD_WANTS}+="hom3-usb.service"

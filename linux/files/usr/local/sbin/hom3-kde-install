@@ -1,0 +1,169 @@
+#!/bin/bash
+# HOM3 Linux: KDE Plasma beside GNOME, when asked for: sudo hom3-kde-install
+# It needs the network (Wi-Fi joined with hom3-wifi, or a cable) and a date that is not behind, and says which is missing.
+# GNOME stays, the login screen and the boot screen stay as they are; HOM3OS offers the choice on its BOOT tab afterwards.
+R=${HOM3_ROOT:-}
+APT=${HOM3_APT:-apt-get}
+WIFI=${HOM3_WIFI:-/usr/local/sbin/hom3-wifi}
+LOCKWAIT=${HOM3_KDE_LOCKWAIT:-1200}
+LOCKNAP=${HOM3_KDE_LOCKNAP:-10}
+AO="-o DPkg::Lock::Timeout=$LOCKWAIT"
+LOGDIR=${HOM3_KDE_LOGDIR:-/var/log}
+WAITS=${HOM3_KDE_WAIT:-120}
+NAP=${HOM3_KDE_NAP:-2}
+BEAT=${HOM3_KDE_BEAT:-30}
+PKG=kde-plasma-desktop
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C NEEDRESTART_MODE=l NEEDRESTART_SUSPEND=1
+say() { echo "KDE Plasma: $*"; }
+have() {
+  for f in wayland-sessions/plasma wayland-sessions/plasmawayland xsessions/plasmax11 xsessions/plasma; do
+    [ -f "$R/usr/share/$f.desktop" ] && return 0
+  done
+  return 1
+}
+if have; then say "already installed"; exit 0; fi
+# each try writes a log of its own, numbered, so no earlier one is written over
+N=1
+while [ -e "$LOGDIR/hom3-kde-install-$N.log" ]; do N=$((N + 1)); done
+W="$LOGDIR/hom3-kde-install-$N.log"
+echo "== hom3-kde-install, try $N, $(date -u "+%Y-%m-%d %H:%M UTC")" > "$W" 2> /dev/null || W=/dev/null
+why() {
+  if grep -q -i -E "could not get lock|is held by process|lock-frontend|locked by another process" "$W"; then
+    echo "another package manager kept the board busy for $((LOCKWAIT / 60)) min (most likely its daily update check); the same line again later"
+  elif grep -q -i "not valid yet" "$W"; then
+    echo "the date of this board is behind the package lists: set it with  sudo date -u -s \"YYYY-MM-DD HH:MM\"  (the time now, in UTC) and run this again"
+  elif grep -q -i -E "could not resolve|temporary failure|unreachable|could not connect|timed out" "$W"; then
+    echo "the package servers could not be reached (the network is up but has no way out, or no name service)"
+  elif grep -q -i "no space left" "$W"; then
+    echo "the card is full"
+  elif grep -q -i "unable to locate package" "$W"; then
+    echo "the package sources of this HOM3 Linux do not have $PKG"
+  elif grep -q -i -E "NO_PUBKEY|EXPKEYSIG|KEYEXPIRED|signatures? (couldn.t|could not) be verified|is not signed" "$W"; then
+    echo "a package source signs its lists with a key this HOM3 Linux lacks, or one that has expired (the lines above name the source)"
+  elif grep -q -i "does not have a Release file" "$W"; then
+    echo "a package source has no lists for this release of HOM3 Linux (the lines above name it)"
+  elif grep -q -i -E "changed its .[A-Za-z]+. value" "$W"; then
+    echo "a package source changed its release name since HOM3 Linux last read it (the lines above name it)"
+  elif grep -q -E "40[34] +(Not Found|Forbidden)" "$W"; then
+    echo "a package source answered not found: it has moved (the lines above name it)"
+  elif grep -q -E "^(E|W|Err):" "$W"; then
+    echo "the package manager says why in the lines above (all of it in $W)"
+  else
+    echo "the end of $W says why"
+  fi
+}
+# what the package manager said went wrong, its last lines, on the console (all of it stays in the log)
+tell() { grep -E "^(E|W|Err):|^dpkg: error" "$W" 2> /dev/null | tail -6 | sed "s/^/KDE Plasma:   /"; }
+# 0. what HOM3OS starts HOM3 Linux from is held first: no update of the packages fetched now may replace it
+if [ -x "$WIFI" ]; then
+  if ! "$WIFI" hold; then
+    say "NOT installed: the boot packages must be held first; the same line again in a minute; nothing changed"
+    exit 1
+  fi
+else
+  say "NOT installed: $WIFI is missing (it holds the boot packages first): install.sh puts it there; nothing changed"
+  exit 1
+fi
+# 1. the network: a way out, within WAITS seconds
+T=0
+while ! ${HOM3_IP:-ip} route show default 2> /dev/null | grep -q .; do
+  if [ "$T" -ge "$WAITS" ]; then
+    say "NOT installed: no network: join your Wi-Fi first (sudo hom3-wifi), or plug in a network cable; nothing changed"
+    exit 1
+  fi
+  [ "$T" -eq 0 ] && say "waiting for the network (up to $WAITS s) ..."
+  sleep "$NAP"; T=$((T + 2))
+done
+# 2. the date: this board has no clock battery, and package lists are refused under a date that is behind
+synced() { [ "$(${HOM3_TIMEDATECTL:-timedatectl} show -p NTPSynchronized --value 2> /dev/null)" = yes ]; }
+T=0
+while ! synced && [ "$T" -lt "$WAITS" ]; do
+  [ "$T" -eq 0 ] && say "waiting for the date from the network (up to $WAITS s) ..."
+  sleep "$NAP"; T=$((T + 2))
+done
+if synced; then
+  say "the date, from the network: $(date -u "+%Y-%m-%d %H:%M UTC")"
+else
+  say "the network gave no date; going on with the one this board has: $(date -u "+%Y-%m-%d %H:%M UTC")"
+fi
+# 3. an install cut short before is finished first (after another package manager at work, if one is); then the package lists
+T=0
+while :; do
+  OUT=$(${HOM3_DPKG:-dpkg} --configure -a 2>&1)
+  echo "$OUT" >> "$W"
+  echo "$OUT" | grep -q -i -E "locked by another process|could not get lock|is held by process" || break
+  if [ "$T" -ge "$LOCKWAIT" ]; then
+    say "NOT installed: $(why); nothing changed"
+    exit 1
+  fi
+  [ "$T" -eq 0 ] && say "another package manager is at work on the board (most likely its daily update check); waiting for it (up to $((LOCKWAIT / 60)) min) ..."
+  sleep "$LOCKNAP"; T=$((T + 10))
+done
+say "reading the package lists ..."
+UPD=$($APT $AO update 2>&1); URC=$?
+echo "$UPD" >> "$W"
+if [ "$URC" -ne 0 ]; then
+  # one source that cannot be read fails the whole update; what matters is whether the ones read have the package
+  echo "$UPD" | grep -E "^(E|W|Err):" | tail -6 | sed "s/^/KDE Plasma:   /"
+  if ! ${HOM3_APTCACHE:-apt-cache} policy "$PKG" 2> /dev/null | grep -E "^ *Candidate:" | grep -q -v "(none)"; then
+    say "NOT installed: $(why); nothing changed"
+    exit 1
+  fi
+  say "not every package source could be read (the lines above); the ones read have $PKG: going on"
+fi
+# 4. what it takes, against what the card has free
+PLAN=$($APT $AO install --assume-no "$PKG" 2>&1)
+echo "$PLAN" >> "$W"
+NEW=$(echo "$PLAN" | sed -n -e "s/.* \([0-9][0-9]*\) newly installed.*/\1/p" -e "s/.*Installing: \([0-9][0-9]*\).*/\1/p" | head -1)
+mb() { echo "$PLAN" | sed -n -e "$1" -e "$2" | head -1 | awk "{ v = \$1; gsub(/,/, \"\", v); if (\$2 == \"kB\") v = v / 1000; if (\$2 == \"GB\") v = v * 1000; if (\$2 == \"B\") v = 0; printf \"%d\", v + 0.999 }"; }
+GET=$(mb "s/^Need to get \([0-9.,]*\) \([kMG]*B\).* of archives.*/\1 \2/p" "s/^ *Download size: \([0-9.,]*\) \([kMG]*B\).*/\1 \2/p")
+USE=$(mb "s/^After this operation, \([0-9.,]*\) \([kMG]*B\) of additional disk space will be used.*/\1 \2/p" "s/^ *Space needed: \([0-9.,]*\) \([kMG]*B\).*/\1 \2/p")
+if [ -z "$NEW" ]; then
+  tell
+  say "NOT installed: $(why); nothing changed"
+  exit 1
+fi
+FREE=$(${HOM3_DF:-df} -Pm "${R:-/}" 2> /dev/null | awk "NR == 2 { print \$4 }")
+NEED=3000
+[ -n "$GET" ] && [ -n "$USE" ] && NEED=$((GET + USE + 300))
+if [ -n "$FREE" ] && [ "$FREE" -lt "$NEED" ]; then
+  say "NOT installed: it needs about $NEED MB on the card (${GET:-?} to fetch, ${USE:-?} installed) and $FREE MB are free; nothing changed"
+  exit 1
+fi
+say "$NEW packages, ${GET:-?} MB to fetch, ${USE:-?} MB more on the card (${FREE:-?} MB free): installing now. Leave the power on; a line every $BEAT s counts it"
+# 5. the install, with the login screen and the boot screen kept as they are now
+DMF="$R/etc/X11/default-display-manager"
+LNK="$R/etc/systemd/system/display-manager.service"
+PLY="$R/etc/alternatives/default.plymouth"
+DM0=$(cat "$DMF" 2> /dev/null)
+LK0=$(readlink "$LNK" 2> /dev/null)
+PY0=$(readlink "$PLY" 2> /dev/null)
+T0=$(date +%s); LAST=$T0
+$APT $AO install -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold "$PKG" >> "$W" 2>&1 &
+P=$!
+while kill -0 "$P" 2> /dev/null; do
+  sleep "$NAP"
+  NOW=$(date +%s)
+  if [ $((NOW - LAST)) -ge "$BEAT" ]; then
+    say "$(grep -c "^Setting up " "$W") of $NEW packages set up, $(( (NOW - T0) / 60 )) min so far"
+    LAST=$NOW
+  fi
+done
+wait "$P"; RC=$?
+CH=""
+if [ -n "$DM0" ] && [ "$(cat "$DMF" 2> /dev/null)" != "$DM0" ]; then echo "$DM0" > "$DMF"; CH=1; fi
+if [ -n "$LK0" ] && [ "$(readlink "$LNK" 2> /dev/null)" != "$LK0" ]; then ln -sfn "$LK0" "$LNK"; CH=1; fi
+[ -n "$CH" ] && say "the login screen stays as it was: the packages had made another one the default, and that is undone"
+if [ -n "$PY0" ] && [ "$(readlink "$PLY" 2> /dev/null)" != "$PY0" ]; then
+  say "the boot screen stays as it was ($(basename "$PY0" .plymouth)): the packages had made another one the default; undoing it and rebuilding the start-up image (a minute) ..."
+  ${HOM3_UPDALT:-update-alternatives} --set default.plymouth "$PY0" >> "$W" 2>&1 && ${HOM3_INITRAMFS:-update-initramfs} -u >> "$W" 2>&1
+fi
+if [ "$RC" -ne 0 ] || ! have; then
+  tell
+  say "NOT installed: $(why). What was fetched is kept for the next try (the same line again); GNOME and the login screen are as they were"
+  exit 1
+fi
+$APT $AO clean >> "$W" 2>&1
+NOW=$(date +%s)
+say "installed ($(grep -c "^Setting up " "$W") packages set up, $(( (NOW - T0) / 60 )) min); the fetched archives are cleared. HOM3OS offers it on its BOOT tab (the desktops: line below)"
+exit 0

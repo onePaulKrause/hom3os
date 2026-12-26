@@ -1,0 +1,112 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables</title>
+<style>
+/* tables as the app writes them (its research table, its audit log, the whale board) and as
+   pages commonly do: widths shared by content, spans, captions, fixed layout, collapsed borders */
+body { margin: 8px; background: #0e1116; color: #d8dee6; font-family: sans-serif; font-size: 13px; }
+h2 { font-size: 13px; margin: 14px 0 4px; color: #9fb3c8; }
+.research-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.research-table thead { background: #1b2430; }
+.research-table th { padding: 6px 8px; text-align: left; font-size: 9px; letter-spacing: 1.5px; color: #e6c84a; border-bottom: 1px solid #2c3a48; }
+.research-table td { padding: 6px 8px; border-bottom: 1px solid #2c3a48; color: #aab6c2; }
+.research-table .pos { color: #4ec27a; } .research-table .neg { color: #e0605a; }
+.grid td, .grid th { border: 1px solid #556677; padding: 3px 6px; }
+.audit { width: 100%; border-collapse: collapse; font-size: 12px; background: #14141e; border: 1px solid #2a2a3a; }
+.audit th { background: #181826; color: #d4c79a; padding: 10px 12px; text-align: left; font-size: 10px; border-bottom: 1px solid #2a2a3a; }
+.audit td { padding: 8px 12px; color: #c0c0c0; border-bottom: 1px solid #1f1f2a; vertical-align: top; }
+.spans { border-collapse: collapse; }
+.spans td, .spans th { border: 1px solid #4a5a6a; padding: 4px; }
+.wrap { overflow-x: auto; border: 1px solid #333; }
+.wide td { white-space: nowrap; padding: 4px 10px; }
+.fixed { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.fixed td { border: 1px solid #445; padding: 4px; }
+.striped { width: 100%; border-collapse: collapse; }
+.striped tr:nth-child(even) { background: #18202a; }
+.striped td { padding: 5px 8px; }
+.tall td { height: 40px; border: 1px solid #445; }
+.flexrow { display: flex; gap: 10px; }
+.flexrow > div { border: 1px solid #333; padding: 4px; }
+</style>
+</head>
+<body>
+<h2>research table (100%, collapsed, a long description)</h2>
+<table class="research-table" id="t1">
+  <thead><tr id="t1h"><th id="t1a">Name</th><th>Sector</th><th>CIK</th><th>First Seen</th><th id="t1e">Description</th></tr></thead>
+  <tbody>
+    <tr id="t1r1"><td id="t1c1"><strong>Acme Robotics</strong></td><td>Industrials</td><td>0001234567</td><td><span style="font-size:10px;">2026-11-02</span></td><td id="t1d1">Builds warehouse robots that sort parcels by weight and destination across three shifts.</td></tr>
+    <tr id="t1r2"><td>Blue Harbor</td><td>Energy</td><td>--</td><td><span style="font-size:10px;">2026-10-30</span></td><td>Tidal turbines.</td></tr>
+  </tbody>
+</table>
+
+<h2>shrinks to its content (separate borders, 2px apart)</h2>
+<table class="grid" id="t2">
+  <tr id="t2r1"><th id="t2a">#</th><th id="t2b">Symbol</th><th>Price</th></tr>
+  <tr id="t2r2"><td id="t2c">1</td><td>BTC</td><td class="num" style="text-align:right">$97,250.00</td></tr>
+  <tr><td>2</td><td>ETH</td><td style="text-align:right">$3,410.12</td></tr>
+</table>
+
+<h2>audit log (column widths given, the rest to the payload)</h2>
+<table class="audit" id="t3">
+  <thead><tr><th id="t3a" style="width:30px;">#</th><th id="t3b" style="width:90px;">When</th><th style="width:70px;">Kind</th><th id="t3d">Payload</th></tr></thead>
+  <tbody>
+    <tr id="t3r1"><td>41</td><td>2026-11-15 09:14</td><td>unlock</td><td id="t3p1">room office opened from the panel; PIN checked against the vault's sealed hash</td></tr>
+    <tr><td>42</td><td>2026-11-15 09:20</td><td>export</td><td>library bundle written</td></tr>
+  </tbody>
+</table>
+
+<h2>spans</h2>
+<table class="spans" id="t4">
+  <tr><th id="t4h" colspan="3">Quarter</th></tr>
+  <tr><td id="t4r" rowspan="2">Revenue</td><td id="t4x">Oct</td><td>$1,200</td></tr>
+  <tr><td>Nov</td><td id="t4y">$1,450</td></tr>
+  <tr><td colspan="2" id="t4t">Total</td><td>$2,650</td></tr>
+</table>
+
+<h2>wider than the page, scrolled sideways</h2>
+<div class="wrap" id="w5">
+<table class="wide" id="t5">
+  <tr><td id="t5a">Trader</td><td>PnL 30d</td><td>Volume 30d</td><td>Recent entries across all markets</td><td>Last seen</td></tr>
+  <tr><td>0x91a4…f0c2</td><td>$412,880</td><td>$9,120,004</td><td>BTC up 15m, ETH down 1h, SOL range</td><td>2026-11-15</td></tr>
+</table>
+</div>
+
+<h2>fixed layout</h2>
+<table class="fixed" id="t6">
+  <tr><td id="t6a" style="width:25%">a quarter</td><td id="t6b">the rest, shared</td><td id="t6c">shared</td></tr>
+  <tr><td>a long word: supercalifragilistic</td><td>x</td><td>y</td></tr>
+</table>
+
+<h2>caption, header and footer</h2>
+<table class="spans" id="t7">
+  <caption id="t7c">Monthly totals</caption>
+  <tfoot><tr><td id="t7f">Sum</td><td>9</td></tr></tfoot>
+  <thead><tr><th>Month</th><th>Count</th></tr></thead>
+  <tbody><tr><td id="t7b">Nov</td><td>4</td></tr><tr><td>Dec</td><td>5</td></tr></tbody>
+</table>
+
+<h2>stripes, a tall row, vertical-align</h2>
+<table class="striped" id="t8">
+  <tr><td>one</td><td>first row</td></tr>
+  <tr id="t8r2"><td>two</td><td>second row, striped</td></tr>
+  <tr><td>three</td><td>third</td></tr>
+</table>
+<table class="tall" id="t9">
+  <tr><td id="t9a">middle</td><td id="t9b" style="vertical-align:top">top</td><td id="t9c" style="vertical-align:bottom">bottom</td></tr>
+</table>
+
+<h2>end tags left out, a table in a cell</h2>
+<table class="grid" id="t11">
+<tr><td id="t11a">a<td>b
+<tr><td id="t11c">c<td><table class="grid" id="t12"><tr><td id="t12a">in 1<td>in 2</table>
+</table>
+
+<h2>in a flex row</h2>
+<div class="flexrow">
+  <div><table class="grid" id="t10"><tr><td id="t10a">left</td><td>table</td></tr></table></div>
+  <div id="f10">beside it</div>
+</div>
+</body>
+</html>

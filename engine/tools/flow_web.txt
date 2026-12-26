@@ -1,0 +1,215 @@
+# The web window (browse.rs, web.rs, tls.rs) against the test sites of tools/websrv.py and the
+# stand-in app's Portal (tools/mockapp.py). Run by tools/build.sh: hom3nfe script PORT this OUT.
+#
+# 1. The Portal's web mode opens it: the engine looks at /ui/web while the Portal is shown
+go /portal
+wait 1200
+webwait
+webopen
+webat https://site.test/
+expect HOM3 test site
+expect "lock":"tls"
+expect Styled by an imported sheet.
+expect_not scripts ran
+# the site's own cookie (seen=1); one for a whole top-level domain refused
+webcookies 1
+# the picture came in (a CSS background is not fetched: the engine does not draw those yet)
+webimages 1
+shot web_site
+# 2. Links, Back and Forward (pages kept as they were)
+tap Second page
+webwait
+webat https://site.test/second
+expect This is the second page.
+expect Cookies sent: seen=1
+tap Back
+webat https://site.test/
+expect HOM3 test site
+tap Forward
+webat https://site.test/second
+tap Home
+webwait
+webat https://site.test/
+# 3. A form sent by GET with every kind of field: text, checkbox, radio, dropdown, the button
+tap Forms
+webwait
+webat https://site.test/form
+tap w1
+type Robin
+tap w2
+tap w4
+tap w5
+tap Search
+webwait
+expect you sent color=blue&amp;fast=yes&amp;go=search&amp;name=Robin&amp;size=L
+shot web_form_sent
+# 4. A form sent by POST (urlencoded): a 303 back to a page; the hidden field went too
+tap Back
+webat https://site.test/form
+tap w9
+type s3cret
+key enter
+webwait
+expect posted csrf=abc&amp;note=first&amp;secret=s3cret
+tap Back
+tap Back
+webat https://site.test/
+# 5. A redirect, a page sent packed, one sent in chunks, a meta refresh
+tap Redirected
+webwait
+webat https://site.test/second
+tap Back
+tap Packed page
+webwait
+expect This page came packed and was unpacked.
+tap Back
+tap Chunked page
+webwait
+expect Chunks joined: one two three
+tap Back
+tap Refreshing page
+webwait
+wait 300
+webwait
+webat https://site.test/second
+# (the page that refreshed at once is replaced, as in a browser: one Back)
+tap Back
+webat https://site.test/
+# 6. A file: asked first, then saved where the opener said, byte for byte
+tap The file
+webwait
+expect Save file.bin?
+shot web_file_ask
+tap Save
+webwait
+expect file.bin saved
+webfile file.bin 8b6e0fc6300296cb5247ade6d5edf17c1c4d633871b00555df689bedc6ae21cc
+tap Back to the page
+webat https://site.test/
+# 7. Plain http: tried over https first (HTTPS-first); the site has no secure version, so the
+# window asks once; then it opens with no lock, said so, and keeps no cookie there
+tap The plain site
+webwait
+expect No secure version
+expect plain.test did not open over https
+shot web_http_ask
+tap Open over plain http
+webwait
+webat http://plain.test/
+expect "lock":"plain"
+expect HOM3 test site
+shot web_plain
+# (the plain site's cookie was not kept: only site.test's from before)
+webcookies 1
+# (asked once for the site: going there again opens it without asking, and sends no cookie)
+tap Address
+type http://plain.test/second
+key enter
+webwait
+webat http://plain.test/second
+expect Cookies sent: none
+# (a password form there asks each time, though the site may open over http)
+tap Address
+type http://plain.test/login
+key enter
+webwait
+expect Sign in
+tap Sign in
+webwait
+expect A password over plain http
+tap Send it anyway
+webwait
+expect Signed in
+# (the same when the form sends its password in the address, GET: asked each time too)
+tap Address
+type http://plain.test/login-get
+key enter
+webwait
+expect Sign in by address
+tap Send by address
+webwait
+expect A password over plain http
+tap Send it anyway
+webwait
+expect Came by address
+expect The address carried a password field: yes.
+# (an encrypted page's plain http picture and stylesheet: asked for over https, left out when
+# there is none, never fetched in the clear)
+tap Address
+type https://site.test/mixed
+key enter
+webwait
+expect Mixed page
+webimages 0
+# (a port of another kind of service is never opened: mail's, here)
+tap Address
+type http://plain.test:25/
+key enter
+webwait
+expect belongs to another kind of service
+# 8. The address typed: a bare name gets https
+tap Address
+type site.test/second
+key enter
+webwait
+webat https://site.test/second
+# (a page with tags named like scripts, the engine's own markings and a handler: the app's
+# page runtime never starts in the window, and none of them stays in the page)
+tap Address
+type site.test/scriptish
+key enter
+webwait
+expect Scriptish page
+nojs
+expect_not data-j=
+expect_not data-cv=
+expect_not onclick
+# 9. What the window refuses: a certificate for another name, this device's own addresses
+tap Address
+type https://wrong.test/
+key enter
+webwait
+expect Certificate problem: the certificate is for site.test
+shot web_cert_refused
+tap Address
+type http://127.0.0.1:9/
+key enter
+webwait
+expect is on this device or its local network
+# (by name, before any lookup; an address hidden in IPv6; a one-label name)
+tap Address
+type localhost:8080/
+key enter
+webwait
+expect localhost is on this device or its local network
+tap Address
+type http://[::ffff:7f00:1]:9/
+key enter
+webwait
+expect is on this device or its local network
+tap Address
+type http://intranet/
+key enter
+webwait
+expect intranet is not an address on the internet
+# 9b. A page of many pictures, each 150 ms away (a far server): six fetched at once, over six
+# connections of their own, and every one in; the test site says what it saw
+tap Address
+type https://site.test/many?n=40&ms=150
+key enter
+webwait
+webat https://site.test/many?n=40&ms=150
+expect Many pictures
+webimages 40
+shot web_many
+tap Address
+type https://site.test/stats
+key enter
+webwait
+expect pictures served: 40; most at once: 6; over 6 connections
+# 10. The app closes the window (its Portal's close): the app's page is back, the engine said so
+appget /mock/web-close?token=portal-1 ok
+wait 1200
+webclosed
+expect Portal: web mode
+appget /mock/web portal-1

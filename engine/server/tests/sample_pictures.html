@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Pictures sized as CSS sizes them</title><style>body{margin:0;background:#000;color:#fff;font:16px sans-serif}.c{width:300px;border:1px solid #444;margin:4px}</style></head><body>
+<div class="c"><svg width="24" height="24" viewBox="0 0 24 24" style="display:block"><circle cx="12" cy="12" r="10" fill="#f80"/></svg></div>
+<div class="c">a<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f80"/></svg>b</div>
+<div class="c"><svg width="24" height="24" viewBox="0 0 24 24" style="display:block;width:40px"><circle cx="12" cy="12" r="10" fill="#f80"/></svg></div>
+<div class="c"><svg width="48" viewBox="0 0 24 12" style="display:block"><circle cx="12" cy="6" r="5" fill="#f80"/></svg></div>
+<div class="c"><svg viewBox="0 0 24 12" style="display:block"><circle cx="12" cy="6" r="5" fill="#f80"/></svg></div>
+<div class="c">a<svg viewBox="0 0 24 12"><circle cx="12" cy="6" r="5" fill="#f80"/></svg>b</div>
+<div class="c"><svg width="50%" height="20" viewBox="0 0 24 12" style="display:block"><circle cx="12" cy="6" r="5" fill="#f80"/></svg></div>
+<div class="c"><svg style="display:block"><circle cx="12" cy="6" r="5" fill="#f80"/></svg></div>
+<div class="c" style="display:flex"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f80"/></svg><span>x</span></div>
+<div class="c"><svg height="30" viewBox="0 0 24 12" style="display:block"><circle cx="12" cy="6" r="5" fill="#f80"/></svg></div>
+<div class="c"><svg width="24px" height="2em" viewBox="0 0 24 24" style="display:block"><circle cx="12" cy="12" r="10" fill="#f80"/></svg></div>
+
+<div class="c"><img src="/static/logo.png" style="display:block"></div>
+<div class="c"><img src="/static/logo.png" style="display:block;height:30px"></div>
+<div class="c"><img src="/static/logo.png" width="80" style="display:block"></div>
+<div class="c"><img src="/static/logo.png" height="45" style="display:block"></div>
+<div class="c"><svg viewBox="0 0 24 12" style="display:block;height:30px"><circle cx="12" cy="6" r="5" fill="#f80"/></svg></div>
+<div class="c"><svg height="30" viewBox="0 0 24 12" style="display:block"><circle cx="12" cy="6" r="5" fill="#f80"/></svg></div>
+<div class="c"><svg height="30" style="display:block"><circle cx="12" cy="6" r="5" fill="#f80"/></svg></div>
+<div class="c"><img src="/static/logo.png" style="display:block;max-width:100%"></div>
+<div class="c"><img src="/static/logo.png" style="display:block;width:50%"></div>
+<div class="c">x<img src="/static/logo.png" style="height:20px">y</div>
+</body></html>

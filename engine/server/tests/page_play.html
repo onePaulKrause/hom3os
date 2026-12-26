@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Play</title>
+<style>
+  body { margin: 0; background: #0b1118; color: #cfe3e0; font: 15px sans-serif; }
+  .card { margin: 8px 16px; padding: 10px; border: 1px solid #1d3a44; background: #0d1820; }
+  .row { display: flex; gap: 8px; }
+  .row span { flex: 1; }
+  #wrap { position: relative; margin: 8px 16px; }
+  #cv { width: 100%; aspect-ratio: 16 / 9; display: block; background: #04090c; border: 2px solid #14b8a6; }
+  #hud { position: absolute; left: 10px; top: 10px; pointer-events: none; color: #9fb4ba; }
+  #marker { position: absolute; color: #a78bfa; pointer-events: none; }
+  #strike { padding: 8px 24px; background: #f59e0b; color: #1a1205; border: none; font-weight: 800; }
+</style></head>
+<body>
+<div class="card" id="state">x 0 / pointer none / strikes 0 / key none</div>
+<div id="wrap">
+  <canvas id="cv" width="640" height="360"></canvas>
+  <div id="hud">HP</div>
+  <span id="marker">&#9672;</span>
+</div>
+<div style="text-align: center"><button id="strike">STRIKE</button></div>
+<div id="log"></div>
+<script>
+  // a game as the app's are: keys held move, the canvas takes a finger or the mouse, a button
+  // under it strikes, and the page around it changes every frame (a marker that moves, the
+  // state line) over a long page that takes a while to lay out
+  var keys = {}, x = 0, ptr = "none", strikes = 0, lastKey = "none", frames = 0;
+  var MOVE = { arrowright: 1, arrowleft: 1, d: 1, a: 1 };
+  window.addEventListener("keydown", function (e) {
+    var k = e.key.toLowerCase();
+    lastKey = e.key;
+    if (MOVE[k]) { keys[k] = true; e.preventDefault(); }
+    if (k === " ") strikes++;
+  });
+  window.addEventListener("keyup", function (e) { var k = e.key.toLowerCase(); if (MOVE[k]) keys[k] = false; });
+  var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  cv.addEventListener("pointerdown", function (e) {
+    var r = cv.getBoundingClientRect();
+    ptr = "down at " + Math.round((e.clientX - r.left) / r.width * 100) + "%";
+  });
+  window.addEventListener("pointerup", function () { if (ptr.indexOf("down") === 0) ptr = "up"; });
+  document.getElementById("strike").addEventListener("click", function () { strikes++; });
+  var log = document.getElementById("log"), html = "";
+  for (var i = 0; i < 300; i++) html += "<div class='card row'><span>entry " + i + "</span><span>the tide-line at dusk</span><span>" + (i * 37 % 101) + "</span></div>";
+  log.innerHTML = html;
+  function step() {
+    frames++;
+    if (keys.arrowright || keys.d) x += 1;
+    if (keys.arrowleft || keys.a) x -= 1;
+    ctx.fillStyle = "#04090c"; ctx.fillRect(0, 0, 640, 360);
+    ctx.fillStyle = "#f59e0b"; ctx.fillRect(300 + x, 160, 40, 40);
+    var m = document.getElementById("marker");
+    m.style.left = (10 + frames % 80) + "%"; m.style.top = "50%";
+    document.getElementById("state").textContent = "x " + x + " / pointer " + ptr + " / strikes " + strikes + " / key " + lastKey;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+</script>
+</body></html>

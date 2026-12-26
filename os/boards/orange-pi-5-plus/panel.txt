@@ -1,0 +1,34 @@
+# panel.txt: the MIPI panel that may be plugged into this board.
+#
+# As it comes, this file describes no panel, and HOM3OS uses the HDMI monitor
+# alone. HOM3OS reads the file at every start and says what it found on the
+# serial console, in a line that begins with `panel:`.
+#
+# HOM3OS drives panels of 800 x 1280 pixels with a Goodix GT9271 touch
+# controller. To use one, write its numbers here. They are in the panel's data
+# sheet and in the start-up code its maker hands out, which is often called
+# initial code. One thing a line, and a # starts a remark:
+#
+#   name    a name for the panel, without spaces
+#   clock   thousands of pixels a second
+#   across  pixels shown, front porch, sync, back porch
+#   down    lines shown, front porch, sync, back porch
+#   lanes   1 to 4
+#
+# After them come the settings, one a line, in the order the panel is to get
+# them. A setting is written as in the `panel-init-sequence` of a Rockchip
+# device tree, and every number of it is hexadecimal: the packet's kind, the
+# milliseconds to wait after it, how many bytes follow, the bytes. Two that
+# every such panel knows, "leave sleep" with 120 ms after it and "tearing
+# signal on":
+#
+#   05 78 01 11
+#   15 00 02 35 00
+#
+# The kinds: 05 is a command alone, 15 a command with one byte, 39 a command
+# with more. 03, 13 and 23 are the plain packets with no, one or two bytes,
+# and 29 the plain packet with more. HOM3OS sends "display on" itself, after
+# the last setting.
+#
+# A line that is wrong is named with its number at the start, and then no
+# panel is looked for: the monitor is the screen.

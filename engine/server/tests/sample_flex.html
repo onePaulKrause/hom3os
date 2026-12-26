@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Flex</title>
+<style>
+body { margin: 0; background: #0b0f0e; color: #d8e8de; font-size: 15px; }
+.topbar { display: flex; align-items: center; gap: 18px; padding: 10px 16px; }
+.brand { font-weight: 700; font-size: 20px; }
+.stat { font-size: 13px; }
+.pill { border: 1px solid #2c4a3a; border-radius: 8px; padding: 6px 10px; }
+.tabs { display: flex; gap: 28px; padding: 12px 16px; overflow-x: auto; }
+.tab { font-weight: 700; color: #7f9488; text-transform: uppercase; flex: 0 0 auto; }
+.lib { display: flex; gap: 16px; padding: 16px; }
+.room { flex: 1 1 640px; background: #121a17; border-radius: 8px; padding: 12px; }
+.panel { flex: 0 1 360px; border: 1px solid #33ff66; border-radius: 8px; padding: 12px; }
+.toolbar { display: flex; gap: 8px; align-items: center; }
+.btn { background: #3564b4; color: #ffffff; border-radius: 12px; padding: 6px 10px; }
+</style></head>
+<body>
+<div class="topbar"><div class="brand">HOM3</div><div class="stat">// library</div><div class="stat">LOCAL :: model:4b</div><div class="stat">CLOUD :: model-coder:480b-cloud</div><div class="stat">RAM 0%</div><div class="stat">BTC ---</div><div class="stat">VAULT $---</div><div class="stat">LIVE</div><div class="pill">listening: off</div></div>
+<div class="tabs"><a class="tab" href="/dashboard">Dashboard</a><a class="tab" href="/parlor">Parlor</a><a class="tab" href="/trade">Trade</a><a class="tab" href="/arbie">Arbie</a><a class="tab" href="/research">Research</a><a class="tab" href="/vc">VC</a><a class="tab" href="/projects">Projects</a><a class="tab" href="/library">Library</a><a class="tab" href="/vault">Vault</a><a class="tab" href="/stars">Stars</a><a class="tab" href="/audit">Audit</a><a class="tab" href="/sandbox">Sandbox</a><a class="tab" href="/terminal">Terminal</a><a class="tab" href="/settings">Settings</a></div>
+<div class="lib"><div class="room"><h3>Room</h3><p>The room is drawn here.</p></div><div class="panel"><input name="q" placeholder="search title, summary"><div class="toolbar"><h3>Library</h3><div class="btn">All</div><div class="btn">Select</div><div class="btn">+ Ingest</div><div class="btn">Import bundle</div></div><p>This library has no artifacts yet.</p></div></div>
+</body></html>

@@ -1,0 +1,141 @@
+ctx 128 64 1 1 0 0 0 0 2
+cc 0.2 0.5 0.3 0.6
+cl 16384
+en 3042 1
+bc 0.3 0.6 0.9 0.4
+bf 770 771 770 771
+be 32774 32774
+ss 2 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aC%3B%20out%20vec4%20vC%3B%20uniform%20float%20uSize%3B%20void%20main()%7B%20vC%3DaC%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20gl_PointSize%3DuSize%3B%20%7D
+ss 3 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec4%20vC%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3DvC%3B%20%7D
+lp 1 2 3 2 aP 0 aC 1
+up 1
+ul 4 1 uSize
+u 4 f 1 1
+bd 5 34962 35044 000080bf666666bfcdcc4cbf666666bf000080bf6666663f000080bf6666663fcdcc4cbf666666bfcdcc4cbf6666663f
+ea 0 1
+vp 0 5 2 5126 0 0 0 0
+bd 6 34962 35044 6666663f9a99993ecdcccc3d3333333f6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3ecdcccc3dcdcccc3e6666663fcdcc4c3e6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3e
+ea 1 1
+vp 1 6 4 5126 0 0 0 0
+da 4 0 6 1
+bf 770 1 770 1
+be 32774 32774
+ss 8 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aC%3B%20out%20vec4%20vC%3B%20uniform%20float%20uSize%3B%20void%20main()%7B%20vC%3DaC%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20gl_PointSize%3DuSize%3B%20%7D
+ss 9 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec4%20vC%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3DvC%3B%20%7D
+lp 7 8 9 2 aP 0 aC 1
+up 7
+ul 10 7 uSize
+u 10 f 1 1
+bd 11 34962 35044 000040bf666666bfcdcc0cbf666666bf000040bf6666663f000040bf6666663fcdcc0cbf666666bfcdcc0cbf6666663f
+ea 0 1
+vp 0 11 2 5126 0 0 0 0
+bd 12 34962 35044 6666663f9a99993ecdcccc3d3333333f6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3ecdcccc3dcdcccc3e6666663fcdcc4c3e6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3e
+ea 1 1
+vp 1 12 4 5126 0 0 0 0
+da 4 0 6 1
+bf 1 771 1 771
+be 32774 32774
+ss 14 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aC%3B%20out%20vec4%20vC%3B%20uniform%20float%20uSize%3B%20void%20main()%7B%20vC%3DaC%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20gl_PointSize%3DuSize%3B%20%7D
+ss 15 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec4%20vC%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3DvC%3B%20%7D
+lp 13 14 15 2 aP 0 aC 1
+up 13
+ul 16 13 uSize
+u 16 f 1 1
+bd 17 34962 35044 000000bf666666bf9a9999be666666bf000000bf6666663f000000bf6666663f9a9999be666666bf9a9999be6666663f
+ea 0 1
+vp 0 17 2 5126 0 0 0 0
+bd 18 34962 35044 6666663f9a99993ecdcccc3d3333333f6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3ecdcccc3dcdcccc3e6666663fcdcc4c3e6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3e
+ea 1 1
+vp 1 18 4 5126 0 0 0 0
+da 4 0 6 1
+bf 774 0 774 0
+be 32774 32774
+ss 20 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aC%3B%20out%20vec4%20vC%3B%20uniform%20float%20uSize%3B%20void%20main()%7B%20vC%3DaC%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20gl_PointSize%3DuSize%3B%20%7D
+ss 21 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec4%20vC%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3DvC%3B%20%7D
+lp 19 20 21 2 aP 0 aC 1
+up 19
+ul 22 19 uSize
+u 22 f 1 1
+bd 23 34962 35044 000080be666666bfcdcc4cbd666666bf000080be6666663f000080be6666663fcdcc4cbd666666bfcdcc4cbd6666663f
+ea 0 1
+vp 0 23 2 5126 0 0 0 0
+bd 24 34962 35044 6666663f9a99993ecdcccc3d3333333f6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3ecdcccc3dcdcccc3e6666663fcdcc4c3e6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3e
+ea 1 1
+vp 1 24 4 5126 0 0 0 0
+da 4 0 6 1
+bf 775 768 775 768
+be 32774 32774
+ss 26 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aC%3B%20out%20vec4%20vC%3B%20uniform%20float%20uSize%3B%20void%20main()%7B%20vC%3DaC%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20gl_PointSize%3DuSize%3B%20%7D
+ss 27 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec4%20vC%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3DvC%3B%20%7D
+lp 25 26 27 2 aP 0 aC 1
+up 25
+ul 28 25 uSize
+u 28 f 1 1
+bd 29 34962 35044 00000000666666bfcdcc4c3e666666bf000000006666663f000000006666663fcdcc4c3e666666bfcdcc4c3e6666663f
+ea 0 1
+vp 0 29 2 5126 0 0 0 0
+bd 30 34962 35044 6666663f9a99993ecdcccc3d3333333f6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3ecdcccc3dcdcccc3e6666663fcdcc4c3e6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3e
+ea 1 1
+vp 1 30 4 5126 0 0 0 0
+da 4 0 6 1
+bf 772 773 772 773
+be 32778 32778
+ss 32 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aC%3B%20out%20vec4%20vC%3B%20uniform%20float%20uSize%3B%20void%20main()%7B%20vC%3DaC%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20gl_PointSize%3DuSize%3B%20%7D
+ss 33 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec4%20vC%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3DvC%3B%20%7D
+lp 31 32 33 2 aP 0 aC 1
+up 31
+ul 34 31 uSize
+u 34 f 1 1
+bd 35 34962 35044 0000803e666666bf6666e63e666666bf0000803e6666663f0000803e6666663f6666e63e666666bf6666e63e6666663f
+ea 0 1
+vp 0 35 2 5126 0 0 0 0
+bd 36 34962 35044 6666663f9a99993ecdcccc3d3333333f6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3ecdcccc3dcdcccc3e6666663fcdcc4c3e6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3e
+ea 1 1
+vp 1 36 4 5126 0 0 0 0
+da 4 0 6 1
+bf 776 1 776 1
+be 32779 32779
+ss 38 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aC%3B%20out%20vec4%20vC%3B%20uniform%20float%20uSize%3B%20void%20main()%7B%20vC%3DaC%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20gl_PointSize%3DuSize%3B%20%7D
+ss 39 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec4%20vC%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3DvC%3B%20%7D
+lp 37 38 39 2 aP 0 aC 1
+up 37
+ul 40 37 uSize
+u 40 f 1 1
+bd 41 34962 35044 0000003f666666bf3333333f666666bf0000003f6666663f0000003f6666663f3333333f666666bf3333333f6666663f
+ea 0 1
+vp 0 41 2 5126 0 0 0 0
+bd 42 34962 35044 6666663f9a99993ecdcccc3d3333333f6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3ecdcccc3dcdcccc3e6666663fcdcc4c3e6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3e
+ea 1 1
+vp 1 42 4 5126 0 0 0 0
+da 4 0 6 1
+bf 32769 32770 32769 32770
+be 32774 32774
+ss 44 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aC%3B%20out%20vec4%20vC%3B%20uniform%20float%20uSize%3B%20void%20main()%7B%20vC%3DaC%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20gl_PointSize%3DuSize%3B%20%7D
+ss 45 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec4%20vC%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3DvC%3B%20%7D
+lp 43 44 45 2 aP 0 aC 1
+up 43
+ul 46 43 uSize
+u 46 f 1 1
+bd 47 34962 35044 0000403f666666bf3333733f666666bf0000403f6666663f0000403f6666663f3333733f666666bf3333733f6666663f
+ea 0 1
+vp 0 47 2 5126 0 0 0 0
+bd 48 34962 35044 6666663f9a99993ecdcccc3d3333333f6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3ecdcccc3dcdcccc3e6666663fcdcc4c3e6666663f9a99993ecdcccc3d3333333fcdcccc3dcdcccc3e6666663fcdcc4c3e
+ea 1 1
+vp 1 48 4 5126 0 0 0 0
+da 4 0 6 1
+be 32775 32776
+bf 1 1 1 1
+ss 50 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20layout(location%3D1)%20in%20vec4%20aC%3B%20out%20vec4%20vC%3B%20uniform%20float%20uSize%3B%20void%20main()%7B%20vC%3DaC%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20gl_PointSize%3DuSize%3B%20%7D
+ss 51 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec4%20vC%3B%20out%20vec4%20o%3B%20void%20main()%7B%20o%3DvC%3B%20%7D
+lp 49 50 51 2 aP 0 aC 1
+up 49
+ul 52 49 uSize
+u 52 f 1 1
+bd 53 34962 35044 000080bfcdcc4cbe0000803fcdcc4cbe000080bfcdcccc3d000080bfcdcccc3d0000803fcdcc4cbe0000803fcdcccc3d
+ea 0 1
+vp 0 53 2 5126 0 0 0 0
+bd 54 34962 35044 0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f0000003f
+ea 1 1
+vp 1 54 4 5126 0 0 0 0
+da 4 0 6 1
+pr

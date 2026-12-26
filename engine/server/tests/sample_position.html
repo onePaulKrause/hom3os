@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Position</title>
+<style>
+body { margin: 0; background: #0b0f0e; color: #d8e8de; font-size: 15px; }
+.room { position: relative; height: 260px; margin: 16px; background: #121a17; border-radius: 8px; }
+.shelf { position: absolute; top: 20px; left: 24px; width: 180px; height: 40px; background: #1d2a25; }
+.shelf.right { left: auto; right: 24px; }
+.lamp { position: absolute; top: 30px; left: 50%; width: 16px; height: 16px; border-radius: 8px; background: #eeeeee; transform: translateX(-50%); }
+.table { position: absolute; left: 20%; right: 20%; bottom: 30px; height: 70px; background: #f4f4e6; border-radius: 35px; }
+.card { position: relative; margin: 16px; padding: 12px; border: 1px solid #2c4a3a; }
+.under { position: absolute; inset: 0; z-index: -1; background: #16221d; }
+.badge { position: absolute; top: -6px; right: -6px; background: #ff5544; color: #ffffff; padding: 2px 6px; border-radius: 9px; font-size: 11px; }
+.nudge { position: relative; top: 6px; left: 10px; }
+.after { margin: 16px; }
+.back { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); }
+.modal { position: fixed; top: 50%; left: 50%; width: 420px; transform: translate(-50%, -50%); background: #18222a; border: 1px solid #33ff66; border-radius: 10px; padding: 16px; z-index: 10; }
+.mate { position: fixed; right: 16px; bottom: 16px; width: 64px; height: 64px; background: #3564b4; border-radius: 32px; }
+.btn { background: #3564b4; color: #ffffff; border-radius: 12px; padding: 6px 10px; }
+</style></head>
+<body>
+<div class="room"><div class="shelf"></div><div class="shelf right"></div><div class="lamp"></div><div class="table"></div></div>
+<div class="card"><div class="under"></div><h3>Library</h3><div class="badge">3</div><p>The panel keeps its place.</p><div class="nudge">This line is nudged.</div></div>
+<p class="after">Text after the positioned pieces flows as if they were not there.</p>
+<div class="back"></div>
+<div class="modal"><h3>Ingest Artifact</h3><p>Wraps the file as an artifact.</p><input name="title" placeholder="title"><p><span class="btn">Ingest</span></p></div>
+<div class="mate"></div>
+</body></html>

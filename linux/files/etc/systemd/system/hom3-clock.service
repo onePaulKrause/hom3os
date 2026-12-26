@@ -1,0 +1,11 @@
+[Unit]
+Description=HOM3: the time HOM3OS handed over
+After=local-fs.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/hom3-clock
+
+[Install]
+WantedBy=multi-user.target

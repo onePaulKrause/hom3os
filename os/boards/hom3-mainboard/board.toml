@@ -1,0 +1,5 @@
+# One file per board. tools/boards.py builds the tables in BOARDS.md and README.md from these files.
+name = "HOM3 mainboard"
+chip = "RK3588"
+status = "in progress"
+kept_by = "HOM3"

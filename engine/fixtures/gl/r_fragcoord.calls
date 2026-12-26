@@ -1,0 +1,12 @@
+ctx 48 40 1 1 0 0 0 0 2
+ss 2 v %23version%20300%20es%0Alayout(location%3D0)%20in%20vec2%20aP%3B%20out%20vec2%20vUv%3B%20out%20vec2%20vP%3B%20void%20main()%7B%20vP%3DaP%3B%20vUv%3DaP*0.5%2B0.5%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D
+ss 3 f %23version%20300%20es%0Aprecision%20highp%20float%3B%20in%20vec2%20vUv%3B%20out%20vec4%20o%3B%20uniform%20vec2%20uRes%3B%20void%20main()%7B%20o%3Dvec4(gl_FragCoord.xy%2FuRes%2C%20gl_FragCoord.z%2C%201.0)%3B%20%7D
+lp 1 2 3 1 aP 0
+up 1
+ul 4 1 uRes
+u 4 f 2 48 40
+bd 5 34962 35044 000080bf000080bf0000803f000080bf000080bf0000803f000080bf0000803f0000803f000080bf0000803f0000803f
+ea 0 1
+vp 0 5 2 5126 0 0 0 0
+da 4 0 6 1
+pr

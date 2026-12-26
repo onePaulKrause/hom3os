@@ -1,0 +1,7 @@
+# rustup reads this and fetches exactly this compiler, checked against the
+# SHA-256s in Rust's own signed release list
+[toolchain]
+channel = "1.97.0"
+profile = "minimal"
+targets = ["aarch64-unknown-none"]
+components = ["llvm-tools"]

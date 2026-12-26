@@ -1,0 +1,12 @@
+ctx 48 48 1 1 0 0 0 0 1
+ss 2 v attribute%20vec2%20aP%3B%20varying%20vec2%20vUv%3B%20void%20main()%7B%20vUv%3DaP*0.5%2B0.5%3B%20gl_Position%3Dvec4(aP%2C0.0%2C1.0)%3B%20%7D
+ss 3 f precision%20mediump%20float%3B%20varying%20vec2%20vUv%3B%20uniform%20vec3%20uC%3B%20void%20main()%7B%20gl_FragColor%3Dvec4(vUv*uC.xy%2C%20uC.z%2C%201.0)%3B%20%7D
+lp 1 2 3 1 aP 0
+up 1
+ul 4 1 uC
+u 4 f 3 1 0.5 0.25
+bd 5 34962 35044 000080bf000080bf0000803f000080bf000080bf0000803f0000803f0000803f
+ea 0 1
+vp 0 5 2 5126 0 0 0 0
+da 5 0 4 1
+pr

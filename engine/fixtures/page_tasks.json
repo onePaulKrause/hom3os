@@ -1,0 +1,57 @@
+{
+"t": "screen",
+"x": "Tasks",
+"c": [
+{
+"t": "field",
+"x": "",
+"n": "q",
+"v": "",
+"ph": "find a task",
+"live": {
+"target": "found",
+"mode": "innerHTML",
+"url": "/tasks/search",
+"method": "get",
+"on": "typing",
+"delay": 200
+}
+},
+{
+"t": "column",
+"c": [
+{
+"t": "text",
+"x": "Type to search."
+}
+],
+"id": "found"
+},
+{
+"t": "list",
+"c": [
+{
+"t": "item",
+"x": "task one"
+}
+]
+},
+{
+"t": "button",
+"x": "Add",
+"send": {
+"action": "/tasks/new",
+"method": "post",
+"enc": "form",
+"vals": {
+"title": "task two"
+},
+"swap": {
+"target": "tasks",
+"mode": "beforeend"
+}
+}
+}
+],
+"page": true
+}

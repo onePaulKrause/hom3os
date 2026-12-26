@@ -1,0 +1,51 @@
+{
+"t": "screen",
+"x": "Tabs",
+"c": [
+{
+"t": "button",
+"x": "Overview",
+"swap": {
+"url": "/partials/tab/overview",
+"target": "panel"
+}
+},
+{
+"t": "button",
+"x": "History",
+"swap": {
+"url": "/partials/tab/history",
+"target": "panel"
+}
+},
+{
+"t": "button",
+"x": "Elsewhere",
+"swap": {
+"url": "/elsewhere",
+"target": "panel"
+}
+},
+{
+"t": "column",
+"c": [
+{
+"t": "text",
+"x": "Pick a tab."
+}
+],
+"id": "panel"
+},
+{
+"t": "card",
+"x": "Side",
+"c": [
+{
+"t": "text",
+"x": "unchanged"
+}
+]
+}
+],
+"page": true
+}

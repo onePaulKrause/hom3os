@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Paint</title>
+<style>
+body { background: #0b0f14; color: #e8eef5; font-family: sans-serif; font-size: 15px; margin: 12px; }
+.card { background: #16202c; border: 1px solid #2c3a4b; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+.half { opacity: 0.5; }
+.dim { opacity: .35; }
+.pct { opacity: 60%; }
+.rgba { color: rgba(255,255,255,0.4); }
+.btn { background: #2f81f7; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 14px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.over { position: relative; height: 44px; }
+.over .a { position: absolute; left: 0; top: 0; width: 200px; height: 44px; background: #1f6f43; color: #fff; }
+.over .b { position: absolute; left: 60px; top: 6px; width: 120px; height: 32px; background: #b33; opacity: .4; }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: #f2c744; display: inline-block; }
+.av { width: 48px; height: 48px; border-radius: 50%; background: #2f81f7; }
+.pill { border-radius: 999px; background: #243447; padding: 4px 12px; display: inline-block; }
+.ring { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #f2c744; }
+.seg { display: inline-flex; border: 1px solid #3b82f6; border-radius: 999px; overflow: hidden; }
+.seg span { padding: 6px 14px; }
+.seg .on { background: #3b82f6; color: #fff; }
+.tile { width: 120px; height: 70px; border-radius: 14px; overflow: hidden; background: #243447; }
+.tile .bar { height: 22px; background: #d9534f; }
+.tile .foot { height: 48px; background: #1f6f43; }
+.badge { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid #f2c744; }
+.badge div { height: 44px; background: #7c3aed; }
+.pic { width: 64px; height: 64px; border-radius: 50%; }
+</style></head><body>
+<h3>Faded boxes, see-through text, round corners</h3>
+<div class="card">Plain card text <span style="opacity:.6">span at .6</span> and <span class="rgba">rgba .4 span</span> and <span class="pct">a span at 60%</span></div>
+<div class="card half">Card at .5 with <b>bold</b> text and a <button class="btn">Button</button></div>
+<div class="card"><div class="row"><button class="btn">Full</button><button class="btn dim">Dim .35</button><button class="btn" style="opacity:0.5" disabled>Disabled .5</button></div></div>
+<div class="card rgba">Card whose colour is rgba .4</div>
+<div class="card"><div class="over"><div class="a">under label text</div><div class="b"></div></div></div>
+<div class="card"><div class="row"><span class="dot"></span><div class="av"></div><span class="pill">pill 999px</span><div class="ring"></div><div class="av" style="border-radius:30%"></div><img class="pic" src="/static/logo.png" alt=""><div style="width:44px; height:44px; border-radius:50%; overflow:hidden; border:1px solid #5a4a7a; background:#1a1430;"><img src="/static/logo.png" alt="" style="width:100%; height:100%; display:block;"></div></div></div>
+<div class="card"><span class="seg"><span class="on">Auto</span><span>Light</span><span class="on">Dark</span></span></div>
+<div class="card"><div class="row"><div class="tile"><div class="bar"></div><div class="foot"></div></div><div class="badge"><div></div></div><div class="tile half"><div class="bar"></div><div class="foot"></div></div></div></div>
+<div class="card"><button disabled>Disabled</button> <input disabled value="Disabled input"> <select disabled><option>Off</option></select> <button class="btn" disabled>Styled, disabled</button> <button style="color: var(--not-set)">A colour that is not set</button></div>
+<div style="opacity:.7">Loose text at .7</div>
+<div style="opacity:0.5"><div class="card" style="opacity:0.5">A faded card inside a faded box</div></div>
+</body></html>

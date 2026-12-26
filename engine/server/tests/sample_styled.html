@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><title>Sales</title><link rel="stylesheet" href="/static/css/app.css">
+<style>.lead { text-align: center; }</style></head>
+<body data-theme="nautical"><main>
+<h1>Sales</h1>
+<p class="lead">Pipeline at a glance.</p>
+<section class="card"><h2>Pipeline</h2>
+ <div class="stats"><div class="stat"><span class="num">0</span><span class="muted">open deals</span></div>
+  <div class="stat"><span class="num">$0</span><span class="muted">in pipe</span></div></div>
+ <p class="muted">Updated just now.</p>
+ <p class="hidden-by-css">Only for JavaScript.</p>
+ <p class="wide-only">Wide screens.</p>
+ <button class="btn" hx-post="/api/x">Add deal</button> <button class="btn ghost" hx-post="/api/y">Export</button>
+</section>
+<section class="card hero"><h2>Hero</h2><p>Gradient card.</p><button class="btn glow" hx-post="/api/g">Go</button></section>
+<section class="card"><h2>Selectors</h2>
+ <ul class="list"><li>First item</li><li>Second item</li><li class="skip">Third skipped</li><li>Fourth item</li></ul>
+ <div class="tabs"><span class="on">On tab</span> <span>Off tab</span></div>
+</section>
+<section class="card padded"><h2>Layout</h2>
+ <div class="grid3"><div class="card"><b>Alpha</b><p>one</p></div><div class="card"><b>Beta</b><p>two</p></div><div class="card"><b>Gamma</b><p>three</p></div><div class="card"><b>Delta</b><p>four</p></div></div>
+ <div class="toolbar"><button class="btn" hx-post="/api/a">Run</button><input class="grow" name="q" placeholder="Search"></div>
+ <div class="autogrid"><div>A1</div><div>A2</div><div>A3</div><div>A4</div><div>A5</div></div>
+ <div class="stack"><div>S1</div><div>S2</div></div>
+</section></main></body></html>

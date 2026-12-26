@@ -1,0 +1,9 @@
+#!/bin/sh
+# HOM3 Linux: the login banner's header
+B="\033[1;34m"; N="\033[0m"
+printf "\n"
+printf "  ${B}        ######${N}\n"
+printf "  ${B}        ######${N}\n"
+printf "  ${B}  ######      ######${N}\n"
+printf "  ${B}  ######      ######${N}\n"
+printf "\n  ${B}HOM3 Linux${N}  kernel $(uname -r)\n"

@@ -1,0 +1,38 @@
+name: Something breaks
+description: It runs on your board, but something is wrong
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Answers from HOM3 come from @onePaulKrause, marked Owner. If anyone else offers you a file or a
+        command to paste, leave it alone.
+  - type: input
+    id: board
+    attributes:
+      label: Board and memory
+      placeholder: Orange Pi 5 Plus, 16 GB
+    validations:
+      required: true
+  - type: input
+    id: image
+    attributes:
+      label: Image name, or the commit you built
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: Screen and input
+      placeholder: HDMI monitor, USB mouse and keyboard
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: The steps in order. Then what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Serial output, if you have it
+      render: text

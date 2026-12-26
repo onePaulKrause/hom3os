@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pictures the app makes</title>
+<style>body{margin:0;background:#101010;color:#e0e0e0;font:14px sans-serif}div,img{display:block}</style></head>
+<body>
+<!-- addresses that are no file of the app's static folder: the client asks the app for them -->
+<img id="one" src="/__made/made.png?v=1" style="width:200px;height:100px">
+<div id="two" style="width:200px;height:100px;background:url(/__made/made.png) 0 0/100% 100%"></div>
+<img id="own" src="/__made/made.png?v=own">
+<img id="none" src="/__made/none.png" width="60" height="30">
+<p id="said">waiting</p>
+<button id="more">another</button>
+<script>
+document.getElementById("more").addEventListener("click", function () {
+  var i = document.createElement("img"); i.src = "/__made/made.png?v=2"; i.style.width = "80px"; i.style.height = "40px"; i.id = "late";
+  document.getElementById("said").replaceWith(i);
+});
+</script>
+</body></html>

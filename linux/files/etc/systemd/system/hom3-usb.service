@@ -1,0 +1,11 @@
+[Unit]
+Description=HOM3: USB devices handed over by HOM3OS
+ConditionPathExists=/dev/virtio-ports/hom3.usb
+
+[Service]
+ExecStart=/usr/local/sbin/hom3-usb
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

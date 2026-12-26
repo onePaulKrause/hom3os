@@ -1,0 +1,268 @@
+#!/bin/bash
+# hom3-wifi: HOM3 Linux online through a USB Wi-Fi dongle, and offline again.
+#   sudo hom3-wifi        join: your network by its number, then its password
+#   sudo hom3-wifi off    offline: the Wi-Fi radio off (the kill switch)
+#   sudo hom3-wifi hold   only the hold below (the KDE install runs it)
+#
+# A network joined here is never joined by itself at a start: HOM3 Linux is
+# offline at every start until this is run again. NetworkManager keeps its
+# password, readable by root only, so the same network again asks nothing.
+# Before the board goes online, the packages HOM3OS starts HOM3 Linux from
+# are held (its kernel, device tree and boot loader, the board's own
+# packages, their firmware): HOM3OS starts its own copy of this kernel, and
+# an upgraded kernel package would take away the modules that copy needs.
+# `sudo apt-mark unhold NAME` undoes it for one.
+# A dongle that shows itself as a CD with its Windows driver first is switched
+# to Wi-Fi; one this HOM3 Linux has no driver or firmware for is named, with
+# its USB ID. Nothing on the board is removed.
+set -u
+SYS=${HOM3_SYS:-/sys}
+R=${HOM3_ROOT:-}
+WAITS=${HOM3_WIFI_WAIT:-20}
+NAP=${HOM3_WIFI_NAP:-1}
+SCAN=${HOM3_WIFI_SCAN:-4}
+ME="sudo hom3-wifi"
+TAB=$(printf '\t')
+say() { echo "Wi-Fi: $*"; }
+[ "${HOM3_UID:-$(id -u)}" = 0 ] || { say "run it with sudo: $ME"; exit 1; }
+
+# ---- the hold: what HOM3OS starts HOM3 Linux from, never replaced by an update
+hold() {
+    local want held new p
+    want=$(dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' 2> /dev/null | awk '$1 ~ /^.i/ && $2 ~ /^(linux-(image|dtb|headers|u-boot)-|armbian-(bsp-cli|bsp-desktop|firmware))/ { print $2 }' | sort -u)
+    [ -n "$want" ] || return 0
+    held=$(apt-mark showhold 2> /dev/null)
+    new=""
+    for p in $want; do
+        printf '%s\n' "$held" | grep -q -x -F "$p" || new="$new $p"
+    done
+    if [ -z "$new" ]; then
+        echo "boot packages: held already (no update replaces what HOM3OS starts HOM3 Linux from)"
+        return 0
+    fi
+    # shellcheck disable=SC2086
+    if apt-mark hold $new > /dev/null 2>&1; then
+        echo "boot packages: held, so no update replaces them (HOM3OS starts its own copy of this kernel; an upgraded package would take away the modules it needs):$new (one is undone with: sudo apt-mark unhold NAME)"
+        return 0
+    fi
+    echo "boot packages: could NOT be held (another package manager at work?):$new"
+    return 1
+}
+
+case "${1:-}" in
+    off)
+        if nmcli radio wifi off 2> /dev/null; then
+            say "off: the Wi-Fi radio is off; HOM3 Linux joins nothing until $ME is run again"
+            exit 0
+        fi
+        say "NOT off: NetworkManager did not answer; pulling the dongle out takes the board off the network all the same"
+        exit 1
+        ;;
+    hold)
+        hold
+        exit $?
+        ;;
+    "") ;;
+    *)
+        say "$ME joins a network; $ME off is the kill switch"
+        exit 1
+        ;;
+esac
+
+# ---- the USB devices as the kernel has them
+usbname() {  # usbname <device dir>: "vvvv:pppp (maker product)"
+    local m p
+    m=$(cat "$1/manufacturer" 2> /dev/null)
+    p=$(cat "$1/product" 2> /dev/null)
+    printf '%s:%s' "$(cat "$1/idVendor")" "$(cat "$1/idProduct")"
+    [ -n "$m$p" ] && printf ' (%s)' "$(echo "$m $p" | sed -e 's/^ *//' -e 's/ *$//')"
+}
+# devices none of whose interfaces has a driver (hubs never; a keyboard with
+# one spare interface has a driver for its others and is not counted)
+unbound() {
+    local d i any
+    for d in "$SYS"/bus/usb/devices/*; do
+        [ -f "$d/idVendor" ] || continue
+        [ "$(cat "$d/bDeviceClass" 2> /dev/null)" = 09 ] && continue
+        any=""
+        for i in "$d"/"$(basename "$d")":*; do
+            [ -d "$i" ] || continue
+            [ -e "$i/driver" ] && any=1
+        done
+        [ -z "$any" ] && echo "$d"
+    done
+}
+# a dongle that shows itself as a CD with its Windows driver (Realtek's
+# 0bda:1a2b and the like): its CD is ejected, and it comes back as Wi-Fi
+cdmode() {
+    local d v t b sw=""
+    for d in "$SYS"/bus/usb/devices/*; do
+        [ -f "$d/idVendor" ] || continue
+        v=$(cat "$d/idVendor")
+        case "$v" in 0bda | 0e8d | 148f) ;; *) continue ;; esac
+        for t in "$d"/"$(basename "$d")":*/host*/target*/*/type; do
+            [ "$(cat "$t" 2> /dev/null)" = 5 ] || continue
+            b=$(ls "$(dirname "$t")/block" 2> /dev/null | head -1)
+            say "the dongle $(usbname "$d") showed itself as a CD with its Windows driver; switching it to Wi-Fi ..."
+            if command -v usb_modeswitch > /dev/null 2>&1; then
+                usb_modeswitch -K -v "$v" -p "$(cat "$d/idProduct")" > /dev/null 2>&1
+            elif [ -n "$b" ]; then
+                eject "/dev/$b" > /dev/null 2>&1
+            fi
+            sw=1
+            break
+        done
+    done
+    [ -n "$sw" ]
+}
+# the driver this HOM3 Linux has for a device that has none yet, loaded
+loaddrivers() {
+    local d i m
+    for d in $(unbound); do
+        for i in "$d"/"$(basename "$d")":*; do
+            [ -f "$i/modalias" ] || continue
+            for m in $(modprobe -R "$(cat "$i/modalias")" 2> /dev/null); do
+                modprobe "$m" 2> /dev/null && say "loaded $m, this HOM3 Linux's driver for the USB device $(usbname "$d")"
+            done
+        done
+    done
+}
+# why there is no Wi-Fi device: its firmware missing, no driver for it, or no dongle at all
+nodongle() {
+    local fw u d
+    fw=$(dmesg 2> /dev/null | sed -n -e 's/.*Direct firmware load for \([^ ]*\) failed.*/\1/p' -e 's/.*firmware: failed to load \([^ ]*\).*/\1/p' | grep -E '^((rtlwifi|rtw88|rtw89|mediatek|ath9k_htc|brcm)/|mt7[0-9]|rt[0-9][0-9][0-9][0-9]|carl9170|htc_)' | tail -1)
+    if [ -n "$fw" ]; then
+        echo "the dongle's driver is there, but the firmware file it asks for is not on this HOM3 Linux: $fw"
+        return
+    fi
+    u=""
+    for d in $(unbound); do
+        u="$u $(usbname "$d");"
+    done
+    if [ -n "$u" ]; then
+        echo "this HOM3 Linux has no driver for the USB device${u%;} (the ID names the dongle's chip)"
+        return
+    fi
+    echo "no USB Wi-Fi dongle is seen: is it plugged into the board? (with HOM3 Linux as the whole machine, any USB port)"
+}
+
+# ---- NetworkManager, and the hold before anything goes online
+command -v nmcli > /dev/null 2>&1 || { say "NOT online: this HOM3 Linux has no NetworkManager (nmcli)"; exit 1; }
+if [ "$(nmcli -t -f RUNNING general 2> /dev/null)" != running ]; then
+    systemctl start NetworkManager > /dev/null 2>&1
+    sleep 2
+fi
+if ! hold; then
+    say "NOT online: the boot packages must be held first; the same line again in a minute"
+    exit 1
+fi
+
+# ---- the dongle
+wifidev() { nmcli -t -f DEVICE,TYPE device 2> /dev/null | awk -F: '$2 == "wifi" { print $1; exit }'; }
+D=$(wifidev)
+if [ -z "$D" ]; then
+    say "looking for the dongle (up to $WAITS s) ..."
+    cdmode || loaddrivers
+    T=0
+    while [ -z "$D" ] && [ "$T" -lt "$WAITS" ]; do
+        sleep "$NAP"
+        T=$((T + 1))
+        D=$(wifidev)
+        [ -z "$D" ] && [ "$T" -eq 5 ] && loaddrivers
+    done
+fi
+[ -n "$D" ] || { say "NOT online: $(nodongle)"; exit 1; }
+rfkill unblock wifi > /dev/null 2>&1
+nmcli radio wifi on > /dev/null 2>&1
+if nmcli -t -f DEVICE,STATE device 2> /dev/null | grep -q -x -F "$D:unmanaged"; then
+    nmcli device set "$D" managed yes > /dev/null 2>&1
+    sleep 2
+fi
+
+# ---- the networks in reach, strongest first, one line per name
+say "the dongle is $D; looking for networks ..."
+nmcli device wifi rescan ifname "$D" > /dev/null 2>&1
+sleep "$SCAN"
+NETS=$(nmcli -t -f SIGNAL,SECURITY,SSID device wifi list ifname "$D" 2> /dev/null | while IFS= read -r l; do
+    s=${l%%:*}
+    r=${l#*:}
+    sec=${r%%:*}
+    ssid=$(printf '%s' "${r#*:}" | sed -e 's/\\\(.\)/\1/g')
+    [ -n "$ssid" ] || continue
+    printf '%s\t%s\t%s\n' "$s" "${sec:-open}" "$ssid"
+done | sort -t "$TAB" -k1,1nr | awk -F '\t' '!seen[$3]++' | head -20)
+COUNT=0
+[ -n "$NETS" ] && COUNT=$(printf '%s\n' "$NETS" | wc -l)
+if [ "$COUNT" -eq 0 ]; then
+    say "no network in reach was found (a 5 GHz network and a dongle for 2.4 GHz only? too far from the router?)"
+else
+    say "networks in reach (the strongest first):"
+    N=0
+    printf '%s\n' "$NETS" | while IFS="$TAB" read -r s sec ssid; do
+        N=$((N + 1))
+        printf '   %2d  %s  (signal %s, %s)\n' "$N" "$ssid" "$s" "$sec"
+    done
+fi
+printf 'Wi-Fi: type the number of yours and press Enter (or its name, if it is hidden): '
+read -r C || C=""
+[ -n "$C" ] || { echo; say "nothing joined"; exit 1; }
+HIDDEN=""
+if printf '%s' "$C" | grep -q -x -E '[0-9]+' && [ "$C" -ge 1 ] && [ "$C" -le "$COUNT" ]; then
+    SSID=$(printf '%s\n' "$NETS" | sed -n "${C}p" | cut -f3-)
+else
+    SSID=$C
+    printf '%s\n' "$NETS" | cut -f3- | grep -q -x -F -- "$SSID" || HIDDEN=1
+fi
+
+# ---- joining: a network known here comes up with no password asked
+ssidof() { nmcli -g 802-11-wireless.ssid connection show uuid "$1" 2> /dev/null | sed -e 's/\\\(.\)/\1/g'; }
+wifiprofiles() { nmcli -t -f UUID,TYPE connection show 2> /dev/null | awk -F: '$2 == "802-11-wireless" || $2 == "wifi" { print $1 }'; }
+U=""
+for u in $(wifiprofiles); do
+    [ "$(ssidof "$u")" = "$SSID" ] && U=$u
+done
+BEFORE=$(wifiprofiles)
+if [ -n "$U" ]; then
+    say "joining \"$SSID\" (known here: no password asked) ..."
+    nmcli --ask --wait 60 connection up uuid "$U" ifname "$D"
+    RC=$?
+else
+    say "joining \"$SSID\": type its password when nmcli asks for it (nothing shows as you type), then Enter"
+    if [ -n "$HIDDEN" ]; then
+        nmcli --ask --wait 60 device wifi connect "$SSID" ifname "$D" hidden yes
+    else
+        nmcli --ask --wait 60 device wifi connect "$SSID" ifname "$D"
+    fi
+    RC=$?
+fi
+if [ "$RC" -ne 0 ]; then
+    # a profile this try made for the network is not kept (a wrong password would stay in it)
+    for u in $(wifiprofiles); do
+        printf '%s\n' "$BEFORE" | grep -q -x -F "$u" && continue
+        [ "$(ssidof "$u")" = "$SSID" ] && nmcli connection delete uuid "$u" > /dev/null 2>&1
+    done
+    say "NOT online: \"$SSID\" was not joined (nmcli's line above says why; most often the password was not accepted: the same line again to type it once more); nothing of this try is kept"
+    exit 1
+fi
+U=$(nmcli -t -f UUID,DEVICE connection show --active 2> /dev/null | awk -F: -v d="$D" '$2 == d { print $1; exit }')
+[ -n "$U" ] && nmcli connection modify uuid "$U" connection.autoconnect no > /dev/null 2>&1
+
+# ---- an address, a way out, and names
+T=0
+while ! ip route show default 2> /dev/null | grep -q -E "(^| )dev $D( |$)" && [ "$T" -lt 30 ]; do
+    sleep "$NAP"
+    T=$((T + 1))
+done
+A=$(ip -4 -o addr show dev "$D" 2> /dev/null | awk '{ print $4; exit }')
+A=${A%/*}
+if ! ip route show default 2> /dev/null | grep -q -E "(^| )dev $D( |$)"; then
+    say "NOT online: \"$SSID\" is joined, but its router gave no address or no way out; $ME off, then $ME again"
+    exit 1
+fi
+H=$(cat "$R"/etc/apt/sources.list "$R"/etc/apt/sources.list.d/*.list "$R"/etc/apt/sources.list.d/*.sources 2> /dev/null | grep -v '^ *#' | grep -o -E 'https?://[^/ ]+' | head -1 | sed -e 's#^https*://##')
+if [ -n "$H" ] && ! timeout 15 getent hosts "$H" > /dev/null 2>&1; then
+    say "NOT online: \"$SSID\" is joined ($D, address ${A:-?}), but names do not resolve ($H): the router gives no name service"
+    exit 1
+fi
+say "online through \"$SSID\" ($D, address ${A:-?})${H:+; names resolve ($H)}. HOM3 Linux is offline again at its next start; offline now: $ME off"
+exit 0

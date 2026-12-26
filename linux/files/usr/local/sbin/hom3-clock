@@ -1,0 +1,29 @@
+#!/bin/sh
+# HOM3 Linux: the time HOM3OS handed over (hom3.time= on the command line), or its build date as a floor, when ahead of this clock
+R=${HOM3_ROOT:-}
+D=${HOM3_DATE:-date}
+T=$(tr " " "\n" < "$R/proc/cmdline" 2>/dev/null | sed -n "s/^hom3\.time=//p" | tail -1)
+U=$(cut -d. -f1 "$R/proc/uptime" 2>/dev/null)
+case "$T" in
+  ""|*[!0-9]*)
+    # no date known to HOM3OS: its build date is still a floor (hom3.floor=)
+    F=$(tr " " "\n" < "$R/proc/cmdline" 2>/dev/null | sed -n "s/^hom3\.floor=//p" | tail -1)
+    case "$F" in
+      ""|*[!0-9]*) echo "clock: no time from HOM3OS on the command line: left as it is"; exit 0 ;;
+    esac
+    W=$((F + ${U:-0}))
+    N=$($D +%s)
+    if [ "$W" -gt "$N" ]; then
+      $D -s "@$W" > /dev/null && echo "clock: moved up to the date HOM3OS was built ($W seconds since 1970; it was $N): the real date is later still, until HOM3OS is told it (date set) or a network gives it"
+    else
+      echo "clock: already past the date HOM3OS was built ($N against $W): left as it is"
+    fi
+    exit 0 ;;
+esac
+W=$((T + ${U:-0}))
+N=$($D +%s)
+if [ "$W" -gt "$N" ]; then
+  $D -s "@$W" > /dev/null && echo "clock: set from HOM3OS ($W seconds since 1970; it was $N)"
+else
+  echo "clock: the time from HOM3OS ($W) is not ahead of this clock ($N): left as it is"
+fi

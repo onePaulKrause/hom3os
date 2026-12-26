@@ -1,0 +1,9 @@
+/target/
+/target-*/
+/hom3os*.bin
+/boot/out/
+/boot/work/
+/card/*.img
+/card/*.partial
+/card/store.bin
+__pycache__/

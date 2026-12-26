@@ -1,0 +1,5 @@
+# what a build or a run of the checks leaves in the tree
+client/target/
+client/Cargo.lock
+__pycache__/
+*.pyc

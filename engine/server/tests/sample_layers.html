@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Layers</title>
+<style>
+body { margin: 0; background: #0b0f0e; color: #d8e8de; font-size: 15px; }
+.card { margin: 16px; padding: 12px; border: 1px solid #2c4a3a; background: #121a17; }
+.tint { position: fixed; left: 0; right: 0; top: 90px; height: 70px; background: rgba(51, 255, 102, 0.25); }
+.glow { position: fixed; left: 40px; top: 190px; width: 300px; height: 80px; background: linear-gradient(rgba(53, 100, 180, 0.8), transparent); }
+.none { position: fixed; left: 0; right: 0; top: 290px; height: 60px; background: linear-gradient(transparent, transparent); }
+.edge { position: absolute; top: 8px; right: 8px; width: 120px; height: 30px; background: rgba(255, 85, 68, 0.5); border: 2px solid #f4f4e6; }
+.stage { position: relative; }
+.inflow { background: rgba(53, 100, 180, 0.3); padding: 6px; }
+</style></head>
+<body>
+<div class="card"><p>Line one under the layers.</p><p>Line two under the layers.</p><p>Line three under the layers.</p><p>Line four under the layers.</p><p>Line five under the layers.</p><p>Line six under the layers.</p><p>Line seven under the layers.</p><p>Line eight under the layers.</p></div>
+<div class="card stage"><div class="edge"></div><p>A see-through badge sits over this card's corner.</p><p class="inflow">A see-through box in the page's own flow.</p></div>
+<div class="tint"></div><div class="glow"></div><div class="none"></div>
+</body></html>
