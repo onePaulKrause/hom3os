@@ -25,12 +25,19 @@ settings, not its code.
 | The board's device tree | Says what is on the board | with U-Boot | GPL-2.0-or-later or MIT, used here under MIT | Linux, as U-Boot's source carries it in `dts/upstream` |
 | Rockchip's memory start-up and BL31 | Start the chip. Closed: no RK3588 starts without them | `boot/pins.txt` | Rockchip's own terms, in its repository | <https://github.com/rockchip-linux/rkbin> |
 
-## In the finished image only
+`app/build.sh` fetches what the HOM3 app needs: Python with musl, OpenSSL, zlib, SQLite and libffi, the app's Python
+packages, two fonts, and the app itself. [app/pins.txt](app/pins.txt) and [app/packages.txt](app/packages.txt) name
+each with its version and its address. With what it builds it writes a list of its own, `app/out/THIRD_PARTY_NOTICES.md`:
+every part, its license and the license's text.
 
-The official image from [hom3.org](https://hom3.org/os.html#images) has the HOM3 app, the engine, Python
-and its libraries as well. Its own list, with a version, a source and a license text for every part, is
-`THIRD_PARTY_NOTICES.md` on the card's first partition. For U-Boot's complete source, as built into an
-image, write to contact@hom3.org within three years of that image's release, and we send it.
+`app/gcc-exception.txt` is a license text for that list. GCC's runtime libraries, which some of the Python packages
+bring, are under the GPL's version 3 with that exception. Nothing in this folder is.
+
+## In the finished images
+
+Every official image from [hom3.org](https://hom3.org/os.html#images) has a list of its own, with a version, a source
+and a license text for every part: `THIRD_PARTY_NOTICES.md` on the card's first partition. For U-Boot's complete
+source, as built into an image, write to contact@hom3.org within three years of that image's release, and we send it.
 
 HOM3 Linux isn't on this image: there is no Linux on it.
 

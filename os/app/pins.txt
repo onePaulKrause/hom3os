@@ -1,0 +1,14 @@
+# What app/build.sh fetches, each from its maker: a name, its version, its
+# SHA-256 (a file) or its commit (a repository), and the address. The Python
+# packages have a list of their own, packages.txt, but for sgp4: its maker
+# publishes its source, and no build that fits HOM3OS.
+musl           1.2.6    d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a  https://musl.libc.org/releases/musl-1.2.6.tar.gz
+openssl        3.5.10   809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03  https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
+zlib           1.4      02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584  https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz
+libffi         3.8.3    ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2  https://github.com/libffi/libffi/releases/download/v3.8.3/libffi-3.8.3.tar.gz
+sqlite         3.53.7   4acb64fbd3de908425d9c87f428cbc7f3359f548  https://github.com/sqlite/sqlite
+python         3.12.16  2c2462afc5d978d31f3d073001fc202d269917ff  https://github.com/python/cpython
+sgp4           2.25     ea43b15a653877ccba1001e5dfb8f08397093d02  https://github.com/brandon-rhodes/python-sgp4
+spacegrotesk   2.0.0    53b415577d4139248555300710bea0d268c7a5be67b93de53b716a9736cabffd  https://github.com/floriankarsten/space-grotesk/releases/download/2.0.0/SpaceGrotesk-2.0.0.zip
+jetbrainsmono  2.304    6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf  https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
+app            hom3v7t  c4298a0952e25dd74d5710d7159b6c0d789f32df  https://github.com/onePaulKrause/hom3-desktop

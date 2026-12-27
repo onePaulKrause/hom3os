@@ -75,7 +75,7 @@ Needs, besides the above:
 
 - the aarch64 cross tools, `aarch64-linux-gnu-gcc` with its `nm`, `readelf` and `ar`
   (`sudo apt install gcc-aarch64-linux-gnu`)
-- a musl toolchain at `~/musl-aarch64`. HOM3OS's own build makes it, so it comes with the source of `os/`
+- a musl toolchain at `~/musl-aarch64`: `bash ../os/app/musl.sh` makes it, once
 - Rust's target for the device (`rustup target add aarch64-unknown-linux-musl`, once)
 
 This build has run on HOM3's own PC, not yet on a clean Ubuntu.

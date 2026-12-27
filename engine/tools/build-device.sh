@@ -12,7 +12,7 @@
 cd "$(dirname "$0")/.." || exit 1
 ROOT=$(pwd)
 chmod +x tools/musl-cc 2>/dev/null
-[ -x "$HOME/musl-aarch64/bin/musl-gcc" ] || { echo "== STOP: the musl toolchain is missing (~/musl-aarch64); HOM3OS's tools/build-musl.sh makes it"; exit 1; }
+[ -x "$HOME/musl-aarch64/bin/musl-gcc" ] || { echo "== STOP: the musl toolchain is missing (~/musl-aarch64); bash ../os/app/musl.sh makes it"; exit 1; }
 WPSRC="${HOM3_WALLPAPER:-wallpaper/wallpaper.jpg}"
 if [ -n "$HOM3_WALLPAPER" ] && [ ! -f "$HOM3_WALLPAPER" ]; then echo "== STOP: HOM3_WALLPAPER=$HOM3_WALLPAPER is not a file"; exit 1; fi
 # /mnt/c/Users/you -> C:\Users\you (a drive as WSL mounts it); any other path as it is

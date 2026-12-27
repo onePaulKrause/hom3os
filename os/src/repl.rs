@@ -3,11 +3,14 @@
 //! Parsing is pure: bytes in, Action out.
 
 pub const TABS: [&str; 6] = ["HOM3", "MESH", "VAULT", "TERM", "SYS", "BOOT"];
+/// Which of them is the terminal.
+pub const TERM: usize = 3;
 
 pub enum Action {
     #[allow(dead_code)] // the no-action case
     None,
-    Help,
+    /// `help`, or `help board` (true)
+    Help(bool),
     Info,
     Uptime,
     Tab(usize),
@@ -246,7 +249,7 @@ pub fn parse(line: &[u8]) -> Action {
     let a2 = if n > 2 { num(t[2]) } else { None };
     let a3 = if n > 3 { num(t[3]) } else { None };
     match t[0] {
-        b"help" | b"?" => Action::Help,
+        b"help" | b"?" => Action::Help(t[1] == b"board"),
         b"about" => Action::About,
         // (a word that was not typed is an empty one here, never a missing one)
         b"emmc" => match t[1] {

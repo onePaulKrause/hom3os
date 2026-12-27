@@ -22,7 +22,7 @@ happens on your computer. HOM3 gives out no image with Linux on it.
 |---|---|
 | The board | An Orange Pi 5 Plus with an HDMI monitor, a mouse and a keyboard |
 | A computer | Ubuntu 24.04, or WSL 2 with it on Windows, and 20 GB of free disk |
-| HOM3OS | The card image that [os/README.md](../os/README.md#build-it) makes, or an official one from [hom3.org](https://hom3.org/os.html#images) |
+| HOM3OS | The card image that [os/README.md](../os/README.md#build-it) makes, alone or with the HOM3 app, or an official one from [hom3.org](https://hom3.org/os.html#images) |
 | A card | A microSD card of 16 GB or more. Everything on it will be gone |
 | Time | Half an hour to three hours, by the computer. Most of it compiles the window's kernel, and only the first time |
 
@@ -32,6 +32,9 @@ With HOM3OS built in `~/hom3os/os` as its page says:
     sudo apt install -y git make flex bison bc libssl-dev libelf-dev gcc-aarch64-linux-gnu device-tree-compiler curl xz-utils python3 openssl
     cd ~/hom3os/linux
     bash card/make.sh ../os/hom3os-card.img ../hom3os-linux.img.xz
+
+The card with [the HOM3 app](../os/README.md#with-the-hom3-app) is `my-card.img` there. For that one, write
+`../os/my-card.img` in the last line.
 
 It asks for a name and a password, which are yours in HOM3 Linux, and for your password on this computer. Then it goes
 on by itself. At the end it says `== done:` and what kind of card to take. Write the file to the card with balenaEtcher

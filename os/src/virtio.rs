@@ -15,7 +15,7 @@
 //! queues, on devices over memory-mapped registers, and on the block, entropy
 //! and input devices.
 
-use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 
 use crate::mmio::{rd, wr};
 use crate::virt::{place, VIRTIO, VIRTIO_SLOTS, VIRTIO_STEP};
@@ -253,10 +253,12 @@ pub fn write_sectors(lba: u64, buf: &[u32]) -> Result<(), &'static str> {
 
 // ---------------------------------------------------------------- chance
 /// Bytes nobody can know in advance, from the computer the machine runs on:
-/// how many it gave (0: the machine has no such device, or it is slow).
+/// how many it gave (0: the machine has no such device, or it has not answered
+/// yet; what it was asked for then counts at a later call).
 pub fn chance(out: &mut [u8]) -> usize {
     static mut Q: Queue = Queue::none();
     static ASKED: AtomicBool = AtomicBool::new(false);
+    static OWED: AtomicUsize = AtomicUsize::new(0); // asked for, and not here yet
     if !ASKED.swap(true, Ordering::AcqRel) {
         if let Some(q) = devices(CHANCE).next().and_then(start) {
             unsafe { core::ptr::write_volatile(core::ptr::addr_of_mut!(Q), q) };
@@ -266,18 +268,22 @@ pub fn chance(out: &mut [u8]) -> usize {
     if q.at == 0 {
         return 0;
     }
-    let want = out.len().min(1024);
-    q.describe(0, q.page(), want, DEVICE_WRITES, 0);
-    q.give(0);
-    q.ring();
-    let end = time::Deadline::after_us(2_000_000);
+    let late = OWED.load(Ordering::Relaxed);
+    if late == 0 {
+        let want = out.len().min(1024);
+        q.describe(0, q.page(), want, DEVICE_WRITES, 0);
+        q.give(0);
+        q.ring();
+        OWED.store(want, Ordering::Relaxed);
+    }
+    let end = time::Deadline::after_us(if late == 0 { 2_000_000 } else { 5_000 });
     let got = loop {
         if let Some((_, n)) = q.back() {
-            break n.min(want);
+            break n.min(OWED.swap(0, Ordering::Relaxed)).min(out.len());
         }
         if end.expired() {
-            // it may still write there: the device is not asked again
-            unsafe { core::ptr::write_volatile(core::ptr::addr_of_mut!(Q), Queue::none()) };
+            // it may still write there, so nothing else is asked for meanwhile
+            unsafe { core::ptr::write_volatile(core::ptr::addr_of_mut!(Q), q) };
             return 0;
         }
         core::hint::spin_loop();

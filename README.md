@@ -17,7 +17,7 @@ No board? HOM3OS runs in a window on a PC too.
 |---|---|
 | **A web browser** | [Click through the HOM3 app](https://hom3.org/demo/), which the official image starts into. Nothing to install, no sign-up |
 | **An Orange Pi 5 Plus** | The official image is next, only at [hom3.org](https://hom3.org/os.html) |
-| **A PC with Ubuntu, or WSL** | [Compile HOM3OS and run it in a window](os/README.md#without-a-board), in QEMU. The whole system comes out as a zip of less than 1 MB. Or [make a card](os/README.md#build-it) for an Orange Pi 5 Plus. Both have HOM3OS's own screens and terminal, but not the app. Or [build our page engine](engine/README.md#try-it-on-a-pc) and draw a page with it |
+| **A PC with Ubuntu, or WSL** | [Compile HOM3OS and run it in a window](os/README.md#without-a-board), in QEMU. The whole system comes out as a zip of less than 1 MB. Or [make a card](os/README.md#build-it) for an Orange Pi 5 Plus. Both have HOM3OS's own screens and terminal, and [one command more](os/README.md#with-the-hom3-app) adds the HOM3 app.<!-- app:start --> That command is new: [tell us how it goes](https://github.com/onePaulKrause/hom3os/issues/new/choose).<!-- app:end --> Or [build our page engine](engine/README.md#try-it-on-a-pc) and draw a page with it |
 | **An Orange Pi 5 Plus and a PC with Ubuntu** | [Put HOM3 Linux beside HOM3OS](linux/README.md#beside-hom3os-on-one-card), on one card |
 | **A Windows, Mac or Linux PC** | [Run the HOM3 app](https://github.com/onePaulKrause/hom3-desktop) itself, free for personal use |
 | **Another RK3588 board** | [Look it up](BOARDS.md), then [bring HOM3OS to it](PORTING.md) under your name |

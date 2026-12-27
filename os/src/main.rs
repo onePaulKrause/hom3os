@@ -42,6 +42,7 @@ mod font;
 mod gic;
 mod glass;
 mod h3fs;
+mod help;
 mod hdmi;
 mod ehci;
 mod mesh;
@@ -621,6 +622,26 @@ fn app_started(now_ms: u64) {
 
 pub(crate) fn app_unwanted() {
     unsafe { core::ptr::write_volatile(core::ptr::addr_of_mut!(APP_WANTED), false) };
+    if APP_WAITS.swap(false, core::sync::atomic::Ordering::AcqRel) {
+        desk::waits(false);
+    }
+}
+
+/// The app makes its keys from random numbers, so it is not started while
+/// there are none to rely on (random.rs). It waits, and the main loop starts
+/// it when there are. False: it waits, and that was said.
+static APP_WAITS: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+fn app_may_start() -> bool {
+    if random::strong() {
+        if APP_WAITS.swap(false, core::sync::atomic::Ordering::AcqRel) {
+            desk::waits(false);
+        }
+        return true;
+    }
+    APP_WAITS.store(true, core::sync::atomic::Ordering::Release);
+    desk::waits(true);
+    puts("  => app not started yet: it makes its keys from random numbers, and there are none to rely on (`random` says why; it starts when there are)\n");
+    false
 }
 
 /// The main loop calls this: notice the app ending, schedule and do restarts.
@@ -1812,7 +1833,6 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
     let mut full = true;
     let mut next_touch_ms: u64 = 0;
     let mut next_usb_ms: u64 = 0;
-    let mut next_chance_ms: u64 = 60_000;
     let mut next_desk_check: u64 = 0;
     let mut desk_tab: usize = 0;
     let mut desk_live = false;
@@ -1925,15 +1945,17 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                     // the read-ahead (warm.rs): what the last start asked of the
                     // card is read into the cache while this one's Python works,
                     // and this start is learned for the next
-                    if !has_opt(args, b"warm=off") {
-                        warm::start(*c, vault_lba);
-                    }
-                    match proc::start_background(cmd) {
-                        Ok(_) => {
-                            app_started(time::uptime_ms_raw());
-                            puts("  => app server starting in the background (`http /`, `ps`, `kill`; restarted automatically if it crashes)\n");
+                    if app_may_start() {
+                        if !has_opt(args, b"warm=off") {
+                            warm::start(*c, vault_lba);
                         }
-                        Err(e) => { puts("  => app not started: "); puts(e); puts("\n"); }
+                        match proc::start_background(cmd) {
+                            Ok(_) => {
+                                app_started(time::uptime_ms_raw());
+                                puts("  => app server starting in the background (`http /`, `ps`, `kill`; restarted automatically if it crashes)\n");
+                            }
+                            Err(e) => { puts("  => app not started: "); puts(e); puts("\n"); }
+                        }
                     }
                 }
                 None => puts("    app: no /etc/hom3os/app in the program image\n"),
@@ -2031,53 +2053,7 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
             }
             if let Some(act) = typing::byte(&mut r, b) {
                 match act {
-                    repl::Action::Help => {
-                        puts("commands:\n");
-                        puts("  about  mesh  security  verse  chime  jesus   the HOM3 words\n");
-                        puts("  help info uptime redraw mmu reboot   tab <name>   disp   snd\n");
-                        puts("  hdmi          run the HDMI stages again (after gpio/wr/cable changes)\n");
-                        puts("  emmc          the module's eMMC: its mode and rate, size, wear, partitions\n");
-                        puts("  emmc check | copy | install | restore   HOM3 on the module's eMMC: what an install would do; what is there, copied to the stick HOM3; HOM3 put on it from this card; the copy put back\n");
-                        puts("  emmc loader   HOM3's boot loader from the stick into both its places on a module that has HOM3 already\n");
-                        puts("  update [check]   HOM3OS from the stick labeled HOM3 (check: what it would do)   backup   your files to it\n");
-                        puts("  hdmi dump     HDMI + PHY registers       hpd   hot-plug status\n");
-                        puts("  rd <addr>     read a 32-bit register     wr <addr> <val>   write one (hex: 0x...)\n");
-                        puts("  gpio <bank> <pin> <0|1|in>   drive or read a pin (e.g. gpio 4 9 1)\n");
-                        puts("  i2c <addr> <reg>   read a byte on the touch controller's bus    i2cw <addr> <reg> <val>   write one\n");
-                        puts("  panel on      a panel lit although its touch side is silent\n");
-                        puts("  led <0|1>     the board's LED            touch   controller + last tap\n");
-                        puts("  ps            threads                    irq     interrupt + audio counters\n");
-                        puts("  gic           interrupt controller + timer state     snd a | snd b   launch sound, blocking, two frame formats\n");
-                        puts("  theme [name]  show or preview a theme (Cyber Corporate Nautical Gamer Celestial); HOM3 Settings > Appearance sets it\n");
-                        puts("  sd | sd rd <lba>   card info / dump a sector     vault | vault reset   PIN record status / erase\n");
-                        puts("  hdmi force [0|1]   bring the link up without hot-plug   gic ack | gic sgi   poll one interrupt / SGI self-test\n");
-                        puts("  store         files on the card             run <path> [args]   run a program from the image\n");
-                        puts("  fs ls <dir> | fs cat <file> | fs stat   image + overlay     py <args>   run /usr/bin/python3 from the image\n");
-                        puts("  start <path> [args]   run a program in the background     kill   end it     app   start the HOM3 app server\n");
-                        puts("  http <path>   GET from the app server (127.0.0.1:8000)     net   sockets\n");
-                        puts("  recv <path> <bytes>   then paste the file as one line of base64: into the overlay\n");
-                        puts("  trace on|off   print every failing system call (number -> -errno)\n");
-                        puts("  desk [path]   open a native screen of the app (default /ui/) on the DESK tab\n");
-                        puts("  date [set YYYY-MM-DD HH:MM:SS]   show or set wall time (UTC); set also writes the clock chip\n");
-                        puts("  reboot | shutdown   save the overlay to the card, then restart / power off\n");
-                        puts("  linux               save, then HOM3 Linux takes the whole machine; the panel stays set up for it (power cycle for HOM3OS)\n");
-                        puts("  linux monitor       the same on the monitor alone (the panel left off); linux running: the panel left streaming\n");
-                        puts("  panel hold N        stop the panel's link N seconds, then stream again without setting the panel up (what `linux` relies on)\n");
-                        puts("  vm usb              USB devices on the blue port and its hub: whose each is; vm usb give N hands one to HOM3 Linux, vm usb take N brings it back\n");
-                        puts("  vm                  HOM3 Linux inside HOM3OS (a guest on the big cores; its console here, Ctrl-] back); vm info, vm stop\n");
-                        puts("  vm window           HOM3 Linux in its own screen on the panel (it switches there at its first frame); vm screen shows it again\n");
-                        puts("  vm cpus N           how many CPUs HOM3 Linux gets at its next start (1 to 4, the big cores; 2 unless set); vm stop asks it to power off cleanly\n");
-                        puts("  vm show             HOM3 Linux's own screen now (its window shows HOM3's mark until its login is drawn)\n");
-                        puts("  monitor panel|app   what the monitor shows while the app holds it: the panel's view (HOM3 Linux's window) or the app's page\n");
-                        puts("  cpu                 each core cluster's clock and voltage now\n");
-                        puts("  boot [hom3os]       next start: show it / make it HOM3OS again\n");
-                        puts("  temp                temperatures, fan, over-temperature limits\n");
-                        puts("  random              where the random numbers come from, and whether they can be relied on\n");
-                        puts("  fan <0-100> | auto  hold the fan at a speed / hand it back to the temperature\n");
-                        puts("  cores         start each other core once: type, EL, start time, speed (then off again)\n");
-                        puts("  fs save | fs load | fs drop   keep the overlay on the card / restore it / erase the snapshot\n");
-                        puts("bad addresses report a bus fault instead of halting\n");
-                    }
+                    repl::Action::Help(parts) => help::show(parts, desk::has_app()),
                     repl::Action::Mmu => {
                         puts("mmu: "); put_dec(nranges as u32); puts(" RAM range(s) from DTB\n");
                         let mut i = 0;
@@ -2427,6 +2403,7 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                     }
                     repl::Action::App => {
                         match card.as_ref().and_then(|c| app_command(c)) {
+                            Some(_) if !app_may_start() => {}
                             Some((line, n)) => {
                                 let cmd = core::str::from_utf8(&line[..n]).unwrap_or("");
                                 puts("app: "); puts(cmd); puts("\n");
@@ -2981,9 +2958,20 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
             virtio::poll_inputs();
             virt::service(now_ms);
         }
-        if now_ms >= next_chance_ms {
-            next_chance_ms = now_ms + 60_000;
-            random::minute();
+        random::tick(now_ms, card.as_ref().filter(|_| vault_lba != 0).map(|c| (c, vault_lba)));
+        if random::strong() && APP_WAITS.load(core::sync::atomic::Ordering::Acquire) && !proc::busy() {
+            // the generator answers now: the app that waited for it
+            if let Some((line, n)) = card.as_ref().and_then(|c| app_command(c)) {
+                app_may_start();
+                let cmd = core::str::from_utf8(&line[..n]).unwrap_or("");
+                match proc::start_background(cmd) {
+                    Ok(_) => {
+                        app_started(time::uptime_ms_raw());
+                        puts("  => app server starting in the background\n> ");
+                    }
+                    Err(e) => { puts("  => app not started: "); puts(e); puts("\n> "); }
+                }
+            }
         }
         // USB keyboards and mice: their reports, and the ports every half
         // second, whichever screen is up. With a program's page up its keys
@@ -3188,9 +3176,9 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                             }
                             _ => puts("vault: no card, PIN kept for this session\n> "),
                         }
-                        // set and confirmed: HOM3OS's screens open on HOM3, as after an unlock
-                        tab = 0;
-                        uis.tab = 0;
+                        // set and confirmed: HOM3OS's screens open where they do after an unlock
+                        tab = desk::opens_on();
+                        uis.tab = tab;
                         full = true;
                         last_s = u64::MAX;
                     }
@@ -3201,8 +3189,8 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                         };
                         uis.pin_state = if ok { ui::PinState::Unlocked } else { ui::PinState::Wrong };
                         if ok {
-                            tab = 0;
-                            uis.tab = 0;
+                            tab = desk::opens_on();
+                            uis.tab = tab;
                         }
                         full = true;
                         last_s = u64::MAX;
@@ -3332,9 +3320,9 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                                         }
                                         _ => puts("vault: no card, PIN kept for this session\n> "),
                                     }
-                                    // set and confirmed: HOM3OS's screens open on HOM3, as after an unlock
-                                    tab = 0;
-                                    uis.tab = 0;
+                                    // set and confirmed: HOM3OS's screens open where they do after an unlock
+                                    tab = desk::opens_on();
+                                    uis.tab = tab;
                                     full = true;
                                     last_s = u64::MAX;
                                 }
@@ -3345,8 +3333,8 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                                     };
                                     uis.pin_state = if ok { ui::PinState::Unlocked } else { ui::PinState::Wrong };
                                     if ok {
-                                        tab = 0;
-                                        uis.tab = 0;
+                                        tab = desk::opens_on();
+                                        uis.tab = tab;
                                     }
                                     full = true;
                                     last_s = u64::MAX;

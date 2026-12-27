@@ -18,7 +18,7 @@
 //!        toggle select divider spacer badge progress image
 //! Styles: h1 h2 sub muted accent warn ok bad mono head primary secret
 
-use core::sync::atomic::{AtomicBool, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 
 use crate::draw::{Canvas, Rect};
 use crate::font::{self, Font};
@@ -42,7 +42,7 @@ const MAX_EDITS: usize = 32;
 const EDIT_MAX: usize = 160;
 const HIST: usize = 8;
 const MAX_LINES: usize = 48;
-const MSG_MAX: usize = 160;
+const MSG_MAX: usize = 320;
 const APP_PORT: u16 = 8000;
 
 #[derive(Clone, Copy)]
@@ -1161,7 +1161,7 @@ extern "C" fn fetch_thread() {
 }
 
 fn request(path: &[u8], post: bool, keep: bool) -> bool {
-    if fstate() != F_IDLE || path.is_empty() || path.len() > PATH_MAX || ALONE.load(Ordering::Acquire) {
+    if fstate() != F_IDLE || path.is_empty() || path.len() > PATH_MAX || INSTEAD.load(Ordering::Acquire) != PAGES {
         return false;
     }
     unsafe {
@@ -1554,21 +1554,64 @@ pub fn start() -> bool {
     sched::spawn("desk", 1, fetch_thread).is_some()
 }
 
-/// This card has HOM3OS alone: there is no app whose pages the HOM3 and MESH
-/// tabs could show, and they say so instead of waiting for one.
-static ALONE: AtomicBool = AtomicBool::new(false);
+/// What the HOM3 and MESH tabs show: the app's pages; or, where there is no
+/// app on the card, or it is not started, that, instead of waiting for one.
+static INSTEAD: AtomicU8 = AtomicU8::new(PAGES);
+const PAGES: u8 = 0;
+const ALONE: u8 = 1;
+const WAITS: u8 = 2;
 /// The tab in view has to be drawn again for it.
 static AGAIN: AtomicBool = AtomicBool::new(false);
+/// The terminal has said how to begin (`opens_on`).
+static GREETED: AtomicBool = AtomicBool::new(false);
 
+/// There is an app on this card, started or not.
+pub fn has_app() -> bool {
+    INSTEAD.load(Ordering::Acquire) != ALONE
+}
+
+/// The tab HOM3OS's screens open on after the PIN: HOM3, where the app's pages
+/// are. HOM3OS alone has none, so it opens on its terminal, which says once
+/// how to begin.
+pub fn opens_on() -> usize {
+    if has_app() {
+        return 0;
+    }
+    if !GREETED.swap(true, Ordering::AcqRel) {
+        crate::puts("\nThis is HOM3OS's terminal. Type help and press Enter: it lists the commands.\n> ");
+    }
+    crate::repl::TERM
+}
+
+/// This card has HOM3OS alone.
 pub fn alone() {
-    ALONE.store(true, Ordering::Release);
+    INSTEAD.store(ALONE, Ordering::Release);
     no_app();
+    AGAIN.store(true, Ordering::Release);
+}
+
+/// The app is not started while there are no random numbers for its keys
+/// (random.rs), or is started now that there are.
+pub fn waits(on: bool) {
+    INSTEAD.store(if on { WAITS } else { PAGES }, Ordering::Release);
+    if on {
+        no_app();
+    } else {
+        msg_clear();
+        msg_add(b"waiting for the HOM3 app to start ...");
+    }
     AGAIN.store(true, Ordering::Release);
 }
 
 fn no_app() {
     msg_clear();
-    msg_add(b"This is HOM3OS alone. The HOM3 app, whose pages these two tabs show, comes with the image \"HOM3OS with the HOM3 app\": hom3.org");
+    msg_add(if INSTEAD.load(Ordering::Acquire) == ALONE {
+        b"This is HOM3OS alone. The HOM3 app, whose pages these two tabs show, comes with the image \"HOM3OS with the HOM3 app\": hom3.org. Or build it in yourself: os/README.md"
+    } else if !crate::random::asks() {
+        b"The HOM3 app waits. It makes its keys from random numbers, and a recovery start leaves the chip's generator for them alone. Start HOM3OS once as usual. After that the app runs in a recovery start too."
+    } else {
+        b"The HOM3 app waits. It makes its keys from random numbers, and this machine's generator gives none that can be relied on. HOM3OS asks it again by itself, and the app starts when it answers. The TERM tab says more: type random. If it stays like this after the power was off and on: contact@hom3.org"
+    });
     st().reload_pending = false;
     st().failed = false;
 }
@@ -1614,7 +1657,7 @@ pub fn show(view: usize, home: &[u8]) -> bool {
     msg_clear();
     msg_add(b"loading ...");
     s.reload_pending = true;
-    if ALONE.load(Ordering::Acquire) {
+    if INSTEAD.load(Ordering::Acquire) != PAGES {
         no_app();
     }
     true
@@ -2447,7 +2490,7 @@ pub fn render(cv: &Canvas, t: &Theme, area: Rect) {
         m[..ml].copy_from_slice(&st().msg[..ml]);
         let failed = st().failed;
         let w = area.w.saturating_sub(2 * pad);
-        let h = draw_text(&c, &m[..ml], area.x + pad, pad as i64, w, &font::UI, if failed { t.warn } else { t.dim });
+        let h = draw_text(&c, &m[..ml], area.x + pad, pad as i64, w, &font::UI, if failed || INSTEAD.load(Ordering::Acquire) == WAITS { t.warn } else { t.dim });
         if failed {
             let by = (top + pad + h + pad) as i64;
             let bw = (width(b"Retry", &font::UI) + 2 * pad).min(w);

@@ -14,6 +14,7 @@ use crate::{media, net, proc, ramfs, sched, time};
 /// A card read at least this long (bytes) runs without the kernel lock.
 const LONG_READ: usize = 256 * 1024;
 const EPERM: i64 = 1;
+const EIO: i64 = 5;
 const ENODEV: i64 = 19;
 const ESRCH: i64 = 3;
 const EFAULT: i64 = 14;
@@ -768,6 +769,17 @@ pub(crate) fn fill_random(buf: &mut [u8]) {
     crate::random::fill(buf);
 }
 
+/// Random numbers for a program, which may make a key from them: none (EIO)
+/// while there is nothing to rely on (random.rs).
+fn random_for_program(buf: &mut [u8]) -> i64 {
+    if !crate::random::strong() {
+        crate::random::refused();
+        return -EIO;
+    }
+    fill_random(buf);
+    buf.len() as i64
+}
+
 fn read_into(f: &mut Fd, buf: &mut [u8], at: Option<u64>, nonblock: bool, peek: bool) -> i64 {
     let pos = at.unwrap_or(f.pos);
     match f.kind {
@@ -845,10 +857,7 @@ fn read_into(f: &mut Fd, buf: &mut [u8], at: Option<u64>, nonblock: bool, peek: 
             }
             buf.len() as i64
         }
-        FdKind::Random => {
-            fill_random(buf);
-            buf.len() as i64
-        }
+        FdKind::Random => random_for_program(buf),
         FdKind::Sock(id) => {
             if peek {
                 let s = match net::sock(id) {
@@ -2299,13 +2308,18 @@ fn sys_uname(ptr: u64) -> i64 {
     0
 }
 
-fn sys_getrandom(ptr: u64, len: u64) -> i64 {
+fn sys_getrandom(ptr: u64, len: u64, flags: u64) -> i64 {
+    // "whatever there is, it is for no key" (what a hash table starts from)
+    const GRND_INSECURE: u64 = 4;
     let buf = match user_slice_mut(ptr, len) {
         Some(b) => b,
         None => return -EINVAL,
     };
-    fill_random(buf);
-    len as i64
+    if flags & GRND_INSECURE != 0 {
+        fill_random(buf);
+        return len as i64;
+    }
+    random_for_program(buf)
 }
 
 fn sys_sysinfo(ptr: u64) -> i64 {
@@ -3270,7 +3284,7 @@ pub fn handle(frame: *mut Frame) -> *mut Frame {
         SYS_NANOSLEEP => sys_nanosleep(a[0]),
         SYS_CLOCK_NANOSLEEP => sys_clock_nanosleep(a[0], a[1], a[2]),
         SYS_UNAME => sys_uname(a[0]),
-        SYS_GETRANDOM => sys_getrandom(a[0], a[1]),
+        SYS_GETRANDOM => sys_getrandom(a[0], a[1], a[2]),
         SYS_GETPID => 1,
         SYS_GETTID => sched::tid_of(me) as i64,
         SYS_SCHED_SETAFFINITY => sys_sched_setaffinity(me, a[0], a[1], a[2]),

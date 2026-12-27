@@ -3,6 +3,7 @@
 tools/** linguist-vendored
 os/tools/** linguist-vendored
 os/card/** linguist-vendored
+os/app/** linguist-vendored
 engine/tools/** linguist-vendored
 engine/third_party/** linguist-vendored
 engine/model/** linguist-vendored

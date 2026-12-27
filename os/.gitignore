@@ -3,6 +3,8 @@
 /hom3os*.bin
 /boot/out/
 /boot/work/
+/app/out*/
+/app/work/
 /card/*.img
 /card/*.partial
 /card/store.bin

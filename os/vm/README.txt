@@ -61,7 +61,8 @@ What you see
 @app   window, and its setup asks for a PIN of its own.
 @app - A click on the short bar at the top edge shows HOM3OS's own tabs. TERM is
 @app   its terminal, SYS has its settings. HOM3 goes back to the app.
-@alone - HOM3OS's own tabs. TERM is its terminal: type help. SYS has its settings.
+@alone - HOM3OS's terminal, TERM. Type help. The other tabs are HOM3OS's own screens,
+@alone   and SYS has its settings.
 - To end it: SYS, then two clicks on "Shut down". That saves first. Closing
   the window is like pulling the plug.
 

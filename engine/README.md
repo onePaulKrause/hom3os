@@ -77,8 +77,8 @@ out for a monitor, run the lines again with `HOM3_MONITOR=1920x1080` in front of
 
 The first compiles QuickJS for the board as well, once the cross tools are there. The second makes the
 library. [docs/BUILDING.md](docs/BUILDING.md) names the tools and how to get them. One of them, the musl
-toolchain, comes with the source of `os/`, so this build has to wait until that is here. So far it has run
-on HOM3's own PC only.
+toolchain, is made by `bash ../os/app/musl.sh`. So far this build has run on HOM3's own PC only.
+[HOM3OS's build with the app](../os/README.md#with-the-hom3-app) does all of it by itself.
 
 `os/` takes these from `~/hom3engine-out`, where the second command puts them with a `SHA256SUMS`:
 

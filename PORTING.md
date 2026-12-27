@@ -59,7 +59,8 @@ Each step ends with something you can see. Don't go on until you see it.
    first. HOM3OS switches on the supply your board's device tree names for each port, if one of the chip's own
    pins controls it.
    *Done when* the pointer moves and you can type in the terminal.
-6. **The app.** The build that puts it on a card isn't here yet, so this step can wait.
+6. **The app.** `bash app/build.sh` makes it, the same for every board, and `card/make.sh` puts it on the card.
+   [os/README.md](os/README.md#with-the-hom3-app) has both lines.
    *Done when* you can set a PIN and open the Dashboard.
 7. **Touch panel,** if you have one. A panel needs its start-up commands, its timings, and the pins
    for reset and backlight. The first two go into `panel.txt` on the card, the pins into your board's file.

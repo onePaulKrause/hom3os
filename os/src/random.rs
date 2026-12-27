@@ -18,11 +18,18 @@
 //! numbers under a key of their own. The chip's generator goes in again every
 //! minute.
 //!
+//! Time alone is not relied on: nobody has measured how much of it cannot be
+//! known. Until the generator's numbers are in the pool, or 32 bytes the start
+//! before left that had them in, a program that asks gets none (syscall.rs)
+//! and the app, which makes its keys from them, is not started (main.rs). The
+//! generator is asked again and again meanwhile, and the app starts when it
+//! answers.
+//!
 //! The RK3588's generator: its registers' places and bits are those of the
 //! binding and the driver Linux has for it (rockchip,rk3588-rng); its clock is
 //! the firmware's, asked for before the first register is read.
 
-use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering};
 
 use crate::mmio::{poll_us, rd, wr};
 use crate::sd::{self, Card};
@@ -31,15 +38,20 @@ use crate::{board, gic, put_dec, puts, time};
 
 static mut POOL: [u8; 32] = [0; 32];
 static STARTED: AtomicBool = AtomicBool::new(false);
-/// The chip's (the machine's) own generator is among what went in.
+/// There is something in the pool that nobody else can know: the numbers of
+/// this machine's generator, from this start or from the one before.
 static STRONG: AtomicBool = AtomicBool::new(false);
 /// When interrupts came, folded together (gic.rs).
 static WHEN: AtomicU64 = AtomicU64::new(0);
 
-/// The sector of HOM3OS's region that holds 32 bytes for the next start.
+/// The sector of HOM3OS's region that holds 32 bytes for the next start: one
+/// of two names, the bytes, and what says they were made for this very disk.
+/// The second name: there was something to rely on as they were made, and so
+/// they are something to rely on themselves, once, on that disk. (On a copy of
+/// it they are not: whoever has the other copy has them too.)
 const AT_SECTORS: u64 = 16;
 const _: () = assert!(AT_SECTORS >= 8 && AT_SECTORS < crate::warm::AT_SECTORS);
-const MAGIC: &[u8; 8] = b"HOM3RND1";
+const MAGIC: [&[u8; 8]; 2] = [b"HOM3RND1", b"HOM3RND2"];
 
 // ---------------------------------------------------------------- ChaCha20
 fn quarter(s: &mut [u32; 16], a: usize, b: usize, c: usize, d: usize) {
@@ -168,6 +180,9 @@ const RNG_IS: u32 = 0x46BC;
 /// The number the firmware knows its clock by.
 const RNG_CLOCK: u32 = 12;
 static CHIP: AtomicBool = AtomicBool::new(false);
+/// It may be asked at all, and the device tree that names its clock.
+static ASK: AtomicBool = AtomicBool::new(false);
+static TREE: AtomicUsize = AtomicUsize::new(0);
 
 fn chip_start(dtb: *const u8) -> Result<(), &'static str> {
     // without its clock a register would never answer: the firmware is asked
@@ -251,20 +266,12 @@ pub fn start(dtb: *const u8, disk: Option<(&Card, u64)>, chip: bool) {
     puts("\n== random numbers\n");
     add(b't', &timing());
     add(b'b', &crate::rtc::build_epoch().to_le_bytes());
+    ASK.store(chip, Ordering::Relaxed);
+    TREE.store(dtb as usize, Ordering::Relaxed);
+    unsafe { core::ptr::write_volatile(core::ptr::addr_of_mut!(SOUND), self_test()) };
 
     // the chip's own
-    let why = if board::VM {
-        Err("the machine was started without `-device virtio-rng-device`")
-    } else if chip {
-        chip_start(dtb)
-    } else {
-        Err("not asked: hom3os.rng=off")
-    };
-    unsafe {
-        core::ptr::write_volatile(core::ptr::addr_of_mut!(SOUND), self_test());
-        core::ptr::write_volatile(core::ptr::addr_of_mut!(WHY), why.err().unwrap_or("it did not answer"));
-    }
-    look();
+    say(ask());
 
     // the start before this one
     STARTED.store(true, Ordering::Release);
@@ -274,12 +281,13 @@ pub fn start(dtb: *const u8, disk: Option<(&Card, u64)>, chip: bool) {
     };
     unsafe { core::ptr::write_volatile(core::ptr::addr_of_mut!(LAST), last) };
     verdict();
+    NEXT.store(time::uptime_ms_raw() + if strong() { MINUTE } else { SECOND }, Ordering::Relaxed);
 }
 
 /// `random`, typed: the generator is asked once more, and the same is said.
 pub fn again() {
     puts("random numbers\n");
-    look();
+    say(ask());
     verdict();
 }
 
@@ -287,9 +295,25 @@ static mut SOUND: bool = false; // ChaCha20 gives the standard's own example
 static mut WHY: &str = ""; // why the generator gives nothing, where it does not
 static mut LAST: &str = ""; // what the start before this one left
 
-/// 2048 bytes from the generator this machine has, into the pool, and said.
-fn look() {
+fn sound() -> bool {
+    unsafe { core::ptr::read_volatile(core::ptr::addr_of!(SOUND)) }
+}
+
+/// 2048 bytes from the generator this machine has, into the pool: how many it
+/// gave, and whether they can be noise. One that has not come up is started
+/// first.
+fn ask() -> (usize, bool) {
     static mut RAW: [u8; 2048] = [0; 2048];
+    if !CHIP.load(Ordering::Acquire) {
+        let why = if board::VM {
+            Err("it gives none, or the machine was started without `-device virtio-rng-device`")
+        } else if ASK.load(Ordering::Relaxed) {
+            chip_start(TREE.load(Ordering::Relaxed) as *const u8)
+        } else {
+            Err("not asked: hom3os.rng=off, or a recovery start")
+        };
+        unsafe { core::ptr::write_volatile(core::ptr::addr_of_mut!(WHY), why.err().unwrap_or("it did not answer")) };
+    }
     let raw = unsafe { &mut *core::ptr::addr_of_mut!(RAW) };
     let n = own(raw);
     let good = n == raw.len() && plausible(raw);
@@ -299,9 +323,14 @@ fn look() {
     for b in raw.iter_mut() {
         unsafe { core::ptr::write_volatile(b, 0) };
     }
-    if good && unsafe { core::ptr::read_volatile(core::ptr::addr_of!(SOUND)) } {
+    if good && sound() {
         STRONG.store(true, Ordering::Release); // (from then on: the pool forgets nothing)
     }
+    (n, good)
+}
+
+/// What the generator gave, in words.
+fn say((n, good): (usize, bool)) {
     puts(if board::VM { "    the computer's generator, through the machine: " } else { "    the chip's own generator: " });
     if good {
         puts("2048 bytes\n");
@@ -319,13 +348,23 @@ fn look() {
 fn verdict() {
     puts("    the start before this one: ");
     puts(unsafe { core::ptr::read_volatile(core::ptr::addr_of!(LAST)) });
-    puts(if !unsafe { core::ptr::read_volatile(core::ptr::addr_of!(SOUND)) } {
-        "  => FAIL (ChaCha20 does not give the standard's own example: no key made here is safe)\n"
-    } else if STRONG.load(Ordering::Acquire) {
+    puts(if !sound() {
+        "  => FAIL (ChaCha20 does not give the standard's own example: programs get none, and the app is not started)\n"
+    } else if strong() {
         "  => PASS\n"
     } else {
-        "  => WARN (time and the last start alone decide them: make no key here that has to last)\n"
+        "  => WARN (time alone decides them: programs get none, and the app waits)\n"
     });
+}
+
+/// What says that `b`, a name and 32 bytes, was made for this disk.
+fn made_for(b: &[u8], c: &Card) -> [u8; 32] {
+    let mut h = Sha256::new();
+    h.update(b);
+    for w in c.cid {
+        h.update(&w.to_le_bytes());
+    }
+    h.finish()
 }
 
 /// 32 bytes the last start left, into the pool; 32 new ones in their place.
@@ -334,42 +373,105 @@ fn from_last(c: &Card, lba: u64) -> &'static str {
     if sd::read_block(c, lba, &mut s).is_err() {
         return "nothing (the disk could not be read)\n";
     }
-    let mut b = [0u8; 40];
-    for i in 0..10 {
+    let mut b = [0u8; 72];
+    for i in 0..18 {
         b[4 * i..4 * i + 4].copy_from_slice(&s[i].to_le_bytes());
     }
-    let had = &b[..8] == MAGIC;
-    if had {
+    let had = MAGIC.iter().position(|m| &b[..8] == *m);
+    let ours = b[40..] == made_for(&b[..40], c);
+    if had.is_some() {
         add(b'l', &b[8..40]);
     }
     for w in c.cid {
         add(b'd', &w.to_le_bytes());
     }
-    b[..8].copy_from_slice(MAGIC);
+    // they count once: when others stand in their place, and not before
+    let good = had == Some(1) && ours && sound();
+    let left = leave(c, lba, good || strong());
+    if good && left {
+        STRONG.store(true, Ordering::Release);
+    }
+    LEFT.store(strong(), Ordering::Relaxed);
+    match (left, had) {
+        (true, Some(1)) if ours => "32 bytes, a generator's among what they were made from; new ones left for the next\n",
+        (true, Some(1)) => "32 bytes, made for another disk; new ones left for the next\n",
+        (true, Some(_)) => "32 bytes, made without a generator; new ones left for the next\n",
+        (true, None) => "nothing yet; 32 bytes left for the next\n",
+        (false, _) => "the next could not be left any (the disk did not take them)\n",
+    }
+}
+
+/// 32 new bytes on the card for the next start, read back from there.
+fn leave(c: &Card, lba: u64, good: bool) -> bool {
+    let mut b = [0u8; 72];
+    b[..8].copy_from_slice(MAGIC[good as usize]);
     fill(&mut b[8..40]);
-    s = [0; 128];
-    for i in 0..10 {
+    let ours = made_for(&b[..40], c);
+    b[40..].copy_from_slice(&ours);
+    let mut s = [0u32; 128];
+    for i in 0..18 {
         s[i] = u32::from_le_bytes([b[4 * i], b[4 * i + 1], b[4 * i + 2], b[4 * i + 3]]);
     }
-    match (sd::write_block(c, lba, &s).is_ok(), had) {
-        (true, true) => "32 bytes, and new ones left for the next\n",
-        (true, false) => "nothing yet; 32 bytes left for the next\n",
-        (false, _) => "the next could not be left any (the disk refused the write)\n",
+    let mut back = [0u32; 128];
+    sd::write_block(c, lba, &s).is_ok() && sd::read_block(c, lba, &mut back).is_ok() && back == s
+}
+
+const SECOND: u64 = 1_000;
+const MINUTE: u64 = 60_000;
+static NEXT: AtomicU64 = AtomicU64::new(0);
+static TRIES: AtomicU32 = AtomicU32::new(0);
+/// The next start has been left bytes to rely on, or the disk would not take
+/// them.
+static LEFT: AtomicBool = AtomicBool::new(false);
+
+/// From the main loop. Once a minute more of the generator's goes in, and when
+/// interrupts came since. While there is nothing to rely on, the generator is
+/// asked again: every second for a minute, then every half minute. When it
+/// answers, that is said, and the next start gets bytes to rely on too.
+pub fn tick(now_ms: u64, disk: Option<(&Card, u64)>) {
+    if now_ms < NEXT.load(Ordering::Relaxed) {
+        return;
+    }
+    add(b'i', &WHEN.load(Ordering::Relaxed).to_le_bytes());
+    if !strong() {
+        let n = TRIES.fetch_add(1, Ordering::Relaxed);
+        NEXT.store(now_ms + if n < 60 { SECOND } else { MINUTE / 2 }, Ordering::Relaxed);
+        let got = ask();
+        if !strong() {
+            return;
+        }
+        puts("random numbers\n");
+        say(got);
+        verdict();
+    } else {
+        let mut raw = [0u8; 64];
+        let n = own(&mut raw);
+        add(b'c', &raw[..n]);
+    }
+    NEXT.store(now_ms + MINUTE, Ordering::Relaxed);
+    if let (Some((c, region)), false) = (disk, LEFT.swap(true, Ordering::Relaxed)) {
+        leave(c, region + AT_SECTORS, true);
     }
 }
 
-/// From the main loop, once a minute: more of the chip's, and when interrupts
-/// came since.
-pub fn minute() {
-    let mut raw = [0u8; 64];
-    let n = own(&mut raw);
-    add(b'c', &raw[..n]);
-    add(b'i', &WHEN.load(Ordering::Relaxed).to_le_bytes());
+/// Is this machine's generator asked at all in this start?
+pub fn asks() -> bool {
+    board::VM || ASK.load(Ordering::Relaxed)
 }
 
-/// The chip's (the machine's) own generator is among what went in: for
-/// whoever wants to say so.
-#[allow(dead_code)]
+/// Is there something to rely on: may a key be made from what `fill` gives?
 pub fn strong() -> bool {
     STRONG.load(Ordering::Acquire)
+}
+
+/// A program asked while there was not, and got none: said, once a minute at
+/// the most.
+pub fn refused() {
+    static SAID: AtomicU64 = AtomicU64::new(0);
+    let now = time::uptime_ms_raw() + 1;
+    let was = SAID.load(Ordering::Relaxed);
+    if was == 0 || now >= was + MINUTE {
+        SAID.store(now, Ordering::Relaxed);
+        puts("random numbers: a program asked for some, and there are none to rely on (`random` says why)\n");
+    }
 }

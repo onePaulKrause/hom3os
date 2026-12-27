@@ -12,7 +12,8 @@ them.
 | `src/board.rs`, `src/boards/` | What is wired to the chip, one file per board. The rest of the kernel asks here |
 | `boards/` | One folder per board: `board.toml` says what works on it, for [BOARDS.md](../BOARDS.md) |
 | `boot/` | Builds U-Boot and the board's device tree. `pins.txt` names every source by its hash |
-| `card/` | Makes the card image from the files the two builds leave |
+| `app/` | Builds the HOM3 app for HOM3OS, with its Python and HOM3's engine, into one file: the program store |
+| `card/` | Makes the card image from the files the builds leave |
 | `vm/` | Makes the download for a virtual machine: HOM3OS in a window on a PC or a Mac, no board needed |
 | `docs/OS-ABI.md` | What HOM3OS offers programs beside ordinary files: screen, touch, 2D block, sound. The engine carries the same page |
 | `assets/` | The HOM3 mark as the kernel draws it. A trademark of HOM3 Technologies LLC |
@@ -25,16 +26,16 @@ published later.
 
 ## Build it
 
-This makes a card for the Orange Pi 5 Plus that starts to HOM3OS's own screens and terminal. The HOM3
-app on top of it needs Python, its libraries and the engine. That build follows here; until then, the
-[official image](https://hom3.org/os.html#images) has them.
+This makes a card for the Orange Pi 5 Plus that starts to HOM3OS's own screens and terminal.
+[With the HOM3 app](#with-the-hom3-app) puts the app on it too. The
+[official images](https://hom3.org/os.html#images) come both ways.
 
-You need Ubuntu 24.04, 3 GB of disk space and an internet connection.
+You need Ubuntu 24.04 and an internet connection. HOM3OS takes 3 GB of disk space, the app 2 GB more.
 
 1. Install what the builds use:
 
        sudo apt update
-       sudo apt install -y git make gcc bison flex bc swig python3-dev python3-setuptools python3-pyelftools libssl-dev libgnutls28-dev uuid-dev gcc-aarch64-linux-gnu rustup
+       sudo apt install -y git curl make gcc perl bison flex bc swig python3-dev python3-pip python3-setuptools python3-pyelftools libssl-dev libgnutls28-dev uuid-dev gcc-aarch64-linux-gnu rustup
 
 2. Get the source and build the kernel. The first time, `rustup` fetches the compiler that
    `rust-toolchain.toml` names:
@@ -58,6 +59,36 @@ You need Ubuntu 24.04, 3 GB of disk space and an internet connection.
 `bash build.sh ok3588c` builds the kernel for the Forlinx OK3588-C. The build of a card for that board
 isn't here yet.
 
+## With the HOM3 app
+
+    bash app/build.sh
+
+One command makes the program store, `app/out/store.bin`: the app, the Python it runs on, the Python packages
+it uses, and HOM3's engine, which draws it. If a tool is missing, it says so and gives you the line that
+installs it. It takes about ten minutes, longer on an old computer, and says when it's done. You can stop it and start
+it again: what was finished stays.
+
+Then make the card, or the window, with it:
+
+    bash card/make.sh my-card.img hom3os.bin app/out/store.bin
+    bash vm/make.sh my-hom3os.zip app/out/store.bin
+
+- **Where it all comes from.** The app is the one at
+  [hom3-desktop](https://github.com/onePaulKrause/hom3-desktop), at the commit
+  [app/pins.txt](app/pins.txt) names. Python and its libraries come from their makers and are compiled on your
+  computer. [app/packages.txt](app/packages.txt) lists the Python packages. They come from PyPI, but for `crcmod`, which
+  the app's repository has. Each file is held to its SHA-256 or its commit, and the build stops when one differs.
+- **What's in it, and under what terms.** `app/out/THIRD_PARTY_NOTICES.md` lists every part with its version, its
+  license and the license's text. The build stops when it finds a part under the GPL or the LGPL, with one
+  exception that the list explains: GCC's runtime libraries, which some Python packages bring. The app has its own
+  license, and the list has that too.
+- **What isn't in it.** The app's voice, which runs on PCs only, and a picture behind the app.
+- **What it changes on your computer.** Nothing outside `app/`, but for Rust: it adds the library for musl to it.
+  To start over, delete `app/work/`.
+
+`bash app/musl.sh` makes the C library and its compiler alone, in `~/musl-aarch64`, where the build of
+[the engine](../engine/) for a board looks for them.
+
 ## Without a board
 
 HOM3OS also runs in a virtual machine: the `virt` machine for 64-bit ARM of QEMU, version 6.2 or newer. With step 1
@@ -67,16 +98,16 @@ and 2 from above done:
     bash vm/make.sh hom3os-vm.zip
 
 Unpack the zip, on this computer or another one. Its `README.txt` says how to start it on Windows, on a Mac and on
-Linux. `src/virt.rs` says what stands in for a board's parts. The one with the HOM3 app in it is among the
-[official images](https://hom3.org/os.html#images).
+Linux. `src/virt.rs` says what stands in for a board's parts. This one is HOM3OS alone. For one with the HOM3 app in
+it, build the app first and name its store as well: `bash vm/make.sh my-hom3os.zip app/out/store.bin`.
 
 There's no network, sound, USB, touch or HOM3 Linux in it, and its speed says nothing about a board's.
 
 ## Files you have to fetch yourself
 
-None. `boot/build.sh` fetches U-Boot from its own repository, and two start-up files from Rockchip's
-repository [rkbin](https://github.com/rockchip-linux/rkbin): the memory start-up and BL31. Every
-RK3588 board needs those two, they're closed, and their terms are Rockchip's.
+None. `app/build.sh` fetches what the app needs. `boot/build.sh` fetches U-Boot from its own repository, and
+two start-up files from Rockchip's repository [rkbin](https://github.com/rockchip-linux/rkbin): the memory
+start-up and BL31. Every RK3588 board needs those two, they're closed, and their terms are Rockchip's.
 [boot/pins.txt](boot/pins.txt) has the commit of each source and the SHA-256 of each file. The build
 stops when one differs.
 
@@ -93,8 +124,9 @@ You need a microSD card of 4 GB or more, a monitor on HDMI, a USB mouse and a US
    in. Connect the monitor, the mouse and the keyboard. Nothing has to be on the serial pins. Switch the
    board on.
 3. After about five seconds the HOM3 mark is on the monitor, and then "Welcome to HOM3" asks for a
-   new PIN. After it you have HOM3OS's own screens. TERM is its terminal: type `help`. The HOM3 tab
-   waits for the app, which this card doesn't have.
+   new PIN. Some monitors take longer to show a picture, and then that's the first thing you see. After
+   the PIN you're in TERM, HOM3OS's terminal: type `help`. The other tabs are HOM3OS's own screens. HOM3
+   and MESH would show the app, which this card doesn't have. On a card with the app, the app comes next.
 
 If it stops on the way, put the card in a PC. The first partition has the start menu,
 `extlinux/extlinux.conf`. Put `onecore` behind `default` there, in place of `hom3os`: HOM3OS then starts
@@ -116,7 +148,7 @@ it, and reads nothing: it starts HOM3OS at once. Whoever is on this line has ful
 
 | Type | To see or do |
 |---|---|
-| `help` | Every command |
+| `help` | The commands. `help board` lists those for the board's own parts |
 | `mmu` | The memory the device tree names |
 | `ps` | The threads, and which core each runs on |
 | `sd` | The card: its size and its clock |

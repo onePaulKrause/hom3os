@@ -8,7 +8,8 @@ program started. A key made with them is no secret.
 
 They now come from the chip's own generator and from other sources
 ([os/src/random.rs](os/src/random.rs)). Type `random` in HOM3OS's terminal, and it says which. `=> PASS`
-means that you can rely on them. That's what our Orange Pi 5 Plus says.
+means that you can rely on them. That's what our Orange Pi 5 Plus says. On a machine where it says `WARN`,
+programs get an error in place of random numbers, and the app doesn't start, so no key is made from weak ones.
 
 If you built HOM3OS from one of those versions:
 

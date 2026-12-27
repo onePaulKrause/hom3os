@@ -76,8 +76,8 @@ carry malware, whatever it's called.
 3. **An RK3588S board**, such as the Orange Pi 5 or the Radxa ROCK 5C. The same processor cores with
    fewer ports. The first one shows the way for all the others.
 4. **No board at all.** HOM3OS runs in a window on a PC: [os/README.md](os/README.md#without-a-board). We've
-   only started it on Linux so far. Get it going on Windows or on a Mac and tell us how it went:
-   contact@hom3.org.
+   started it on Linux and on Windows, and not yet on a Mac. Have one? Get it going there and tell us how it
+   went: contact@hom3.org.
 5. **Another chip**, such as the RK3576 or the Raspberry Pi 5's BCM2712. A big job: every driver for
    the chip is new. Open an issue first and we'll tell you what carries over.
 

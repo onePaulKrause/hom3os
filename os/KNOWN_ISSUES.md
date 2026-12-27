@@ -37,6 +37,9 @@ machine has a part of its own at the end.
 - **The clock can start on a wrong date.** No network sets it. In the TERM tab, type
   `date set 2026-12-25 18:30:00` with your own date and time in UTC. The board keeps it as long as it has
   power, or a battery for its clock.
+- **The app waits when there are no random numbers for its keys.** HOM3OS gets them from the board's chip. If
+  the chip gives none, the app doesn't start, and the HOM3 tab says why. HOM3OS keeps asking. If it stays like
+  that after the power was off and on, tell us: contact@hom3.org.
 - **Nothing is drawn by the graphics chip.** The processor does all of it, so long pages can scroll unevenly.
 - **Not there yet:** NVMe drives, eMMC, Wi-Fi, Bluetooth, mesh radio. HOM3OS writes to the microSD card alone.
   It leaves an NVMe drive or an eMMC module in the board as it is.
@@ -56,7 +59,7 @@ and the start doesn't count there. This does:
 
 - **It's slower than a board on most computers.** QEMU plays the ARM chip as well, unless your computer has one
   that it can use. Judge HOM3OS's speed on a board.
-- **It's new.** We've started it on Linux, with QEMU 6.2 and 11.2. If it doesn't start on your computer, tell us:
+- **It's new.** We've started it on Linux, with QEMU 6.2, 8.2 and 11.2. If it doesn't start on your computer, tell us:
   contact@hom3.org.
 - **There's no network, no sound, no USB stick and no HOM3 Linux** in the virtual machine.
 - **The window is 1280 x 720.** For another size, change `hom3os.screen=1280x720` in the start file, up to
