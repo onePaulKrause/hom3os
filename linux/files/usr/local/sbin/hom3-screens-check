@@ -70,7 +70,10 @@ if [ "$HO" = kept ]; then
   exit 0
 fi
 M=$(mktemp -d)
-if ${HOM3_MOUNT:-mount} "${HOM3_BOOT_DEV:-/dev/disk/by-partlabel/boot}" "$M"; then
+# the first partition of the card: HOM3BOOT, or boot on a card set up earlier
+BP=/dev/disk/by-partlabel/HOM3BOOT
+[ -e "$BP" ] || BP=/dev/disk/by-partlabel/boot
+if ${HOM3_MOUNT:-mount} "${HOM3_BOOT_DEV:-$BP}" "$M"; then
   if [ -f "$M/hom3li/hom3li-monitor.dtb" ]; then
     S=$(date +%m%d-%H%M)
     P="$M/hom3li/hom3li.dtb.prev-$S-panel"

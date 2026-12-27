@@ -13,7 +13,7 @@ step. Your name goes in this table with the board.
 |  | Orange Pi 5 Plus | Forlinx OK3588-C |
 |---|---|---|
 | Status | Tested | Tested |
-| Official image, from hom3.org | alpha 1 | No |
+| Official image, from hom3.org | Next | No |
 | Chip | RK3588 | RK3588 |
 | Memory tested | 16 GB | 8 GB |
 | Kept by | HOM3 | HOM3 |

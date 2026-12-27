@@ -10,15 +10,66 @@ It runs in two ways:
   cores, its own part of the card, a screen, keyboard, mouse and touch, and any USB device you hand over.
 - **On the whole machine.** HOM3OS starts it and ends. Switch the board off and on, and HOM3OS is back.
 
-**It isn't on alpha 1's image yet,** and the build of a card that has it isn't here yet either. HOM3's own cards
-were made from an Armbian that had been set up by hand. The build will start from Armbian's own image.
+One command [puts both on one card](#beside-hom3os-on-one-card). Or
+[turn an Armbian that you have into HOM3 Linux](#put-it-into-an-armbian), without HOM3OS.
+
+## Beside HOM3OS, on one card
+
+This takes a card image with HOM3OS on it, fetches Armbian's own image, and makes one card image with both. All of it
+happens on your computer. HOM3 gives out no image with Linux on it.
+
+| You need | |
+|---|---|
+| The board | An Orange Pi 5 Plus with an HDMI monitor, a mouse and a keyboard |
+| A computer | Ubuntu 24.04, or WSL 2 with it on Windows, and 20 GB of free disk |
+| HOM3OS | The card image that [os/README.md](../os/README.md#build-it) makes, or an official one from [hom3.org](https://hom3.org/os.html#images) |
+| A card | A microSD card of 16 GB or more. Everything on it will be gone |
+| Time | Half an hour to three hours, by the computer. Most of it compiles the window's kernel, and only the first time |
+
+With HOM3OS built in `~/hom3os/os` as its page says:
+
+    sudo apt update
+    sudo apt install -y git make flex bison bc libssl-dev libelf-dev gcc-aarch64-linux-gnu device-tree-compiler curl xz-utils python3 openssl
+    cd ~/hom3os/linux
+    bash card/make.sh ../os/hom3os-card.img ../hom3os-linux.img.xz
+
+It asks for a name and a password, which are yours in HOM3 Linux, and for your password on this computer. Then it goes
+on by itself. At the end it says `== done:` and what kind of card to take. Write the file to the card with balenaEtcher
+or Raspberry Pi Imager. Both take it as it is.
+
+The new image has your account in it, and Armbian's and Ubuntu's programs. It's for your own cards. Whoever wants one too
+makes it the same way.
+
+HOM3OS starts from the card as always. Its BOOT tab now has HOM3 Linux:
+
+- **HOM3 Linux in a window** starts it beside HOM3OS. You see HOM3's mark until its login is there. Dragging down from
+  the top edge brings you back.
+- **Mobile (GNOME)**, clicked twice, gives it the whole machine.
+
+You log in with the name and the password you gave. The first start takes longer than later ones.
+
+**What's in it.** Armbian 26.8.2 for the Orange Pi 5 Plus: Ubuntu 26.04 with the GNOME desktop and the kernel
+6.1.115-vendor-rk35xx, the one HOM3 Linux runs on HOM3's own boards. `card/make.sh` fetches it from Armbian's archive
+and compares its SHA-256. It changes nothing in the image you give it, and nothing on your computer outside this
+folder.
+
+<!-- tested:start -->
+**It's new.** Nobody has started a card made this way on a board yet. If you do,
+[tell us how it went](https://github.com/onePaulKrause/hom3os/issues/new/choose).
+<!-- tested:end -->
+
+`LINUX_GIB=26` in front of the last command gives HOM3 Linux more room, for a card of 32 GB. `WINDOW=no` leaves out the
+window's kernel and saves the longest step. HOM3 Linux then starts on the whole machine alone. The name of another
+Armbian image as a third argument takes that one: 26.11.3, with the kernel 6.1.172, is the other one the scripts know.
+Nobody has tried that one yet.
 
 ## What is in here
 
 | Where | What it holds |
 |---|---|
+| `card/` | Puts HOM3 Linux beside HOM3OS on one card: `make.sh` is the command, the others are its parts |
 | `files/` | The files HOM3 Linux has beside Armbian's, each at its place. One is the HOM3 mark, a trademark of HOM3 Technologies LLC |
-| `install.sh` | Puts them into a running Armbian and switches their services on |
+| `install.sh` | Puts them into an Armbian and switches their services on |
 | `boot/trees.sh` | Makes the two device trees HOM3OS starts HOM3 Linux with on the Orange Pi 5 Plus |
 | `kernel/` | Builds the kernel for the window: Armbian's, with the window's drivers built in |
 | `boards/forlinx-ok3588-c/` | HOM3's device tree for that board, for HOM3OS and for HOM3 Linux |
@@ -40,7 +91,8 @@ What the files do:
 
 ## Put it into an Armbian
 
-On an Orange Pi 5 Plus that runs Armbian's Ubuntu with the vendor kernel:
+This is HOM3 Linux by itself, on a card of its own. On an Orange Pi 5 Plus that runs Armbian's Ubuntu with the vendor
+kernel:
 
     sudo apt install -y git
     git clone https://github.com/onePaulKrause/hom3os
@@ -52,12 +104,12 @@ It downloads nothing and deletes nothing. A file it replaces stays beside the ne
 `NAME.prev-MMDD-HHMM`. The login stays the one you gave Armbian. Armbian starts an SSH server, and this leaves
 it on. To switch it off: `sudo systemctl disable --now ssh`.
 
-Every file in `files/` runs on HOM3's own boards. `install.sh` is new: it was tried on a copy of a file system,
-not on a board yet.
+Every file in `files/` runs on HOM3's own boards. `install.sh` was tried on a copy of a file system, not on a
+running board yet.
 
 ## What HOM3OS starts it from
 
-HOM3OS looks for these on the card's first partition, HOM3BOOT:
+HOM3OS looks for these on the card's first partition, HOM3BOOT. `card/make.sh` puts them there:
 
 | File | What it is |
 |---|---|
@@ -68,16 +120,20 @@ HOM3OS looks for these on the card's first partition, HOM3BOOT:
 | `/hom3li/vmimage` | The kernel for the window. Without it the window starts Armbian's own, and its screen stays blank |
 | `/hom3li/kde` | An empty file that says KDE Plasma is installed. HOM3OS then offers it |
 
-Then HOM3OS's BOOT tab offers HOM3 Linux, and so do `linux` and `vm` at its prompt. From the window you come back
-by dragging down from the top edge, with a finger or the mouse.
+The card's start menu, `extlinux/extlinux.conf`, gets two entries more. HOM3OS needs neither. They are for whoever puts one
+of them behind `default` on a PC: `hom3li` is HOM3 Linux on the whole machine, by way of HOM3OS, and `hom3ld` is HOM3
+Linux alone.
 
-HOM3OS starts its own copy of the kernel. So before HOM3 Linux goes online, hold the packages that belong to it,
-or an update takes away the modules that copy loads. `hom3-wifi` does it by itself. By hand:
+On a card you lay out yourself, give HOM3BOOT clusters of 4 KiB at most. With larger ones the window doesn't start, and
+HOM3OS says `file larger than the space for it`.
+
+HOM3OS starts its own copy of the kernel. So the packages that belong to it have to be held, or an update takes away
+the modules that copy loads. `card/make.sh` holds them from the start, and so does `hom3-wifi`. By hand:
 `sudo hom3-wifi hold`.
 
 ## The kernel for the window
 
-On Ubuntu 24.04:
+`card/make.sh` builds it when it needs it. By itself, on Ubuntu 24.04:
 
     sudo apt install -y git make flex bison bc libssl-dev libelf-dev gcc-aarch64-linux-gnu
     bash kernel/build.sh CONFIG VERSION

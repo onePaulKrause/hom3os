@@ -4,16 +4,16 @@
 #
 #   bash boards/forlinx-ok3588-c/build.sh
 #
-# The chip's part comes from HOM3 Linux's kernel source, which ../../kernel/build.sh
-# fetches (run that first). The result is boards/forlinx-ok3588-c/out/hom3.dtb:
+# The chip's part comes from the source of HOM3 Linux's kernel, 6.1.115, which
+# ../../kernel/build.sh fetches (run that first). The result is boards/forlinx-ok3588-c/out/hom3.dtb:
 # /ok3588c/hom3.dtb on the card's boot partition.
 set -euo pipefail
 cd "$(dirname "$0")"
 die() { echo "== STOP: $*"; exit 1; }
-LR="$PWD/../../kernel/work/linux-rockchip"
+LR="$PWD/../../kernel/work/linux-6.1.115"
 D="$LR/arch/arm64/boot/dts/rockchip"
 for t in cpp dtc python3; do command -v "$t" > /dev/null 2>&1 || die "no $t: sudo apt install -y cpp device-tree-compiler python3"; done
-[ -f "$D/rk3588.dtsi" ] && [ -f "$D/rk3588-linux.dtsi" ] || die "no kernel source in kernel/work/linux-rockchip: kernel/build.sh fetches it"
+[ -f "$D/rk3588.dtsi" ] && [ -f "$D/rk3588-linux.dtsi" ] || die "no kernel source in kernel/work/linux-6.1.115: kernel/build.sh fetches it, when you build for a version that starts with 6.1.115"
 mkdir -p out
 cpp -nostdinc -undef -D__DTS__ -x assembler-with-cpp -I "$LR/include" -I "$D" -I "$LR/arch/arm64/boot/dts" -o out/hom3.dts rk3588-hom3-ok3588c.dts
 dtc -@ -q -I dts -O dtb -b 0 -o out/hom3.dtb.partial out/hom3.dts

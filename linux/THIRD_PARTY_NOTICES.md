@@ -14,16 +14,20 @@ There are no patches to Linux in this folder, and no program of Armbian's or Ubu
 
 | Part | What it does | Version | License | From |
 |---|---|---|---|---|
-| Armbian's Linux kernel for Rockchip chips | `kernel/build.sh` builds the window's kernel from it, and the device tree above takes the chip's part from it | Commit `372ce582b94a3360a29727c3c49c88bb7509da22`, branch `rk-6.1-rkr5.1` | GPL-2.0 | <https://github.com/armbian/linux-rockchip> |
+| Armbian's Linux kernel for Rockchip chips | `kernel/build.sh` builds the window's kernel from it, and the device tree above takes the chip's part from it | Commit `372ce582b94a3360a29727c3c49c88bb7509da22`, branch `rk-6.1-rkr5.1`, for the kernel 6.1.115. Commit `02b126b94d8b88408b9230b32f4921b10ac421b3`, branch `rk-6.1-rkr7.2`, for 6.1.172 | GPL-2.0 | <https://github.com/armbian/linux-rockchip> |
+| Armbian's image for the Orange Pi 5 Plus | `card/make.sh` puts its file system on the card. HOM3 Linux is made from it | 26.8.2, `Armbian_26.8.2_Orangepi5-plus_resolute_vendor_6.1.115_gnome_desktop.img.xz` | Many: each of its packages has its own | <https://archive.armbian.com/orangepi5-plus/archive/> |
+
+Both come to your computer from those addresses. HOM3 passes neither on.
 
 If you give somebody the kernel you built, you owe them its source: that commit, `kernel/window.config` and the
-configuration you started from.
+configuration you started from. A card or a card image with HOM3 Linux on it has that kernel, Armbian's own and all of
+Ubuntu's and Armbian's packages. Whoever you give one to has a right to the source of those that are under the GPL.
 
 ## What HOM3 Linux itself is made of
 
 [Armbian](https://www.armbian.com) and, under it, [Ubuntu](https://ubuntu.com). Their packages keep their own
 licenses, which stand in `/usr/share/doc` on the system. Armbian and Ubuntu are names of their owners, who have
-no part in HOM3 Linux. No image with HOM3 Linux on it has been published yet.
+no part in HOM3 Linux. HOM3 has published no image with HOM3 Linux on it.
 
 ## License texts
 

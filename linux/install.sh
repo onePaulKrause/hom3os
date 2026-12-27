@@ -11,7 +11,7 @@
 # and the same stays untouched, so it can be run again at any time.
 set -u
 cd "$(dirname "$0")" || exit 1
-R=${HOM3_ROOT:-}                    # another root to write into, with nothing switched on there
+R=${HOM3_ROOT:-}                    # another root to write into: card/make.sh gives Armbian's, mounted on a PC
 STAMP=$(date +%m%d-%H%M)
 die() { echo "== STOP: $*"; exit 1; }
 [ -n "$R" ] || [ "$(id -u)" = 0 ] || die "run it with sudo"
@@ -128,26 +128,23 @@ else
 fi
 
 # ---- the services
-if [ -n "$R" ]; then
-    echo "== done: the files are under $R; switch the services on from inside it (README.md names them)"
-    exit 0
-fi
-systemctl daemon-reload || die "systemd did not answer: the files are in place, the services are not on"
+sc() { systemctl ${R:+--root="$R"} "$@"; }
+if [ -z "$R" ]; then systemctl daemon-reload || die "systemd did not answer: the files are in place, the services are not on"; fi
 UNITS="hom3-desktop.service hom3-clock.service hom3-usb.service"
 [ "$BOARD" = opi5plus ] && UNITS="$UNITS hom3-panel-backlight.service hom3-screens-check.timer"
 for u in $UNITS; do
-    if systemctl enable "$u" > /dev/null 2>&1; then echo "service: $u, from the next start"; else echo "service: $u could NOT be switched on"; fi
+    if sc enable "$u" > /dev/null 2>&1; then echo "service: $u, from the next start"; else echo "service: $u could NOT be switched on"; fi
 done
 # Armbian asks for a login on the FIQ debugger's console at every start. Where
 # that console doesn't exist, the start waited 90 seconds for it. Now the login
 # comes when the console does (60-hom3-fiq-console.rules).
-if [ "$(systemctl is-enabled serial-getty@ttyFIQ0.service 2> /dev/null)" = enabled ]; then
-    systemctl disable serial-getty@ttyFIQ0.service > /dev/null 2>&1 && echo "service: the FIQ console's login starts when that console is there"
+if [ "$(sc is-enabled serial-getty@ttyFIQ0.service 2> /dev/null)" = enabled ]; then
+    sc disable serial-getty@ttyFIQ0.service > /dev/null 2>&1 && echo "service: the FIQ console's login starts when that console is there"
 fi
 # Services that hold the start back, or have nothing to do on this board. One
 # comes back with: sudo systemctl unmask NAME
 for u in NetworkManager-wait-online.service fwupd.service fwupd-refresh.service fwupd-refresh.timer ModemManager.service apport.service; do
-    [ "$(systemctl is-enabled "$u" 2> /dev/null)" = masked ] && continue
-    systemctl mask "$u" > /dev/null 2>&1 && echo "service: $u switched off (sudo systemctl unmask $u brings it back)"
+    [ "$(sc is-enabled "$u" 2> /dev/null)" = masked ] && continue
+    sc mask "$u" > /dev/null 2>&1 && echo "service: $u switched off (sudo systemctl unmask $u brings it back)"
 done
-echo "== done: restart to see it: sudo reboot"
+if [ -n "$R" ]; then echo "HOM3's files and services are in place"; else echo "== done: restart to see it: sudo reboot"; fi

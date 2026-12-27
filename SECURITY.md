@@ -45,8 +45,8 @@ us at contact@hom3.org, and report it to GitHub.
   the rest, and we make no promise yet that the wall holds against an attack.
 - **HOM3 Linux on the whole machine is on its own.** HOM3OS isn't running then, so it can't keep
   anything apart.
-- **HOM3 Linux isn't on the alpha 1 image.** If you set it up yourself, its login is the one you give Armbian.
-  Armbian also starts an SSH server: `sudo systemctl disable --now ssh` switches it off.
+- **HOM3 Linux can be reached over a network.** It isn't on the alpha 1 image. If you put it on a card yourself, its
+  login is the one you choose, and Armbian's SSH server is on: `sudo systemctl disable --now ssh` switches it off.
 - **The web window is for reading, not for signing in.** In alpha 1 it opens nothing, because HOM3OS has no
   network yet. Its encryption is our own, and nobody outside HOM3 has reviewed it. It also doesn't check
   whether a site's certificate has been revoked.
