@@ -196,6 +196,9 @@ static mut MX: i32 = 400;
 static mut MY: i32 = 640;
 static mut MBTN: bool = false;
 static mut UI_DOWN: bool = false;
+// a press on HOM3OS's own screens they have not looked at yet: a click can be
+// over before they do (a tap on a touchpad, a computer busy with other things)
+static mut UI_PRESS: bool = false;
 static mut SCREEN_DOWN: bool = false;
 /// The guest's screen has a left-button press of the guest's (one that
 /// started below the band): dragged into the band it stays the guest's.
@@ -521,9 +524,7 @@ fn bulk_locked(dev: &Dev, ed_slot: usize, data: &mut [u8], out: bool) -> Result<
     }
     let bbuf = buf_at(BUF_BULK);
     if out {
-        for (i, b) in data.iter().enumerate() {
-            w8(bbuf + i, *b);
-        }
+        crate::mmio::to_dma(bbuf, data);
     }
     let ed = ed_at(ed_slot);
     let ntd = (len + TD_BULK_CHUNK - 1) / TD_BULK_CHUNK;
@@ -580,9 +581,8 @@ fn bulk_locked(dev: &Dev, ed_slot: usize, data: &mut [u8], out: bool) -> Result<
         }
     }
     if !out {
-        for i in 0..moved {
-            data[i] = r8(bbuf + i);
-        }
+        barrier();
+        crate::mmio::from_dma(bbuf, &mut data[..moved]);
     }
     Ok(moved)
 }
@@ -2333,6 +2333,9 @@ fn push_ui_key(b: u8) {
 
 /// A USB keyboard is plugged in (the touch keyboard steps aside).
 pub fn keyboard_present() -> bool {
+    if crate::board::VM {
+        return true; // the one in front of the computer
+    }
     let devs = unsafe { &*core::ptr::addr_of!(DEVS) };
     devs.iter().any(|d| d.live && !d.dead && d.kind == KIND_KEYBOARD)
 }
@@ -2350,10 +2353,10 @@ pub fn presence_text(out: &mut [u8; 160]) -> usize {
             }
         }
     };
-    if devs.iter().any(|d| d.live && d.kind == KIND_KEYBOARD) {
+    if crate::board::VM || devs.iter().any(|d| d.live && d.kind == KIND_KEYBOARD) {
         put(b"keyboard\n");
     }
-    if devs.iter().any(|d| d.live && d.kind == KIND_MOUSE) {
+    if crate::board::VM || devs.iter().any(|d| d.live && d.kind == KIND_MOUSE) {
         put(b"mouse\n");
     }
     if let Some(d) = devs.iter().find(|d| d.live && d.kind == KIND_SERIAL) {
@@ -2405,6 +2408,25 @@ fn key_event(usage: u8, down: bool, shift: bool) {
         if !screen::program_input() {
             push_ui_key(*b);
         }
+    }
+}
+
+/// A key by Linux's number for it, down or up: a virtual machine's keyboard
+/// (virtio.rs). A key held down comes again and again there; once is enough.
+pub fn key(code: u16, down: bool) {
+    static mut HELD: [u32; 8] = [0; 8];
+    let held = |c: u16| unsafe { core::ptr::read_volatile(core::ptr::addr_of!(HELD[(c / 32) as usize & 7])) } >> (c % 32) & 1 != 0;
+    if held(code) == down {
+        return;
+    }
+    unsafe {
+        let p = core::ptr::addr_of_mut!(HELD[(code / 32) as usize & 7]);
+        core::ptr::write_volatile(p, core::ptr::read_volatile(p) ^ 1 << (code % 32));
+    }
+    let shift = held(42) || held(54);
+    match (0x04..=0x63u8).find(|&u| usage_to_key(u) == code) {
+        Some(u) => key_event(u, down, shift),
+        None => screen::key_report(code, down), // a modifier, or a key that types nothing
     }
 }
 
@@ -2475,9 +2497,17 @@ fn mouse_report(d: &Dev, rep: &[u8]) {
     }
     let btn_bits = if d.btn.1 != 0 { bits_at(rep, d.btn.0, d.btn.1) } else { rep[0] as u32 };
     let (dx, dy) = pace(signed(bits_at(rep, d.x.0, d.x.1), d.x.1), signed(bits_at(rep, d.y.0, d.y.1), d.y.1));
+    let wheel = if d.wheel.1 != 0 { signed(bits_at(rep, d.wheel.0, d.wheel.1), d.wheel.1) } else { 0 };
+    let (x, y) = unsafe { (core::ptr::read_volatile(core::ptr::addr_of!(MX)), core::ptr::read_volatile(core::ptr::addr_of!(MY))) };
+    pointer_at((x + dx).clamp(0, 799), (y + dy).clamp(0, 1279), btn_bits, wheel);
+}
+
+/// The pointer at a place of the canvas, its buttons and the wheel's steps:
+/// what a mouse report comes to, and what a virtual machine's mouse says in so
+/// many words (virtio.rs).
+pub fn pointer_at(x: i32, y: i32, btn_bits: u32, wheel: i32) {
     unsafe {
-        let x = (core::ptr::read_volatile(core::ptr::addr_of!(MX)) + dx).clamp(0, 799);
-        let y = (core::ptr::read_volatile(core::ptr::addr_of!(MY)) + dy).clamp(0, 1279);
+        let moved = x != core::ptr::read_volatile(core::ptr::addr_of!(MX)) || y != core::ptr::read_volatile(core::ptr::addr_of!(MY));
         core::ptr::write_volatile(core::ptr::addr_of_mut!(MX), x);
         core::ptr::write_volatile(core::ptr::addr_of_mut!(MY), y);
         if crate::hdmiout::main_showing() {
@@ -2486,7 +2516,8 @@ fn mouse_report(d: &Dev, rep: &[u8]) {
             screen::cursor_move(x, y); // the arrow follows, on the panel and the monitor's mirror
         }
         let btn = btn_bits & 1 != 0;
-        if dx != 0 || dy != 0 || btn != core::ptr::read_volatile(core::ptr::addr_of!(MBTN)) {
+        let pressed = btn && !core::ptr::read_volatile(core::ptr::addr_of!(MBTN));
+        if moved || btn != core::ptr::read_volatile(core::ptr::addr_of!(MBTN)) {
             core::ptr::write_volatile(core::ptr::addr_of_mut!(MOVED), true); // input: the idle time starts again
         }
         core::ptr::write_volatile(core::ptr::addr_of_mut!(MBTN), btn);
@@ -2536,7 +2567,6 @@ fn mouse_report(d: &Dev, rep: &[u8]) {
         let held_back = band >= 0 || core::ptr::read_volatile(core::ptr::addr_of!(MOUSE_SWALLOW)) || screen::suspended() || crate::hdmiout::away();
         let prog_bits = if held_back { btn_bits & !1 } else { btn_bits };
         // /dev/input/event1 (pointer.rs): the position, three buttons, the wheel
-        let wheel = if d.wheel.1 != 0 { signed(bits_at(rep, d.wheel.0, d.wheel.1), d.wheel.1) } else { 0 };
         if screen::vm_shown() {
             // the guest's screen is up: its mouse, but for a press HOM3OS holds (the band's)
             let guest_bits = if band >= 0 || core::ptr::read_volatile(core::ptr::addr_of!(MOUSE_SWALLOW)) { btn_bits & !1 } else { btn_bits };
@@ -2560,6 +2590,11 @@ fn mouse_report(d: &Dev, rep: &[u8]) {
         } else {
             core::ptr::write_volatile(core::ptr::addr_of_mut!(SCREEN_DOWN), false);
         }
+        if screen::program_input() || screen::vm_shown() || core::ptr::read_volatile(core::ptr::addr_of!(MOUSE_SWALLOW)) {
+            core::ptr::write_volatile(core::ptr::addr_of_mut!(UI_PRESS), false); // not HOM3OS's screens'
+        } else if pressed {
+            core::ptr::write_volatile(core::ptr::addr_of_mut!(UI_PRESS), true);
+        }
         if !btn {
             // a swallowed press ends with its release, whichever screen is up
             core::ptr::write_volatile(core::ptr::addr_of_mut!(MOUSE_SWALLOW), false);
@@ -2568,8 +2603,10 @@ fn mouse_report(d: &Dev, rep: &[u8]) {
 }
 
 /// For HOM3OS's own screens: the mouse as a finger (Down while the button is
-/// held, one Up when released), or None when there is nothing to say. The
-/// rest of a press HOM3OS took on the program's screen says nothing.
+/// held, one Up when released), or None when there is nothing to say. A click
+/// that was over before this looked is told all the same, its Down now and its
+/// Up at the next look. The rest of a press HOM3OS took on the program's
+/// screen says nothing.
 pub fn pointer_event() -> Option<Ev> {
     unsafe {
         let btn = core::ptr::read_volatile(core::ptr::addr_of!(MBTN));
@@ -2581,7 +2618,13 @@ pub fn pointer_event() -> Option<Ev> {
             return None;
         }
         let was = core::ptr::read_volatile(core::ptr::addr_of!(UI_DOWN));
-        if btn {
+        let press = core::ptr::read_volatile(core::ptr::addr_of!(UI_PRESS));
+        if was && press {
+            // let go and pressed again since the last look: one after the other
+            core::ptr::write_volatile(core::ptr::addr_of_mut!(UI_DOWN), false);
+            Some(Ev::Up)
+        } else if btn || press {
+            core::ptr::write_volatile(core::ptr::addr_of_mut!(UI_PRESS), false);
             core::ptr::write_volatile(core::ptr::addr_of_mut!(UI_DOWN), true);
             Some(Ev::Down(Point { x: core::ptr::read_volatile(core::ptr::addr_of!(MX)) as u32, y: core::ptr::read_volatile(core::ptr::addr_of!(MY)) as u32, id: 0 }))
         } else if was {
@@ -2600,6 +2643,8 @@ pub fn swallow_press() {
         if core::ptr::read_volatile(core::ptr::addr_of!(MBTN)) {
             core::ptr::write_volatile(core::ptr::addr_of_mut!(MOUSE_SWALLOW), true);
         }
+        core::ptr::write_volatile(core::ptr::addr_of_mut!(UI_DOWN), false); // (a quick click is over already)
+        core::ptr::write_volatile(core::ptr::addr_of_mut!(UI_PRESS), false);
     }
 }
 

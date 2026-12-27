@@ -1,6 +1,7 @@
 # Known issues in alpha 1
 
-Worst first. All of this is about the Orange Pi 5 Plus, the one board alpha 1 has an image for.
+Worst first. All of this is about the Orange Pi 5 Plus, the one board alpha 1 has an image for. The virtual
+machine has a part of its own at the end.
 
 - **There's no network.** HOM3OS has no network driver yet, so the app reaches nothing beyond this device. It
   starts and works, but the web window opens nothing, and neither does anything else that needs the internet or
@@ -47,3 +48,18 @@ It opens nothing in this image, because there's no network. Once there is:
 - Don't sign in to anything important in it. Its encryption is our own, and nobody outside HOM3 has
   reviewed it. It also doesn't check whether a site's certificate has been revoked.
 - It shows pages and forms, and runs no scripts of outside sites. Many sites need theirs.
+
+## In a virtual machine
+
+You can also try HOM3OS in a window on your computer, in QEMU. What's above about sockets, sticks, panels, sound
+and the start doesn't count there. This does:
+
+- **It's slower than a board on most computers.** QEMU plays the ARM chip as well, unless your computer has one
+  that it can use. Judge HOM3OS's speed on a board.
+- **It's new.** We've started it on Linux, with QEMU 6.2 and 11.2. If it doesn't start on your computer, tell us:
+  contact@hom3.org.
+- **There's no network, no sound, no USB stick and no HOM3 Linux** in the virtual machine.
+- **The window is 1280 x 720.** For another size, change `hom3os.screen=1280x720` in the start file, up to
+  1920 x 1080.
+- **Closing the window is like pulling the plug.** SYS > Shut down saves first.
+- **Whoever has the disk file can read what's in it,** as with the card.

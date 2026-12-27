@@ -1,5 +1,5 @@
 name: Something breaks
-description: It runs on your board, but something is wrong
+description: It runs on your board, or in a window on your computer, but something is wrong
 body:
   - type: markdown
     attributes:
@@ -9,8 +9,8 @@ body:
   - type: input
     id: board
     attributes:
-      label: Board and memory
-      placeholder: Orange Pi 5 Plus, 16 GB
+      label: Board and memory, or computer and QEMU version
+      placeholder: Orange Pi 5 Plus, 16 GB. Or Windows 11, QEMU 11.2
     validations:
       required: true
   - type: input
@@ -34,5 +34,5 @@ body:
   - type: textarea
     id: log
     attributes:
-      label: Serial output, if you have it
+      label: Serial output, or hom3os-log.txt from the window's folder, if you have it
       render: text

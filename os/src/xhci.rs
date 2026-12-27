@@ -341,6 +341,9 @@ fn next_event() -> Option<[u32; 4]> {
     if d3 & 1 != x.evt_cycle {
         return None;
     }
+    // the rest of the event, and the data it speaks of, are read after its
+    // cycle bit and never before
+    barrier();
     let e = [r32(trb), r32(trb + 4), r32(trb + 8), d3];
     x.evt_deq += 1;
     if x.evt_deq == N_EVT {
@@ -1032,9 +1035,7 @@ pub fn bulk(ring: usize, stage: usize, data: &mut [u8], out: bool) -> Result<usi
         return Err("bad length");
     }
     if out {
-        for (i, b) in data.iter().enumerate() {
-            unsafe { core::ptr::write_volatile((stage + i) as *mut u8, *b) };
-        }
+        crate::mmio::to_dma(stage, data);
     }
     let trb = enqueue(ring, stage as u32, (stage as u64 >> 32) as u32, len as u32, (TRB_NORMAL << 10) | (1 << 2) | (1 << 5));
     doorbell(r.slot, r.dci as u32);
@@ -1046,9 +1047,7 @@ pub fn bulk(ring: usize, stage: usize, data: &mut [u8], out: bool) -> Result<usi
         c => return Err(cc_name(c)),
     };
     if !out {
-        for i in 0..moved {
-            data[i] = unsafe { core::ptr::read_volatile((stage + i) as *const u8) };
-        }
+        crate::mmio::from_dma(stage, &mut data[..moved]);
     }
     Ok(moved)
 }

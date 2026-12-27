@@ -12,6 +12,9 @@ use crate::time;
 
 #[inline(always)]
 pub fn rd(a: usize) -> u32 {
+    if crate::board::VM {
+        return crate::virt::load(a);
+    }
     unsafe { core::ptr::read_volatile(a as *const u32) }
 }
 
@@ -19,6 +22,9 @@ pub fn rd(a: usize) -> u32 {
 /// must not be put back).
 #[inline(always)]
 pub fn raw_wr(a: usize, v: u32) {
+    if crate::board::VM {
+        return crate::virt::store(a, v);
+    }
     unsafe { core::ptr::write_volatile(a as *mut u32, v) }
 }
 
@@ -26,6 +32,34 @@ pub fn raw_wr(a: usize, v: u32) {
 pub fn wr(a: usize, v: u32) {
     journal::note(a, false);
     raw_wr(a, v);
+}
+
+/// `out.len()` bytes from `a` in the device DMA window. The window is not
+/// cached, so every load is a trip to the memory: 16 bytes a trip, the last
+/// few one by one. (Byte by byte, a stick gave 5 MiB a second, and most of
+/// the time went here.)
+pub fn from_dma(a: usize, out: &mut [u8]) {
+    let whole = if a % 16 == 0 { out.len() / 16 * 16 } else { 0 };
+    for (k, c) in out[..whole].chunks_exact_mut(16).enumerate() {
+        let v = unsafe { core::ptr::read_volatile((a + 16 * k) as *const u128) };
+        c.copy_from_slice(&v.to_le_bytes());
+    }
+    for (k, b) in out.iter_mut().enumerate().skip(whole) {
+        *b = unsafe { core::ptr::read_volatile((a + k) as *const u8) };
+    }
+}
+
+/// `data` into the device DMA window at `a`, the same way.
+pub fn to_dma(a: usize, data: &[u8]) {
+    let whole = if a % 16 == 0 { data.len() / 16 * 16 } else { 0 };
+    for (k, c) in data[..whole].chunks_exact(16).enumerate() {
+        let mut v = [0u8; 16];
+        v.copy_from_slice(c);
+        unsafe { core::ptr::write_volatile((a + 16 * k) as *mut u128, u128::from_le_bytes(v)) };
+    }
+    for (k, b) in data.iter().enumerate().skip(whole) {
+        unsafe { core::ptr::write_volatile((a + k) as *mut u8, *b) };
+    }
 }
 
 /// Rockchip write-mask register: set the bits of `mask` (low 16 bits) to `val`.

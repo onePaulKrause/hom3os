@@ -545,17 +545,22 @@ fn home(cv: &Canvas, ui: &mut Ui, info: &Info, f: &Frame) {
         d1.s("x");
         d1.u(info.panel.1 as u64);
         d1.s(" DSI");
+    } else if crate::board::VM {
+        d1.s("a window on your computer");
     } else {
         d1.s("no panel: the monitor is the screen");
     }
     let mut d2 = Buf::new();
     match info.hdmi {
         Some((w, h)) => {
-            d2.s("HDMI ");
+            if !crate::board::VM {
+                d2.s("HDMI ");
+            }
             d2.u(w as u64);
             d2.s("x");
             d2.u(h as u64);
         }
+        None if crate::board::VM => d2.s("(started without one)"),
         None => d2.s("HDMI: no sink detected"),
     }
     place(ui, "Display", &[d1.as_str(), d2.as_str(), ""], Key::None);
@@ -575,6 +580,7 @@ fn home(cv: &Canvas, ui: &mut Ui, info: &Info, f: &Frame) {
     let ptext = core::str::from_utf8(&pres[..pn]).unwrap_or("");
     let (kbd, mouse) = (ptext.contains("keyboard"), ptext.contains("mouse"));
     let usb_in = match (kbd, mouse) {
+        (true, true) if crate::board::VM => "your keyboard and mouse",
         (true, true) => "USB keyboard and mouse plugged in",
         (true, false) => "USB keyboard plugged in",
         (false, true) => "USB mouse plugged in",
@@ -586,11 +592,13 @@ fn home(cv: &Canvas, ui: &mut Ui, info: &Info, f: &Frame) {
             t2.s("GT9271 over I2C");
             t2.u(w.bus.n as u64);
         }
+        None if crate::board::VM => t2.s("no touch in a virtual machine"),
         None => t2.s("none on this board"),
     }
     place(ui, "Touch", &[t1.as_str(), t2.as_str(), usb_in], Key::None);
 
     let snd = match (crate::board::sound().map(|s| s.out), info.audio_ok) {
+        (None, _) if crate::board::VM => "none in a virtual machine",
         (None, _) => "none on this board",
         (Some(crate::board::Out::Codec(_)), true) => "ES8388 + I2S0 ready",
         (Some(crate::board::Out::Codec(_)), false) => "codec not initialised",
@@ -621,14 +629,17 @@ fn home(cv: &Canvas, ui: &mut Ui, info: &Info, f: &Frame) {
         human(&mut g2, bg.bytes);
         g2.s("; the app shows it at its start");
     }
-    place(ui, "Background", &[fit_head(g1.as_str(), cw.saturating_sub(pad), &font::SMALL), g2.as_str(), "tap: pick a JPEG from a USB stick"], Key::Background);
+    let (pick, key) = if crate::board::VM { ("yours: from a USB stick, on a board", Key::None) } else { ("tap: pick a JPEG from a USB stick", Key::Background) };
+    place(ui, "Background", &[fit_head(g1.as_str(), cw.saturating_sub(pad), &font::SMALL), g2.as_str(), pick], key);
     if bg.kind == crate::wallpaper::Kind::Yours {
         // a second tap within the window, as Restart and Shut down ask
         let again = ui.power_armed == 7 && crate::time::uptime_ms_raw().saturating_sub(ui.armed_ms) <= POWER_CONFIRM_MS;
         let then = if bg.built { "the original shows again" } else { "none is shown then" };
         place(ui, "Background: the original", &[if again { "tap again to take yours away" } else { "takes your picture away," }, if again { "" } else { then }, ""], Key::BackgroundOriginal);
     }
-    let stor = if info.card_blocks == 0 { "no SD card" } else if crate::sd::on_emmc() { "the module's eMMC (raw)" } else { "SD card mounted (raw)" };
+    let stor = if crate::board::VM {
+        if info.card_blocks == 0 { "no disk: nothing is kept" } else { "the machine's disk (raw)" }
+    } else if info.card_blocks == 0 { "no SD card" } else if crate::sd::on_emmc() { "the module's eMMC (raw)" } else { "SD card mounted (raw)" };
     let (saves, _, _, err) = crate::overlay::save_stats();
     let mut sv = Buf::new();
     if crate::overlay::dropped() {
@@ -663,7 +674,7 @@ fn home(cv: &Canvas, ui: &mut Ui, info: &Info, f: &Frame) {
         }
     }
     if nvol == 0 {
-        vol.s("no USB stick (one appears as /media/usb1)");
+        vol.s(if crate::board::VM { "no USB sticks in a virtual machine" } else { "no USB stick (one appears as /media/usb1)" });
     } else if nvol > 1 {
         vol.s(" +");
         vol.u(nvol as u64 - 1);
@@ -681,6 +692,7 @@ fn home(cv: &Canvas, ui: &mut Ui, info: &Info, f: &Frame) {
         c1.s(" UTC");
     }
     let src = match crate::rtc::source() {
+        crate::rtc::SRC_CHIP if crate::board::VM => "from your computer's clock",
         crate::rtc::SRC_CHIP => "from the board's clock chip",
         crate::rtc::SRC_SET => "set by hand (no clock chip)",
         _ => "TERM: date set YYYY-MM-DD HH:MM:SS",
@@ -793,7 +805,11 @@ fn boot_screen(cv: &Canvas, ui: &mut Ui, f: &Frame) {
     let without = crate::linux::absent() && !running;
     if without {
         g.heading(cv, t, "HOM3 Linux");
-        g.card(cv, t, ui, "Not on this card", &["it came with HOM3OS", "alone", ""], Key::None);
+        if crate::board::VM {
+            g.card(cv, t, ui, "Not in a virtual machine", &["HOM3 Linux beside", "HOM3OS needs a board", ""], Key::None);
+        } else {
+            g.card(cv, t, ui, "Not on this card", &["it came with HOM3OS", "alone", ""], Key::None);
+        }
     }
     // ---- HOM3 Linux, the whole machine: by its desktop, two taps each
     if whole && !without {
@@ -878,7 +894,7 @@ fn boot_screen(cv: &Canvas, ui: &mut Ui, f: &Frame) {
     }
     // HOM3OS's own update from the stick and the backup of your files (update.rs):
     // not while HOM3 Linux runs inside HOM3OS (it may hold the stick)
-    if !running {
+    if !running && !crate::board::VM {
         g.card(cv, t, ui, "HOM3OS and the stick", &["update HOM3OS from the", "stick labeled HOM3; back", "up your files to it"], Key::Stick);
     }
     g.card(cv, t, ui, "Restart HOM3OS", &[if armed == 1 { "tap again to restart" } else { "saves your changes," }, if armed == 1 { "" } else { "then restarts" }, ""], Key::Restart);

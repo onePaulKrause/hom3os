@@ -25,14 +25,33 @@ const DESC_BLOCK: u64 = 0b01;
 const ATTR_DEVICE: u64 = 0 << 2;   // MAIR index 0
 const ATTR_NORMAL: u64 = 1 << 2;   // MAIR index 1
 const ATTR_NORMAL_NC: u64 = 2 << 2; // MAIR index 2
-const AP_RW: u64 = 1 << 6;         // AP[1] is RES1 in single-EL regimes (EL2)
+/// AP[1]: has to be 1 where one level has the tables to itself (EL2). At EL1 it
+/// would let programs below write there, and the kernel could not run from
+/// memory they can write to.
+static mut AP_RW: u64 = 1 << 6;
+fn ap_rw() -> u64 {
+    unsafe { core::ptr::read_volatile(core::ptr::addr_of!(AP_RW)) }
+}
+/// Where an address of HOM3OS's lies in the machine: the same place on a board
+/// (an identity map), another one in a virtual machine (virt.rs).
+#[inline]
+fn at(a: u64) -> u64 {
+    if crate::board::VM {
+        crate::virt::place(a)
+    } else {
+        a
+    }
+}
 const SH_INNER: u64 = 0b11 << 8;
 const AF: u64 = 1 << 10;
 const XN: u64 = 1 << 54;
 const BLOCK: u64 = 2 << 20;
 
-// idx0 Device-nGnRnE (0x00), idx1 Normal WB RWA (0xFF), idx2 Normal non-cacheable (0x44)
-pub const MAIR: u64 = (0x44 << 16) | (0xFF << 8);
+// idx0 Device-nGnRnE (0x00), idx1 Normal WB RWA (0xFF), idx2 Normal non-cacheable (0x44).
+// In a virtual machine the third is the second: its devices are a program's
+// view of the same memory through the same caches, and memory kept out of them
+// here would be another memory to the two (virt.rs)
+pub const MAIR: u64 = ((if crate::board::VM { 0xFF } else { 0x44 }) << 16) | (0xFF << 8);
 // EL2 non-VHE: T0SZ=28 (64 GB, level-1 start), IRGN0/ORGN0 WBWA, SH0 inner, TG0 4K,
 // PS 40-bit, RES1 bits 23 & 31
 pub const TCR_EL2: u64 = (1 << 31) | (1 << 23) | (0b010 << 16) | (0b11 << 12) | (0b01 << 10) | (0b01 << 8) | 28;
@@ -81,7 +100,7 @@ fn split_index(blk: u64) -> Option<usize> {
 /// A present 4 KB page: the attributes the 2 MB RAM blocks have (Normal, write-back,
 /// inner shareable, executable: programs run from the pool).
 fn page_desc(pa: u64) -> u64 {
-    pa | DESC_PAGE | ATTR_NORMAL | AP_RW | SH_INNER | AF
+    at(pa) | DESC_PAGE | ATTR_NORMAL | ap_rw() | SH_INNER | AF
 }
 
 /// Make the 4 KB pages of [va, va + len) that lie in the split regions present
@@ -163,7 +182,7 @@ fn build(ranges: &[(u64, u64)], nc: &[(u64, u64)], high: bool) -> u64 {
             for j in 0..512usize {
                 let pa = ((i as u64) << 30) | ((j as u64) << 21);
                 (*l2).0[j] = if is_ram(pa, ranges) && is_nc(pa, nc) {
-                    pa | DESC_BLOCK | ATTR_NORMAL_NC | AP_RW | SH_INNER | AF | XN
+                    at(pa) | DESC_BLOCK | ATTR_NORMAL_NC | ap_rw() | SH_INNER | AF | XN
                 } else if is_ram(pa, ranges) {
                     match split_index(pa) {
                         // 4 KB pages, all present, the same attributes as the block
@@ -172,28 +191,28 @@ fn build(ranges: &[(u64, u64)], nc: &[(u64, u64)], high: bool) -> u64 {
                             for p in 0..512usize {
                                 (*t)[p] = page_desc(pa + ((p as u64) << 12));
                             }
-                            (t as u64) | DESC_TABLE
+                            at(t as u64) | DESC_TABLE
                         }
-                        None => pa | DESC_BLOCK | ATTR_NORMAL | AP_RW | SH_INNER | AF,
+                        None => at(pa) | DESC_BLOCK | ATTR_NORMAL | ap_rw() | SH_INNER | AF,
                     }
                 } else {
-                    pa | DESC_BLOCK | ATTR_DEVICE | AP_RW | AF | XN
+                    at(pa) | DESC_BLOCK | ATTR_DEVICE | ap_rw() | AF | XN
                 };
             }
-            (*l1).0[i] = (l2 as u64) | DESC_TABLE;
+            (*l1).0[i] = at(l2 as u64) | DESC_TABLE;
         }
         // above 4 GiB: the guest's memory, 1 GiB blocks, or nothing
         for g in 0..HIGH_GIB as usize {
             let pa = HIGH_BASE + ((g as u64) << 30);
-            (*l1).0[4 + g] = if high { pa | DESC_BLOCK | ATTR_NORMAL | AP_RW | SH_INNER | AF | XN } else { 0 };
+            (*l1).0[4 + g] = if high { pa | DESC_BLOCK | ATTR_NORMAL | ap_rw() | SH_INNER | AF | XN } else { 0 };
         }
-        l1 as u64
+        at(l1 as u64)
     }
 }
 
 /// The translation table base every core uses (the one L1 table).
 pub fn ttbr() -> u64 {
-    core::ptr::addr_of!(L1) as u64
+    at(core::ptr::addr_of!(L1) as u64)
 }
 
 pub fn is_on(el: u64) -> bool {
@@ -229,6 +248,7 @@ pub fn enable(ranges: &[(u64, u64)], nc: &[(u64, u64)], el: u64) -> Result<(), &
         return Err("non-cacheable window not 2 MB aligned");
     }
     let high = el == 2 && crate::memmap::covers(HIGH_BASE, HIGH_GIB << 30);
+    unsafe { core::ptr::write_volatile(core::ptr::addr_of_mut!(AP_RW), if el == 1 { 0 } else { 1 << 6 }) };
     let ttbr = build(ranges, nc, high);
     unsafe {
         match el {

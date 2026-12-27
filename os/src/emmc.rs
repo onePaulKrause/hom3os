@@ -2296,7 +2296,7 @@ pub fn ready() -> Result<Facts, &'static str> {
         return Err("this board's image does not use an eMMC");
     }
     if is_disk() {
-        return Err("HOM3OS runs from the module's eMMC at this start: this is done from the card (put it in and start again)");
+        return Err("HOM3OS runs from the module's eMMC at this start: this takes HOM3OS started from a card (put it in and start again); on a board with no card slot, the chip's own USB loader and a PC");
     }
     let t0 = time::cntpct();
     while alive() && time::us_since(t0) < 15_000_000 {

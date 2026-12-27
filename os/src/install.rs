@@ -1,15 +1,16 @@
 //! HOM3 on the module's eMMC, put there by HOM3OS itself while it runs from
-//! the card, so that the module starts it alone. Typed at the prompt, never
-//! done by itself:
+//! the card, or from the stick alone, so that the module starts it alone.
+//! Typed at the prompt, never done by itself:
 //!
 //!   emmc check     what is on the module, what an install would do; writes nothing
 //!   emmc copy      everything on the module that is not empty, to the stick
 //!                  labeled HOM3, read back; writes to the stick alone
-//!   emmc install   HOM3 from this card onto the module. Refused until the
+//!   emmc install   HOM3 from this card onto the module, or HOM3 new from the
+//!                  stick where there is no card. Refused until the
 //!                  stick holds a whole copy of this very module, and refused
 //!                  when HOM3 starts from the module already (it has files of
 //!                  its own there by then): `emmc install over` is the one
-//!                  that puts this card's over it
+//!                  that puts HOM3 over it
 //!   emmc loader    HOM3's boot loader from the stick into both its places on
 //!                  a module that has HOM3 already (one installed by an
 //!                  earlier HOM3OS has it in the first alone); typed with HOM3OS
@@ -45,6 +46,22 @@
 //! place), and `emmc install` typed again goes on with what is there.
 //! With a card in the slot the first stage starts the card, whatever the
 //! eMMC holds: the way back from everything here.
+//!
+//! No card, no slot for one: HOM3OS was started by the loader of the module's
+//! maker then, which read it from the stick (its prompt on the serial line:
+//! `usb start`, `fatload`, `booti`). This start has no disk, and HOM3 is put
+//! together from what the PC put on the stick, each file by its sha256 in the
+//! stick's list:
+//!   HOM3BOOT    tools/hom3-boot-ok3588c.img: the partition's front, made on
+//!               the PC with HOM3OS, HOM3's tree and the startup menu in it
+//!   hom3store   tools/store.bin: Python, the app, the engine
+//!   hom3os      zeros: no PIN and no files yet
+//!   hom3linux   its room, 16 GiB as on a card, and nothing in it
+//! The way back from there: until the last step the module starts its maker's
+//! loader, and the same steps start HOM3OS from the stick again. After it,
+//! `emmc restore` wants HOM3OS started from somewhere else, a card on a board
+//! that has the slot; without one it is the chip's own USB loader, and the
+//! image a PC makes of the copy.
 
 use crate::emmc::{self, Facts};
 use crate::fatw::{self, Dir, Fs};
@@ -86,6 +103,24 @@ const LOADER_ROOM: u64 = 0x1000;
 /// written first in front.
 const PLACES: [u64; 2] = [emmc::LOADER_LBA + LOADER_ROOM, emmc::LOADER_LBA];
 const LOADER_FILE: &[u8] = b"u-boot-emmc.itb";
+/// HOM3 new from the stick (a start with no disk): the front of its boot
+/// partition as the PC made it, and the program store.
+const BOOT_FILE: &[u8] = b"hom3-boot-ok3588c.img";
+const STORE_FILE: &[u8] = b"store.bin";
+/// Its four partitions then, in sectors, as HOM3's cards have them: 256 MiB,
+/// 1008 MiB, 515 MiB, 16 GiB. The third is what HOM3OS keeps there
+/// (overlay.rs), in whole MiB.
+const NEW: [u64; 4] = [524_288, 2_064_384, (overlay::OFFSET_SECTORS + 2 * overlay::SLOT_SECTORS).div_ceil(PIECE) * PIECE, 33_554_432];
+/// Their kinds in the partition table, as on a card: Microsoft's basic data
+/// with a startup menu in it (attribute 2), Linux's reserved twice, Linux's
+/// file system.
+const KINDS: [([u8; 16], u64); 4] = [
+    ([0xA2, 0xA0, 0xD0, 0xEB, 0xE5, 0xB9, 0x33, 0x44, 0x87, 0xC0, 0x68, 0xB6, 0xB7, 0x26, 0x99, 0xC7], 1 << 2),
+    (RESERVED, 0),
+    (RESERVED, 0),
+    ([0xAF, 0x3D, 0xC6, 0x0F, 0x83, 0x84, 0x72, 0x47, 0x8E, 0x79, 0x3D, 0x69, 0xD8, 0x47, 0x7D, 0xE4], 0),
+];
+const RESERVED: [u8; 16] = [0x39, 0x33, 0xA6, 0x8D, 0x07, 0x00, 0xC0, 0x60, 0xC4, 0x36, 0x08, 0x3A, 0xC8, 0x23, 0x09, 0x08];
 /// The last partition, whose end HOM3 takes, by the names it is known under:
 /// Forlinx's module (its Linux), Rockchip's own default.
 const LINUX: &[u8] = b"rootfs";
@@ -918,18 +953,50 @@ fn store_used(c: &Card, room: u64) -> R<u64> {
     Ok(end)
 }
 
-/// The eMMC's boot loader from the stick's tools folder, by the stick's own
-/// list, whole into `data`: its bytes.
-fn loader(st: &mut Fs<Stick>, b: &mut Bufs) -> R<(usize, [u8; 32])> {
+/// The stick's tools folder and its list of what is in there.
+fn listed(st: &mut Fs<Stick>, b: &mut Bufs) -> R<(Dir, List)> {
     let root = st.root();
     let tools = match st.find(root, b"tools")? {
         Some(e) if e.dir => Dir::Chain(e.first),
-        _ => return Err("the stick has no tools folder: no boot loader for the eMMC on it"),
+        _ => return Err("the stick has no tools folder: nothing of HOM3's on it"),
     };
     let le = st.find(tools, update::LIST)?.ok_or("the stick has no list of its files (tools/hom3-stick.sha256): fill the stick again")?;
     let mut lt = [0u8; 4096];
     let ln = update::read_small(st, le.first, le.size, b.back, &mut lt).map_err(|_| "the stick's list of its files could not be read")?;
-    let want = List::parse(&lt[..ln]).sha_of(LOADER_FILE).ok_or("the stick carries no boot loader for the eMMC (tools/u-boot-emmc.itb)")?;
+    Ok((tools, List::parse(&lt[..ln])))
+}
+
+/// A file HOM3 is put together from: its chain, its bytes, the list's sha256.
+#[derive(Clone, Copy)]
+struct Piece {
+    first: u32,
+    size: u64,
+    sha: [u8; 32],
+}
+/// HOM3 on the stick, for a module that has no card to take it from: the boot
+/// partition's front and the program store, on the list, there, and of a size
+/// they can have. (Their bytes are held to the list's sha256 as they are read.)
+fn on_stick(st: &mut Fs<Stick>, b: &mut Bufs) -> R<[Piece; 2]> {
+    let (tools, list) = listed(st, b)?;
+    let mut piece = |name: &[u8], room: u64, none: &'static str, bad: &'static str| -> R<Piece> {
+        let sha = list.sha_of(name).ok_or(none)?;
+        match st.find(tools, name)? {
+            Some(e) if !e.dir && e.size >= 65536 && (e.size as u64) <= room * 512 => Ok(Piece { first: e.first, size: e.size as u64, sha }),
+            Some(e) if !e.dir => Err(bad),
+            _ => Err("a file the stick's list names is not on it: fill the stick again"),
+        }
+    };
+    Ok([
+        piece(BOOT_FILE, NEW[0], "the stick carries no HOM3 for a module without a card (tools/hom3-boot-ok3588c.img): fill it again", "the stick's hom3-boot-ok3588c.img is not of a size it can have")?,
+        piece(STORE_FILE, NEW[1], "the stick carries no program store (tools/store.bin): fill it again", "the stick's store.bin is not of a size it can have")?,
+    ])
+}
+
+/// The eMMC's boot loader from the stick's tools folder, by the stick's own
+/// list, whole into `data`: its bytes.
+fn loader(st: &mut Fs<Stick>, b: &mut Bufs) -> R<(usize, [u8; 32])> {
+    let (tools, list) = listed(st, b)?;
+    let want = list.sha_of(LOADER_FILE).ok_or("the stick carries no boot loader for the eMMC (tools/u-boot-emmc.itb)")?;
     let e = match st.find(tools, LOADER_FILE)? {
         Some(e) if !e.dir => e,
         _ => return Err("the stick's list names u-boot-emmc.itb, but the file is not there: fill the stick again"),
@@ -975,8 +1042,11 @@ fn put_loader(lba: u64, from: &[u32], secs: usize, back: &mut [u32], bad: &'stat
 /// whole at every moment. HOM3OS may be running from this very device: then
 /// the disk is held while the loader is written (well under a second), and
 /// HOM3's own partitions stay open for everybody else's writes after it.
-fn both_places(run: &mut Run, c: &Card, f: &Facts, id: &[u8; 8], b: &mut Bufs) -> R<()> {
-    let own = if emmc::is_disk() { Some(vault::own_spans(c)?) } else { None };
+fn both_places(run: &mut Run, c: Option<&Card>, f: &Facts, id: &[u8; 8], b: &mut Bufs) -> R<()> {
+    let own = match c {
+        Some(c) if emmc::is_disk() => Some(vault::own_spans(c)?),
+        _ => None,
+    };
     let (mut st, _) = open_stick(b)?;
     let k = kept(&mut st, f, id, b)?.ok_or("there is no whole copy of this module on the stick (its maker's loader is in it, the way back): nothing was changed")?;
     run.say(Line::new().s("the module's copy is on the stick: ").b(k.name.bytes()).s(" (").d(k.pieces).s(" MiB)"));
@@ -1022,6 +1092,41 @@ fn both_places(run: &mut Run, c: &Card, f: &Facts, id: &[u8; 8], b: &mut Bufs) -
 }
 
 // ---------------------------------------------------------------- emmc install
+/// `d` onto the eMMC at `lba`: left alone when it is there already, else
+/// written and read back at once (`r`). True when it was written.
+fn lay_down(lba: u64, d: &[u32], r: &mut [u32]) -> R<bool> {
+    let r = &mut r[..d.len()];
+    emmc::read_sectors(lba, r)?;
+    if d == &*r {
+        return Ok(false);
+    }
+    // once more when it does not read back: a bus error the checksums let
+    // through would not repeat itself
+    for _ in 0..2 {
+        emmc::write_sectors(lba, d)?;
+        emmc::read_sectors(lba, r)?;
+        if d == &*r {
+            return Ok(true);
+        }
+    }
+    Err("what was written on the eMMC does not read back as written: the module still starts its maker's loader")
+}
+
+/// `n` sectors of the eMMC from `to` on, read whole once more: their sum.
+fn sum_there(run: &mut Run, what: &str, to: u64, n: u64, b: &mut Bufs) -> R<u64> {
+    let mut g = SUM0;
+    let mut at = 0u64;
+    while at < n {
+        let k = (n - at).min((DATA_WORDS / 128) as u64) as usize;
+        emmc::read_sectors(to + at, &mut b.back[..k * 128])?;
+        g = sum(g, &b.back[..k * 128]);
+        at += k as u64;
+        run.step(gib(gib(Line::new().s(what).s(", read back: "), at).s(" of "), n).s(" GiB"))?;
+    }
+    Ok(g)
+}
+const NOT_THERE: &str = "a partition read whole at the end is not what was written: the module still starts its maker's loader";
+
 /// `n` sectors of the card from `from` onto the eMMC from `to`. A piece that
 /// is there already is left alone; one that is written is read back and
 /// compared with the card's while those are in hand; at the end the whole of
@@ -1032,21 +1137,10 @@ fn carry(run: &mut Run, c: &Card, what: &str, from: u64, to: u64, n: u64, b: &mu
     let mut h = SUM0;
     while at < n {
         let k = (n - at).min((DATA_WORDS / 128) as u64) as usize;
-        let (d, r) = (&mut b.data[..k * 128], &mut b.back[..k * 128]);
+        let d = &mut b.data[..k * 128];
         card_read(c, from + at, d)?;
         h = sum(h, d);
-        emmc::read_sectors(to + at, r)?;
-        if d != r {
-            emmc::write_sectors(to + at, d)?;
-            emmc::read_sectors(to + at, r)?;
-            if d != r {
-                // once more: a bus error the checksums let through would not repeat itself
-                emmc::write_sectors(to + at, d)?;
-                emmc::read_sectors(to + at, r)?;
-                if d != r {
-                    return Err("what was written on the eMMC does not read back as written: the module still starts its maker's loader");
-                }
-            }
+        if lay_down(to + at, d, b.back)? {
             wrote += k as u64;
         }
         at += k as u64;
@@ -1058,19 +1152,64 @@ fn carry(run: &mut Run, c: &Card, what: &str, from: u64, to: u64, n: u64, b: &mu
     }
     let l = pace(Line::new().s(what).s(": ").d(n.div_ceil(2048)).s(" MiB"), n, t0);
     // the whole of it as it lies there now
-    let mut g = SUM0;
+    if sum_there(run, what, to, n, b)? != h {
+        return Err(NOT_THERE);
+    }
+    run.say(l.s(" (").d(wrote.div_ceil(2048)).s(" MiB of it written), read back whole"));
+    Ok(())
+}
+
+/// A file of the stick's onto the eMMC from `to` on: each piece read back as
+/// it is written, the file held to the list's sha256 by what came off the
+/// stick, and the whole of it read from the eMMC once more at the end.
+fn pour(run: &mut Run, st: &mut Fs<Stick>, what: &str, p: &Piece, to: u64, b: &mut Bufs) -> R<()> {
+    let t0 = time::cntpct();
+    let n = p.size.div_ceil(512);
+    let mut r = st.reader(p.first, p.size);
+    let (mut at, mut wrote) = (0u64, 0u64);
+    let (mut h, mut s) = (Sha256::new(), SUM0);
+    while at < n {
+        let got = st.read_next(&mut r, b.data)?;
+        if got == 0 {
+            return Err("a file on the stick ended early: the module still starts its maker's loader");
+        }
+        h.update(&fatw::bytes(b.data)[..got]);
+        let k = got.div_ceil(512);
+        // the last sector's bytes past the file: zeros, not the stick's slack
+        for x in fatw::bytes_mut(b.data)[got..k * 512].iter_mut() {
+            *x = 0;
+        }
+        let d = &b.data[..k * 128];
+        s = sum(s, d);
+        if lay_down(to + at, d, b.back)? {
+            wrote += k as u64;
+        }
+        at += k as u64;
+        run.step(gib(gib(Line::new().s(what).s(": "), at).s(" of "), n).s(" GiB"))?;
+    }
+    if h.finish() != p.sha {
+        return Err("a file on the stick is not the one its list names (worn, or a filling cut short): fill the stick again; the module still starts its maker's loader");
+    }
+    let l = pace(Line::new().s(what).s(": ").d(n.div_ceil(2048)).s(" MiB"), n, t0);
+    if sum_there(run, what, to, n, b)? != s {
+        return Err(NOT_THERE);
+    }
+    run.say(l.s(" (").d(wrote.div_ceil(2048)).s(" MiB of it written), by its sha256, read back whole"));
+    Ok(())
+}
+
+/// `n` sectors of the eMMC from `to` on made zeros, each piece read back.
+fn blank(run: &mut Run, what: &str, to: u64, n: u64, b: &mut Bufs) -> R<()> {
+    for w in b.data.iter_mut() {
+        *w = 0;
+    }
     let mut at = 0u64;
     while at < n {
         let k = (n - at).min((DATA_WORDS / 128) as u64) as usize;
-        emmc::read_sectors(to + at, &mut b.back[..k * 128])?;
-        g = sum(g, &b.back[..k * 128]);
+        lay_down(to + at, &b.data[..k * 128], b.back)?;
         at += k as u64;
-        run.step(gib(gib(Line::new().s(what).s(", read back: "), at).s(" of "), n).s(" GiB"))?;
+        run.step(gib(gib(Line::new().s(what).s(", emptied: "), at).s(" of "), n).s(" GiB"))?;
     }
-    if g != h {
-        return Err("a partition read whole at the end is not what was written: the module still starts its maker's loader");
-    }
-    run.say(l.s(" (").d(wrote.div_ceil(2048)).s(" MiB of it written), read back whole"));
     Ok(())
 }
 
@@ -1191,7 +1330,7 @@ struct Look {
     /// the module starts HOM3 already
     there: bool,
 }
-fn look(run: &mut Run, c: &Card, f: &Facts, id: &[u8; 8], b: &mut Bufs) -> R<Look> {
+fn look(run: &mut Run, c: Option<&Card>, f: &Facts, id: &[u8; 8], b: &mut Bufs) -> R<Look> {
     run.step(Line::new().s("reading the module's partition table"))?;
     run.say(Line::new().s("the module: \"").s(core::str::from_utf8(&f.name).unwrap_or("?").trim_end()).s("\", ").size(f.sectors * 512).s(", ").d(f.sectors).s(" sectors; its id here: ").b(id));
     let mut s = [0u32; 128];
@@ -1229,8 +1368,22 @@ fn look(run: &mut Run, c: &Card, f: &Facts, id: &[u8; 8], b: &mut Bufs) -> R<Loo
     if !one && !two {
         return Err("no loader is where the module's first stage looks for one: not a module HOM3OS knows; nothing was changed");
     }
-    let (from, like) = on_card(c, b)?;
-    let store = store_used(c, from[1].1)?;
+    let (from, like, store) = match c {
+        Some(c) => {
+            let (from, like) = on_card(c, b)?;
+            (from, like, store_used(c, from[1].1)?)
+        }
+        // no disk at this start: HOM3 new, from the stick's files
+        None => {
+            let (mut from, mut like) = ([(0u64, 0u64); 4], [[0u8; 128]; 4]);
+            for k in 0..4 {
+                from[k].1 = NEW[k];
+                like[k][..16].copy_from_slice(&KINDS[k].0);
+                put64(&mut like[k], 48, KINDS[k].1);
+            }
+            (from, like, 0)
+        }
+    };
     let need = [from[0].1, from[1].1, from[2].1, from[3].1];
     let ents = &mut fatw::bytes_mut(b.tab)[512..];
     if !loader_ok(ents, 2 * LOADER_ROOM) {
@@ -1247,7 +1400,12 @@ fn look(run: &mut Run, c: &Card, f: &Facts, id: &[u8; 8], b: &mut Bufs) -> R<Loo
     run.say(gib(l, plan.to[0].0 - le64(g, 32)).s(" GiB"));
     if hom3 != 4 && named(g, LINUX) {
         run.say(Line::new().s("rootfs is its maker's Linux: cut short, it does not run from the module after `emmc install`"));
-        run.say(Line::new().s("all of it is in the module's copy on the stick; `emmc restore` puts it back"));
+        run.say(Line::new().s(if c.is_some() { "all of it is in the module's copy on the stick; `emmc restore` puts it back" } else { "all of it is in the module's copy on the stick" }));
+    }
+    if hom3 != 4 && c.is_none() {
+        // (the loader that read HOM3OS from the stick for this start is the
+        // maker's: after the install HOM3's stands in both its places)
+        run.say(Line::new().s("no card at this start: after `emmc install` the way back is the chip's own USB loader and a PC, with the image a PC makes of the copy"));
     }
     if there {
         run.say(Line::new().s("the module starts HOM3 already, with files of its own by now"));
@@ -1280,7 +1438,7 @@ fn slots(run: &mut Run, f: &Facts, b: &mut Bufs) -> R<()> {
     Ok(())
 }
 
-fn install(run: &mut Run, c: &Card, vault_lba: u64, f: &Facts, id: &[u8; 8], b: &mut Bufs, over: bool) -> R<()> {
+fn install(run: &mut Run, c: Option<&Card>, vault_lba: u64, f: &Facts, id: &[u8; 8], b: &mut Bufs, over: bool) -> R<()> {
     let (mut st, _) = open_stick(b)?;
     let k = kept(&mut st, f, id, b)?.ok_or("there is no whole copy of this module on the stick yet: type `emmc copy` first; nothing was changed")?;
     run.say(Line::new().s("the module's copy is on the stick: ").b(k.name.bytes()).s(" (").d(k.pieces).s(" MiB)"));
@@ -1291,24 +1449,46 @@ fn install(run: &mut Run, c: &Card, vault_lba: u64, f: &Facts, id: &[u8; 8], b: 
     let (ln, _) = loader(&mut st, b)?;
     run.say(Line::new().s("HOM3's boot loader for the eMMC is on the stick (").d(ln as u64).s(" bytes)"));
     let w = look(run, c, f, id, b)?;
-    if vault_lba != w.from[2].0 {
+    if c.is_some() && vault_lba != w.from[2].0 {
         return Err("HOM3OS does not live in this card's hom3os partition: nothing was changed");
     }
     if w.there && !over {
-        return Err("HOM3 is on the module already: nothing was changed. `emmc install over` puts this card's HOM3 over it; what was saved there since is then gone (its own `backup` first)");
+        return Err(match c {
+            Some(_) => "HOM3 is on the module already: nothing was changed. `emmc install over` puts this card's HOM3 over it; what was saved there since is then gone (its own `backup` first)",
+            None => "HOM3 is on the module already: nothing was changed. `emmc install over` puts a new HOM3 over it; its PIN and what was saved there are then gone (its own `backup` first)",
+        });
     }
+    // HOM3's parts on the stick, before anything is written
+    let parts = match c {
+        Some(_) => None,
+        None => Some(on_stick(&mut st, b)?),
+    };
     // the card is this run's alone from here (the app reads and writes it)
-    run.step(Line::new().s("ending the app"))?;
-    run.ended = true;
-    update::end_app().map_err(|_| "the app had not ended after 20 s: nothing was changed")?;
+    if c.is_some() {
+        run.step(Line::new().s("ending the app"))?;
+        run.ended = true;
+        update::end_app().map_err(|_| "the app had not ended after 20 s: nothing was changed")?;
+    }
     let to = w.plan.to;
     emmc::open_for_writing(&[(to[0].0, to[3].1 + 1)]);
     first_write(run, to[3].0, b)?;
-    carry(run, c, "HOM3BOOT", w.from[0].0, to[0].0, w.from[0].1, b)?;
-    own_menu(run, Part { first: to[0].0, last: to[0].1 }, b)?;
-    carry(run, c, "hom3store", w.from[1].0, to[1].0, w.store, b)?;
-    carry(run, c, "hom3os", w.from[2].0, to[2].0, w.from[2].1, b)?;
-    carry(run, c, "hom3linux", w.from[3].0, to[3].0, w.from[3].1, b)?;
+    let boot = Part { first: to[0].0, last: to[0].1 };
+    if let Some(c) = c {
+        carry(run, c, "HOM3BOOT", w.from[0].0, to[0].0, w.from[0].1, b)?;
+        own_menu(run, boot, b)?;
+        carry(run, c, "hom3store", w.from[1].0, to[1].0, w.store, b)?;
+        carry(run, c, "hom3os", w.from[2].0, to[2].0, w.from[2].1, b)?;
+        carry(run, c, "hom3linux", w.from[3].0, to[3].0, w.from[3].1, b)?;
+    } else if let Some([front, store]) = parts {
+        pour(run, &mut st, "HOM3BOOT", &front, to[0].0, b)?;
+        own_menu(run, boot, b)?;
+        pour(run, &mut st, "hom3store", &store, to[1].0, b)?;
+        blank(run, "hom3os", to[2].0, NEW[2], b)?;
+        // (the first write above lies in it, and where it begins nothing may
+        // be left that looks like a file system)
+        blank(run, "hom3linux", to[3].0, (DATA_WORDS / 128) as u64, b)?;
+        run.say(Line::new().s("hom3os: empty (HOM3OS asks for a new PIN); hom3linux: its room kept, HOM3 Linux is not on it"));
+    }
     // the table: planned in `tab` (HOM3's own entries of an install before are
     // out of it), its second copy first
     run.step(Line::new().s("the partition table"))?;
@@ -1348,8 +1528,12 @@ fn install(run: &mut Run, c: &Card, vault_lba: u64, f: &Facts, id: &[u8; 8], b: 
     put_loader(PLACES[1], b.data, secs, b.back, "the boot loader does not read back as written in its first place: type `emmc install` again (or `emmc restore`); the module starts HOM3's in the second place, the card starts as ever")?;
     emmc::open_for_writing(&[]);
     run.say(Line::new().s("HOM3's boot loader is in both places the module's first stage looks, sectors 16384 and 20480, read back"));
-    run.say(Line::new().s("done: HOM3 is on the module's eMMC. Type `shutdown`, take the card out, switch on: HOM3OS starts from the eMMC"));
-    run.say(Line::new().s("with the card in the slot the module starts the card, as before"));
+    if c.is_some() {
+        run.say(Line::new().s("done: HOM3 is on the module's eMMC. Type `shutdown`, take the card out, switch on: HOM3OS starts from the eMMC"));
+        run.say(Line::new().s("with the card in the slot the module starts the card, as before"));
+    } else {
+        run.say(Line::new().s("done: HOM3 is on the module's eMMC. Type `shutdown`, take the power away and give it back: HOM3OS starts from the eMMC"));
+    }
     Ok(())
 }
 
@@ -1442,12 +1626,11 @@ pub fn run(card: Option<&Card>, vault_lba: u64, what: u8, show: &mut dyn FnMut(&
     };
     let r = (|| -> R<()> {
         let f = if what == LOADER { emmc::ready_or_disk()? } else { emmc::ready()? };
-        let c = *card.ok_or("no card was read at this start")?;
         if hv::running() || hv::loading() {
             return Err("HOM3 Linux runs inside HOM3OS: stop it first (BOOT > Stop HOM3 Linux inside HOM3OS)");
         }
         overlay::hold(30_000)?;
-        let r = held(&mut run, &c, vault_lba, what, &f);
+        let r = held(&mut run, card, vault_lba, what, &f);
         // (as the disk of this start it goes on: HOM3's partitions stay open)
         if !emmc::is_disk() {
             emmc::done();
@@ -1466,9 +1649,9 @@ pub fn run(card: Option<&Card>, vault_lba: u64, what: u8, show: &mut dyn FnMut(&
     }
 }
 
-fn held(run: &mut Run, c: &Card, vault_lba: u64, what: u8, f: &Facts) -> R<()> {
+fn held(run: &mut Run, c: Option<&Card>, vault_lba: u64, what: u8, f: &Facts) -> R<()> {
     // the save first: it stages into the same RAM the buffers below are cut from
-    if matches!(what, INSTALL | OVER) && !overlay::dropped() {
+    if let (Some(c), INSTALL | OVER, false) = (c, what, overlay::dropped()) {
         run.step(Line::new().s("saving your files first"))?;
         overlay::save_held(c, vault_lba, false)?;
     }
@@ -1489,7 +1672,7 @@ fn held(run: &mut Run, c: &Card, vault_lba: u64, what: u8, f: &Facts) -> R<()> {
 
 /// All there is to say in one go: a module HOM3OS does not know is the last
 /// line, after what the stick holds.
-fn check(run: &mut Run, c: &Card, f: &Facts, id: &[u8; 8], b: &mut Bufs) -> R<()> {
+fn check(run: &mut Run, c: Option<&Card>, f: &Facts, id: &[u8; 8], b: &mut Bufs) -> R<()> {
     let seen = look(run, c, f, id, b).map(|_| ());
     match open_stick(b) {
         Ok((mut st, _)) => {
@@ -1501,6 +1684,12 @@ fn check(run: &mut Run, c: &Card, f: &Facts, id: &[u8; 8], b: &mut Bufs) -> R<()
             match loader(&mut st, b) {
                 Ok((n, _)) => run.say(Line::new().s("HOM3's boot loader for the eMMC is on the stick (").d(n as u64).s(" bytes)")),
                 Err(e) => run.say(Line::new().s(e)),
+            }
+            if c.is_none() {
+                match on_stick(&mut st, b) {
+                    Ok([front, store]) => run.say(Line::new().s("no card at this start: HOM3 comes new from the stick, HOM3OS ").size(front.size).s(", the program store ").size(store.size).s("; HOM3 Linux is not part of it")),
+                    Err(e) => run.say(Line::new().s(e)),
+                }
             }
         }
         Err(e) => run.say(Line::new().s(e)),

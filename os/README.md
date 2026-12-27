@@ -13,6 +13,7 @@ them.
 | `boards/` | One folder per board: `board.toml` says what works on it, for [BOARDS.md](../BOARDS.md) |
 | `boot/` | Builds U-Boot and the board's device tree. `pins.txt` names every source by its hash |
 | `card/` | Makes the card image from the files the two builds leave |
+| `vm/` | Makes the download for a virtual machine: HOM3OS in a window on a PC or a Mac, no board needed |
 | `docs/OS-ABI.md` | What HOM3OS offers programs beside ordinary files: screen, touch, 2D block, sound. The engine carries the same page |
 | `assets/` | The HOM3 mark as the kernel draws it. A trademark of HOM3 Technologies LLC |
 | `tools/` | Two helpers: function names for crash reports, and the letters in the kernel |
@@ -56,6 +57,20 @@ You need Ubuntu 24.04, 3 GB of disk space and an internet connection.
 
 `bash build.sh ok3588c` builds the kernel for the Forlinx OK3588-C. The build of a card for that board
 isn't here yet.
+
+## Without a board
+
+HOM3OS also runs in a virtual machine: the `virt` machine for 64-bit ARM of QEMU, version 6.2 or newer. With step 1
+and 2 from above done:
+
+    bash build.sh vm
+    bash vm/make.sh hom3os-vm.zip
+
+Unpack the zip, on this computer or another one. Its `README.txt` says how to start it on Windows, on a Mac and on
+Linux. `src/virt.rs` says what stands in for a board's parts. The one with the HOM3 app in it is among the
+[official images](https://hom3.org/os.html#images).
+
+There's no network, sound, USB, touch or HOM3 Linux in it, and its speed says nothing about a board's.
 
 ## Files you have to fetch yourself
 
@@ -106,6 +121,7 @@ it, and reads nothing: it starts HOM3OS at once. Whoever is on this line has ful
 | `ps` | The threads, and which core each runs on |
 | `sd` | The card: its size and its clock |
 | `temp` | Temperatures and the fan |
+| `random` | Where the random numbers come from, and whether they can be relied on |
 | `fs ls /` | The files of the program image |
 | `hdmi` | Run the monitor's stages again, after a cable change |
 | `panel on` | Light a touch panel that wasn't noticed at the start |

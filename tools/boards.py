@@ -5,7 +5,8 @@
     python3 tools/boards.py --check   change nothing; say what is wrong or out of date
 
 Each board has a folder in os/boards/ with a board.toml. Boards nobody has tried are listed in
-os/boards/untested.toml. Needs Python 3.11 or later and nothing else.
+os/boards/untested.toml, and the boards hom3.org has an official image for in tools/images.toml.
+Needs Python 3.11 or later and nothing else.
 """
 import datetime
 import re
@@ -19,6 +20,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 BOARDS = ROOT / "os" / "boards"
+IMAGES = ROOT / "tools" / "images.toml"
 
 STATUS = {"tested": "Tested", "community": "Community", "in progress": "In progress"}
 FEATURES = [
@@ -83,6 +85,14 @@ def load(problems):
     except (OSError, tomllib.TOMLDecodeError) as e:
         problems.append("os/boards/untested.toml cannot be read: %s" % e)
         untested = {}
+    try:
+        on_sale = tomllib.loads(IMAGES.read_text(encoding="utf-8")).get("on_sale", [])
+    except (OSError, tomllib.TOMLDecodeError) as e:
+        problems.append("tools/images.toml cannot be read: %s" % e)
+        on_sale = []
+    for b in boards:
+        if b.get("image") and b.get("name") not in on_sale:
+            b["image"] = "Next"
     here = {b.get("name", "").lower() for b in boards}
     for chip, makers in untested.items():
         if isinstance(makers, dict):

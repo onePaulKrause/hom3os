@@ -13,7 +13,7 @@ ram_tested = ["16 GB"]
 [works]
 card         = { state = "yes", seen = 2026-12-25 }
 serial       = { state = "yes", seen = 2026-11-16 }
-panel        = { state = "yes", seen = 2026-12-25, note = "MIPI panels of 800 x 1280 with a Goodix GT9271 touch controller. The image has no panel's settings: panel.txt on the card says how to write yours" }
+panel        = { state = "untested", note = "MIPI panels of 800 x 1280 with a Goodix GT9271 touch controller. The image has no panel's settings: panel.txt on the card says how to write yours" }
 hdmi         = { state = "yes", seen = 2026-12-25 }
 mouse        = { state = "yes", seen = 2026-12-25 }
 keyboard     = { state = "yes", seen = 2026-12-25 }

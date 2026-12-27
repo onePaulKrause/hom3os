@@ -256,15 +256,10 @@ pub fn erase(c: &Card, lba: u64) -> Result<(), sd::SdErr> {
     sd::write_block(c, lba, &[0u32; 128])
 }
 
-/// Salt from the counter and the card serial: unique enough for a PIN check.
-pub fn new_record(c: &Card, pin: &[u8], theme: u8) -> Record {
-    let t = crate::time::cntpct();
+/// Its salt is random (random.rs).
+pub fn new_record(pin: &[u8], theme: u8) -> Record {
     let mut salt = [0u8; 16];
-    salt[..8].copy_from_slice(&t.to_le_bytes());
-    salt[8..12].copy_from_slice(&c.cid[0].to_le_bytes());
-    salt[12..16].copy_from_slice(&c.cid[1].to_le_bytes());
-    let d = sha256::digest(&salt);
-    salt.copy_from_slice(&d[..16]);
+    crate::random::fill(&mut salt);
     Record { salt, check: check_value(pin, &salt), theme }
 }
 

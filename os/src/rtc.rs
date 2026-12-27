@@ -51,6 +51,14 @@ pub fn wall_offset() -> u64 {
     unsafe { core::ptr::read_volatile(core::ptr::addr_of!(WALL)) }
 }
 
+/// The time of day from outside (a virtual machine's: the computer's own).
+pub fn known(epoch: u64) {
+    unsafe {
+        core::ptr::write_volatile(core::ptr::addr_of_mut!(WALL), epoch.saturating_sub(uptime_s()));
+        core::ptr::write_volatile(core::ptr::addr_of_mut!(SOURCE), SRC_CHIP);
+    }
+}
+
 pub fn source() -> u8 {
     unsafe { core::ptr::read_volatile(core::ptr::addr_of!(SOURCE)) }
 }

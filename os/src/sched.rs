@@ -480,19 +480,22 @@ pub fn tick() {
     let p = core::ptr::addr_of_mut!(TICKS);
     wv(p, rv(p) + 1);
     let now = time::uptime_ms_raw();
-    let mut woke = false;
-    for tcb in tcbs().iter_mut() {
+    let mut woke = 0u64; // the cores that get a thread to run by it
+    for (i, tcb) in tcbs().iter_mut().enumerate() {
         if (tcb.state == State::Sleeping || tcb.state == State::Blocked) && now >= tcb.wake_ms {
             tcb.state = State::Ready;
             tcb.chan = 0;
             tcb.timed_out = true;
-            woke = true;
+            // In a virtual machine a core woken for nothing takes time from
+            // those that work: only the cores this thread may run on. On a
+            // board every idle core takes a look
+            woke |= if crate::board::VM { eff_affinity(i) } else { CPU_MASK_ALL };
         }
     }
     request();
     // idle cores are woken only when a sleeper became runnable
-    if woke {
-        kick(CPU_MASK_ALL);
+    if woke != 0 {
+        kick(woke);
     }
 }
 

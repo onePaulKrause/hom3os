@@ -25,7 +25,9 @@
 //!   0xAE30_0000..0xAE32_0000  the saved overlay's restore: one card transfer (overlay.rs)
 //!   0xAE40_0000..0xAE42_0000  HOM3 Linux's disk in its window: one card transfer (vblk.rs)
 //!   0xAE50_0000..0xAE58_0000  the module's eMMC as the disk: one transfer whose own memory its DMA cannot reach (emmc.rs)
-//!   0xB000_0000..0xC010_0000  overlay snapshot staging: the point-in-time copy (overlay.rs)
+//!   0xB000_0000..0xC010_0000  overlay snapshot staging: the point-in-time copy (overlay.rs);
+//!                             in a virtual machine 0xAFE0_0000..0xBFF0_0000, and below it
+//!                             0xAF00_0000..0xAF80_0000 is what its monitor shows (virt.rs)
 
 use crate::sched;
 
@@ -232,7 +234,7 @@ extern "C" {
 /// HOM3OS's own code and data: from its entry to the start of its bss.
 fn in_kernel_image(pc: u64) -> bool {
     let lo = _start as *const () as usize as u64;
-    let hi = unsafe { core::ptr::addr_of!(__bss_start) } as usize as u64;
+    let hi = core::ptr::addr_of!(__bss_start) as usize as u64;
     pc >= lo && pc < hi
 }
 
@@ -417,9 +419,7 @@ fn build_stack(name: &str, args: &[&str], envs: &[&str], aux: Option<Aux>) -> us
         envp[i] = push(&b[..l + 1]);
     }
     let mut rnd = [0u8; 16];
-    let t = crate::time::cntpct();
-    rnd[..8].copy_from_slice(&t.to_le_bytes());
-    rnd[8..].copy_from_slice(&(t.rotate_left(29) ^ 0xA5A5_5A5A_1234_5678).to_le_bytes());
+    crate::random::fill(&mut rnd);
     let at_random = push(&rnd);
     let mut words = [0u64; 96];
     let mut k = 0usize;
@@ -452,7 +452,7 @@ fn build_stack(name: &str, args: &[&str], envs: &[&str], aux: Option<Aux>) -> us
             (AT_EUID, 0),
             (AT_GID, 0),
             (AT_EGID, 0),
-            (AT_HWCAP, HWCAP_RK3588),
+            (AT_HWCAP, if crate::board::VM { HWCAP_RK3588 & crate::cpu::features() } else { HWCAP_RK3588 }),
             (AT_CLKTCK, 100),
             (AT_SECURE, 0),
             (AT_RANDOM, at_random),

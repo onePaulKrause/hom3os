@@ -5,17 +5,20 @@
 # HOM3OS
 
 HOM3's own operating system for small ARM computers. The kernel is ours, written in Rust, with no
-Linux underneath. It starts straight into the HOM3 app. HOM3 Linux, built on Armbian, runs beside it
-in a window, or takes the whole machine when you choose it at startup. It isn't on the alpha 1 image
-yet: [linux/](linux/) has what we add to Armbian.
+Linux underneath. The official image starts straight into the HOM3 app. HOM3 Linux, built on Armbian,
+runs beside it in a window, or takes the whole machine when you choose it at startup. It isn't on the
+alpha 1 image yet: [linux/](linux/) has what we add to Armbian.
+
+No board? HOM3OS runs in a window on a PC too.
 
 ## Start here
 
 | You have | Do this |
 |---|---|
-| **A web browser** | [Click through the HOM3 app](https://hom3.org/demo/), which HOM3OS starts into. Nothing to install, no sign-up |
+| **A web browser** | [Click through the HOM3 app](https://hom3.org/demo/), which the official image starts into. Nothing to install, no sign-up |
 | **An Orange Pi 5 Plus** | [Get the official image](https://hom3.org/os.html#images), from $1. Write it to a card and start it, with an HDMI monitor, a mouse and a keyboard |
-| **A PC with Ubuntu, or WSL** | [Compile HOM3OS yourself](os/README.md#build-it): the kernel, the boot loader and a card. Or [build our page engine](engine/README.md#try-it-on-a-pc) and draw a page with it, with no board |
+| **A PC or a Mac** | [Get HOM3OS in a window](https://hom3.org/os.html#images). It runs in QEMU, a free program, and changes nothing on your computer |
+| **A PC with Ubuntu, or WSL** | [Compile HOM3OS and run it in a window](os/README.md#without-a-board), in QEMU. The whole system comes out as a zip of less than 1 MB. Or [make a card](os/README.md#build-it) for an Orange Pi 5 Plus. Both have HOM3OS's own screens and terminal, but not the app. Or [build our page engine](engine/README.md#try-it-on-a-pc) and draw a page with it |
 | **A Windows, Mac or Linux PC** | [Run the HOM3 app](https://github.com/onePaulKrause/hom3-desktop) itself, free for personal use |
 | **Another RK3588 board** | [Look it up](BOARDS.md), then [bring HOM3OS to it](PORTING.md) under your name |
 
@@ -30,7 +33,7 @@ Code, for you to read, build and change. There is no image in this repository.
 
 | Folder | What it is | Start here |
 |---|---|---|
-| **[os/](os/)** | The operating system: kernel, drivers, shell, board files, and the build that makes a card | [os/README.md](os/README.md) |
+| **[os/](os/)** | The operating system: kernel, drivers, shell, board files, and the builds for a card and for a window on a PC | [os/README.md](os/README.md) |
 | **[linux/](linux/)** | HOM3 Linux: what we add to Armbian, and the kernel for HOM3OS's window | [linux/README.md](linux/README.md) |
 | **[engine/](engine/)** | Our own page engine, written in Rust. It draws the HOM3 app on HOM3OS, and it runs on a PC too | [engine/README.md](engine/README.md) |
 

@@ -65,6 +65,7 @@ pub enum Action {
     FanAuto,
     /// `temp`: temperatures, fan, over-temperature limits
     Temp,
+    Random,
     /// `cpu`: each core cluster's clock and voltage
     Cpu,
     /// `boot`: 0 show the next system, 1 HOM3 Linux now, 2 HOM3OS next
@@ -357,6 +358,7 @@ pub fn parse(line: &[u8]) -> Action {
             _ => Action::Unknown,
         },
         b"temp" => Action::Temp,
+        b"random" => Action::Random,
         b"cpu" => Action::Cpu,
         b"py" => {
             let (rest, n) = rest_after(line, 2);

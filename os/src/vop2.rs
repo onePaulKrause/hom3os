@@ -162,11 +162,17 @@ impl Vop {
     /// What was written for this port and its windows takes effect with the
     /// next frame.
     pub fn cfg_done(&self) {
+        if crate::board::VM {
+            return crate::virt::commit();
+        }
         rmw(self.base + COMMIT, 0, 1 << 15 | pair(1 << self.vp, 1 << self.vp));
     }
 
     /// Has the last commit taken effect?
     pub fn cfg_latched(&self) -> bool {
+        if crate::board::VM {
+            return crate::virt::taken();
+        }
         rd(self.base + COMMIT) & 1 << self.vp == 0
     }
 
@@ -351,6 +357,13 @@ impl Vop {
 
     /// Another buffer for a window (at the next commit).
     pub fn set_addr(&self, win: &Win, addr: u32) {
+        if crate::board::VM {
+            // (the one window a virtual machine's monitor has)
+            if win.id == ESMART0.id {
+                crate::virt::picture(addr as usize);
+            }
+            return;
+        }
         wr(self.base + win.base + W_ADDRESS, addr);
     }
 
@@ -366,6 +379,12 @@ impl Vop {
     /// A picture of `sw` x `sh` pixels (four bytes each, `pitch` bytes a line)
     /// shown at (x, y) as `dw` x `dh`. Going down across, `dw` is even.
     pub fn window_scaled(&self, win: &Win, fb: u32, sw: u32, sh: u32, pitch: u32, x: u32, y: u32, dw: u32, dh: u32) {
+        if crate::board::VM {
+            if win.id == ESMART0.id {
+                crate::virt::window(fb as usize, sw as usize, sh as usize, pitch as usize, x as usize, y as usize, dw as usize, dh as usize);
+            }
+            return;
+        }
         let w = self.base + win.base;
         rmw(w + W_BUS, 1 << 1, win.bus << 1);
         rmw(w + W_FETCH, 1 << 31 | 0x1F << 12 | 0x1F << 4, win.reads_as.1 << 12 | win.reads_as.0 << 4);

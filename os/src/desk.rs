@@ -18,6 +18,8 @@
 //!        toggle select divider spacer badge progress image
 //! Styles: h1 h2 sub muted accent warn ok bad mono head primary secret
 
+use core::sync::atomic::{AtomicBool, Ordering};
+
 use crate::draw::{Canvas, Rect};
 use crate::font::{self, Font};
 use crate::ui::Theme;
@@ -1159,7 +1161,7 @@ extern "C" fn fetch_thread() {
 }
 
 fn request(path: &[u8], post: bool, keep: bool) -> bool {
-    if fstate() != F_IDLE || path.is_empty() || path.len() > PATH_MAX {
+    if fstate() != F_IDLE || path.is_empty() || path.len() > PATH_MAX || ALONE.load(Ordering::Acquire) {
         return false;
     }
     unsafe {
@@ -1505,6 +1507,13 @@ fn load(keep: bool) {
     let root = if p.peek() == b'{' { p.node(0, K_COLUMN) } else { NONE };
     if !p.ok || root == NONE || nodes()[root as usize].kind != K_SCREEN {
         s.root = NONE;
+        if (301..=308).contains(&status) {
+            // it sends whoever has not given the PIN to its own door
+            s.failed = false;
+            msg_clear();
+            msg_add(b"The HOM3 app is locked. Its own page asks for the PIN: HOM3, above, goes back to it.");
+            return;
+        }
         s.failed = true;
         let mut num = [0u8; 20];
         let nl = fmt_u(status as u64, &mut num);
@@ -1543,6 +1552,25 @@ pub fn start() -> bool {
     msg_clear();
     msg_add(b"waiting for the HOM3 app to start ...");
     sched::spawn("desk", 1, fetch_thread).is_some()
+}
+
+/// This card has HOM3OS alone: there is no app whose pages the HOM3 and MESH
+/// tabs could show, and they say so instead of waiting for one.
+static ALONE: AtomicBool = AtomicBool::new(false);
+/// The tab in view has to be drawn again for it.
+static AGAIN: AtomicBool = AtomicBool::new(false);
+
+pub fn alone() {
+    ALONE.store(true, Ordering::Release);
+    no_app();
+    AGAIN.store(true, Ordering::Release);
+}
+
+fn no_app() {
+    msg_clear();
+    msg_add(b"This is HOM3OS alone. The HOM3 app, whose pages these two tabs show, comes with the image \"HOM3OS with the HOM3 app\": hom3.org");
+    st().reload_pending = false;
+    st().failed = false;
 }
 
 /// Make `view` (0 = HOM3, 1 = MESH) the active desk tab. Its first visit
@@ -1586,6 +1614,9 @@ pub fn show(view: usize, home: &[u8]) -> bool {
     msg_clear();
     msg_add(b"loading ...");
     s.reload_pending = true;
+    if ALONE.load(Ordering::Acquire) {
+        no_app();
+    }
     true
 }
 
@@ -1605,7 +1636,7 @@ pub fn app_ready() -> bool {
 
 /// Main-loop hook: completed fetches and timed refreshes. True = repaint.
 pub fn poll(now_ms: u64) -> bool {
-    let mut repaint = false;
+    let mut repaint = AGAIN.swap(false, Ordering::AcqRel);
     if fstate() == F_DONE && rd(core::ptr::addr_of!(F_VIEW)) != st().view {
         set_fstate(F_IDLE); // answer for the other tab: drop it
         st().reload_pending = true;

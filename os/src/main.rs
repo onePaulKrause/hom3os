@@ -67,6 +67,7 @@ mod net;
 mod overlay;
 mod panel;
 mod proc;
+mod random;
 mod ramfs;
 mod repl;
 mod rtc;
@@ -78,6 +79,8 @@ mod memmap;
 mod isolation;
 mod rga;
 mod usb;
+mod virt;
+mod virtio;
 mod xhci;
 mod screen;
 mod smp;
@@ -103,20 +106,20 @@ use core::panic::PanicInfo;
 use draw::Canvas;
 
 // ---- fallback board config (used only if the DTB lacks the info) -----------
-const UART_FALLBACK: usize = 0xFEB5_0000; // RK3588 UART2 debug console
+const UART_FALLBACK: usize = if board::VM { virt::UART } else { 0xFEB5_0000 }; // RK3588 UART2 debug console
 const UART_LSR: usize = 0x14;             // ns16550 with reg-shift 2
 const LSR_THRE: u32 = 1 << 5;
 const LSR_DR: u32 = 1 << 0;
 /// The console's bytes the main loop takes in one pass.
 const CONSOLE_PASS: u32 = 4096;
-// PL011 (QEMU virt): DR@0x00, FR@0x18, FR.TXFF = bit 5, FR.RXFE = bit 4
+// PL011 (a virtual machine's): DR@0x00, FR@0x18, FR.TXFF = bit 5, FR.RXFE = bit 4
 const PL011_FR: usize = 0x18;
 const PL011_TXFF: u32 = 1 << 5;
 const PL011_RXFE: u32 = 1 << 4;
 // -----------------------------------------------------------------------------
 
 static mut UART_BASE: usize = UART_FALLBACK;
-static mut UART_PL011: bool = false;
+static mut UART_PL011: bool = board::VM;
 
 // Framebuffer carve-out from the linker script: 2 MB aligned, right after the
 // image (inside __image_size, so booti keeps U-Boot's hands off it).
@@ -140,7 +143,11 @@ core::arch::global_asm!(
     .section .text.boot
     .globl _start
 _start:
+    .if {vm}
+    b       _vm_entry               // a virtual machine: what comes first is in virt.rs
+    .else
     b       _entry
+    .endif
     .long   0
     .quad   0
     .quad   __image_size
@@ -151,6 +158,7 @@ _start:
     .ascii  "ARM\x64"
     .long   0
 
+    .globl _entry
 _entry:
     mov     x19, x0                 // DTB pointer from the bootloader
     adr     x1, _start              // where we actually are
@@ -199,13 +207,14 @@ _park:
     wfe
     b       _park
     .ltorg
-"#
+"#,
+    vm = const board::VM as u32
 );
 
 #[inline(always)]
-fn mmio_r(a: usize) -> u32 { unsafe { core::ptr::read_volatile(a as *const u32) } }
+fn mmio_r(a: usize) -> u32 { mmio::rd(a) }
 #[inline(always)]
-fn mmio_w(a: usize, v: u32) { unsafe { core::ptr::write_volatile(a as *mut u32, v) } }
+fn mmio_w(a: usize, v: u32) { mmio::raw_wr(a, v) }
 
 // Boot detail: bring-up probing (the PMIC's bus search, pin reports) stays off
 // the console unless the boot line asks for it (hom3os.verbose). Per core, so
@@ -1192,13 +1201,14 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
     exc::install(el_n);
 
     // 2. Console UART from the DTB (falls back to the compiled-in base).
+    let dtb = if board::VM { virt::tree_aside(dtb) } else { dtb };
     let tree = unsafe { fdt::Fdt::from_ptr(dtb) };
     // the memory map U-Boot gave HOM3OS: what HOM3 Linux gets when HOM3OS starts it
     let mut boot_mem = [(0u64, 0u64); 8];
     let boot_mem_n = tree.as_ref().map_or(0, |t| t.memory_ranges(&mut boot_mem));
     if let Some(f) = tree.as_ref() {
         if let Some((base, pl011)) = f.uart() {
-            unsafe { UART_BASE = base as usize; UART_PL011 = pl011; }
+            unsafe { UART_BASE = if board::VM { virt::reg(base) } else { base as usize }; UART_PL011 = pl011; }
         }
     }
 
@@ -1260,15 +1270,36 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
         }
     }
     let mut ranges = [(0u64, 0u64); 8];
-    let nranges = tree.as_ref().map(|f| f.memory_ranges(&mut ranges)).unwrap_or(0);
+    let mut nranges = tree.as_ref().map(|f| f.memory_ranges(&mut ranges)).unwrap_or(0);
+    if board::VM {
+        nranges = virt::memory(&mut ranges, nranges);
+        let top = ranges[..nranges].iter().map(|r| r.0 + r.1).max().unwrap_or(0);
+        if top < virt::NEEDS {
+            puts("\nHOM3OS needs more memory than this virtual machine has: start it with `-m ");
+            put_u64((virt::NEEDS >> 20).div_ceil(256) * 256);
+            puts("` or more.\n");
+            loop {
+                unsafe { core::arch::asm!("wfi") };
+            }
+        }
+        if !gic::there() {
+            puts("\nHOM3OS needs the interrupt controller GICv3, and this virtual machine has an older one: start it with `-machine virt,gic-version=3`.\n");
+            loop {
+                unsafe { core::arch::asm!("wfi") };
+            }
+        }
+    }
     if !want_mmu {
         puts("mmu: off (hom3os.mmu=off)\n");
     } else if nranges == 0 {
         puts("mmu: no /memory ranges in DTB, staying off\n");
-    } else if mmu::is_on(el_n) {
+    } else if mmu::is_on(el_n) && !board::VM {
         puts("mmu: already on\n");
     } else {
-        match mmu::enable(&ranges[..nranges], &[(fb_start as u64, dma_end as u64), (hdmi_start as u64, hdmi_end as u64)], el_n) {
+        // (a virtual machine's devices see what the cores see: nothing there
+        // has to stay out of the caches)
+        let nc: &[(u64, u64)] = if board::VM { &[] } else { &[(fb_start as u64, dma_end as u64), (hdmi_start as u64, hdmi_end as u64)] };
+        match mmu::enable(&ranges[..nranges], nc, el_n) {
             Ok(()) => {
                 puts("mmu: ON at boot, caches live; fb ");
                 put_hex(fb_start as u64);
@@ -1282,7 +1313,7 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                 put_hex(hdmi_start as u64);
                 puts("..");
                 put_hex(hdmi_end as u64);
-                puts(" non-cacheable\n");
+                puts(if board::VM { "\n" } else { " non-cacheable\n" });
             }
             Err(e) => {
                 puts("mmu: refused: ");
@@ -1346,6 +1377,16 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
         None => {
             if !want_display {
                 puts("display: off (hom3os.display=off) — UART terminal only\n");
+            } else if board::VM {
+                // HOM3OS's own screen in memory, and the monitor that shows it
+                let cv = Canvas { fb: fb_start as *mut u32, w: panel::HACTIVE as usize, h: panel::VACTIVE as usize, stride: panel::HACTIVE as usize };
+                draw::boot_screen(&cv);
+                screen::set_panel(cv.fb as usize, cv.w, cv.h, cv.stride);
+                screen::set_back_buffer(fb2_start, fb2_end - fb2_start);
+                if virt::monitor(args, (cv.fb as usize, cv.w, cv.h, cv.stride)) {
+                    canvas = Some(cv);
+                }
+                t_light = time::cntpct();
             } else if !rk3588 {
                 puts("display: no simple-framebuffer and not an RK3588 — UART terminal only\n");
             } else {
@@ -1395,6 +1436,17 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
         }
     }
 
+    if board::VM {
+        virtio::room(dma_start, dma_end);
+        let now = virt::wall_clock();
+        rtc::known(now);
+        let mut b = [0u8; 19];
+        let n = rtc::format(now, &mut b);
+        puts("    clock: ");
+        puts(core::str::from_utf8(&b[..n]).unwrap_or("?"));
+        puts(" UTC, the computer's own\n");
+    }
+
     // Real-time clock: the board's battery-backed clock chip,
     // found through the device tree. Without it wall time starts at the build date.
     if rk3588 {
@@ -1427,11 +1479,15 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
     let mut card: Option<sd::Card> = None;
     let mut vault_lba: u64 = 0;
     let mut vault_rec: Option<vault::Record> = None;
-    if rk3588 && !has_opt(args, b"sd=off") {
+    // a board with no card slot, and this start not from the eMMC: another
+    // boot loader started HOM3OS there (install.rs, HOM3 new from the stick).
+    // The card's lines are not touched: on such a board they lead nowhere
+    let no_slot = false;
+    if (rk3588 || board::VM) && !no_slot && !has_opt(args, b"sd=off") {
         puts(if on_emmc { "\n== the module's eMMC and vault\n" } else { "\n== card and vault\n" });
         puts("    sha256 self-test: ");
         puts(if sha256::self_test() { "ok\n" } else { "FAILED\n" });
-        let (r, f) = exc::guarded(|| if on_emmc { sd::open_emmc((dma_start, dma_end)) } else { sd::init() });
+        let (r, f) = exc::guarded(|| if board::VM { sd::open_virtual() } else if on_emmc { sd::open_emmc((dma_start, dma_end)) } else { sd::init() });
         if let Some(f) = f { exc::report(&f); }
         match r {
             Err(e) => {
@@ -1616,12 +1672,12 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
     }
 
     // 5c. Interrupts, timer, preemptive threads (bus faults stay guarded).
-    if rk3588 && want_sched {
+    if (rk3588 || board::VM) && want_sched {
         mark("sound and HDMI");
         puts("\n== interrupts, timer, threads\n");
         gic::init(el_n);
         sched::start(el_n);
-        let audio_thread = sched::spawn("audio", 2, audio::thread_entry);
+        let audio_thread = if board::VM { None } else { sched::spawn("audio", 2, audio::thread_entry) };
         time::delay_ms(30);
         let ticks = sched::ticks();
         puts("    ticks after 30 ms: ");
@@ -1638,6 +1694,7 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
             let tree_irq = tree.as_ref().and_then(|f| f.uart_irq());
             let chip_irq = if unsafe { UART_PL011 } { None } else { rk3588::uart_intid(unsafe { UART_BASE }) };
             match tree_irq.or(chip_irq) {
+                Some(_) if unsafe { UART_PL011 } => puts("    console: a PL011, read by asking\n"),
                 Some(intid) => {
                     gic::set_uart_intid(intid);
                     uart_rx_irq_enable(intid);
@@ -1661,12 +1718,15 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
             }
             // the other cores join the scheduler (before any program starts);
             // `hom3os.smp=off` keeps everything on core 0
-            if rk3588 && !has_opt(args, b"smp=off") && mmu::is_on(el_n) {
+            if (rk3588 || board::VM) && !has_opt(args, b"smp=off") && mmu::is_on(el_n) {
                 if let Some(f) = tree.as_ref() {
                     let (mask, big, little) = smp::start_secondaries(f, f.psci_hvc());
                     let n = mask.count_ones();
                     puts("    cores: ");
                     put_dec(n);
+                    if board::VM {
+                        puts(" running threads, as many as the machine was given (`-smp`; eight at the most)\n");
+                    } else {
                     puts(" running threads (");
                     put_dec(big);
                     puts(" Cortex-A76, ");
@@ -1674,6 +1734,7 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                     puts(" Cortex-A55); kernel work and device interrupts on core 0\n");
                     if n < 8 {
                         puts("    cores: not all eight came online; the missing ones stay off\n");
+                    }
                     }
                 }
             } else if rk3588 {
@@ -1736,9 +1797,22 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
         // process isolation, phase 1: the EL0 road opened and proven (isolation.rs)
         isolation::init(has_opt(args, b"isolation=off"));
     }
+    if board::VM {
+        VERBOSE.store(has_opt(args, b"verbose"), core::sync::atomic::Ordering::Relaxed);
+        virtio::say();
+        if virtio::open_inputs() == 0 {
+            puts("    machine: no mouse and no keyboard (`-device virtio-tablet-device -device virtio-keyboard-device`)\n");
+        }
+    }
+    // random numbers, before the first program asks for any (random.rs). The
+    // chip's own generator is left alone by hom3os.rng=off, and by the recovery
+    // entries' hom3os.cpufreq=off (its clock is asked for the same way)
+    let chip_rng = !has_opt(args, b"rng=off") && !has_opt(args, b"cpufreq=off");
+    random::start(dtb, card.as_ref().filter(|_| vault_lba != 0).map(|c| (c, vault_lba)), chip_rng);
     let mut full = true;
     let mut next_touch_ms: u64 = 0;
     let mut next_usb_ms: u64 = 0;
+    let mut next_chance_ms: u64 = 60_000;
     let mut next_desk_check: u64 = 0;
     let mut desk_tab: usize = 0;
     let mut desk_live = false;
@@ -1776,6 +1850,9 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
     // 5f. The filesystem image, behind the glass: fastest safe card
     // clock, then the sorted table into RAM, then the app server if the
     // image carries /etc/hom3os/app (hom3os.app=off in bootargs skips it).
+    if card.is_none() {
+        desk::alone();
+    }
     if let Some(c) = card.as_ref() {
         mark("isolation");
         puts("\n== system image\n");
@@ -1785,8 +1862,9 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
         // back the same as a slow reference read; the facts into the log.
         // hom3os.cardclock=off, and the recovery entries' hom3os.cpufreq=off,
         // leave the clock as the boot loader set it
-        // (the module's eMMC as the disk runs at its own mode's rate already)
-        if !c.emmc {
+        // (the module's eMMC as the disk runs at its own mode's rate already,
+        // and a virtual machine's disk has none)
+        if !c.emmc && !board::VM {
             let keep_card_clock = has_opt(args, b"cardclock=off") || has_opt(args, b"cpufreq=off");
             if !keep_card_clock {
                 cpufreq::card_clocks_init(dtb, sd::BASE as u64);
@@ -1807,6 +1885,9 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                 puts("    h3fs: ");
                 puts(e);
                 puts("\n");
+                if e == h3fs::NONE {
+                    desk::alone();
+                }
             }
         }
         mark("image");
@@ -1991,6 +2072,7 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                         puts("  cpu                 each core cluster's clock and voltage now\n");
                         puts("  boot [hom3os]       next start: show it / make it HOM3OS again\n");
                         puts("  temp                temperatures, fan, over-temperature limits\n");
+                        puts("  random              where the random numbers come from, and whether they can be relied on\n");
                         puts("  fan <0-100> | auto  hold the fan at a speed / hand it back to the temperature\n");
                         puts("  cores         start each other core once: type, EL, start time, speed (then off again)\n");
                         puts("  fs save | fs load | fs drop   keep the overlay on the card / restore it / erase the snapshot\n");
@@ -2205,7 +2287,21 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                     }
                     repl::Action::FsCat(path, n) => {
                         let p = core::str::from_utf8(&path[..n]).unwrap_or("/");
+                        // what was written since lies over the image
+                        let mut npb = [0u8; ramfs::PATH_MAX + 1];
+                        let nl = ramfs::normalize(p, &mut npb);
+                        let over = ramfs::find(&npb[..nl]).and_then(|k| ramfs::node(k).map(|d| (k, d)));
                         match (card.as_ref(), h3fs::resolve(p, false)) {
+                            _ if over.is_some() => match over {
+                                Some((k, d)) if d.kind == ramfs::Kind::File => {
+                                    let mut buf = [0u8; 2048];
+                                    let got = ramfs::read(k, 0, &mut buf);
+                                    puts(core::str::from_utf8(&buf[..got]).unwrap_or("(binary)"));
+                                    puts(if ramfs::size(k) > 2048 { "\n...\n" } else { "\n" });
+                                }
+                                Some((_, d)) if d.kind == ramfs::Kind::Dir => puts("fs: a folder\n"),
+                                _ => puts("fs: no such file\n"),
+                            },
                             (Some(c), Some(e)) if e.kind == h3fs::Kind::File => {
                                 let mut buf = [0u8; 2048];
                                 match h3fs::read_range(c, &e, 0, &mut buf) {
@@ -2417,6 +2513,7 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                         puts("%\n");
                     }
                     repl::Action::Temp => thermal::report(),
+                    repl::Action::Random => random::again(),
                     repl::Action::About => puts(words::ABOUT),
                     repl::Action::Emmc => {
                         let (_, f) = exc::guarded(|| emmc::command());
@@ -2879,6 +2976,15 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
             full = true;
             last_s = u64::MAX;
         }
+        // a virtual machine's mouse, keyboard and monitor
+        if board::VM {
+            virtio::poll_inputs();
+            virt::service(now_ms);
+        }
+        if now_ms >= next_chance_ms {
+            next_chance_ms = now_ms + 60_000;
+            random::minute();
+        }
         // USB keyboards and mice: their reports, and the ports every half
         // second, whichever screen is up. With a program's page up its keys
         // and pointer reach it as events (usb.rs -> screen.rs); with
@@ -3074,7 +3180,7 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                     ui::Action::PinSet(pin) => {
                         match (card.as_ref(), vault_lba) {
                             (Some(c), lba) if lba != 0 => {
-                                let rec = vault::new_record(c, &pin, uis.theme as u8);
+                                let rec = vault::new_record(&pin, uis.theme as u8);
                                 match vault::save(c, lba, &rec) {
                                     Ok(()) => { vault_rec = Some(rec); uis.persistent = true; puts("vault: PIN stored on the card\n> "); }
                                     Err(e) => { puts("vault: could not write ("); puts(e.as_str()); puts(")\n> "); }
@@ -3218,7 +3324,7 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                                 ui::Action::PinSet(pin) => {
                                     match (card.as_ref(), vault_lba) {
                                         (Some(c), lba) if lba != 0 => {
-                                            let rec = vault::new_record(c, &pin, uis.theme as u8);
+                                            let rec = vault::new_record(&pin, uis.theme as u8);
                                             match vault::save(c, lba, &rec) {
                                                 Ok(()) => { vault_rec = Some(rec); uis.persistent = true; puts("vault: PIN stored on the card\n> "); }
                                                 Err(e) => { puts("vault: could not write ("); puts(e.as_str()); puts(")\n> "); }
@@ -3375,7 +3481,7 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
                 threads_on: sched::enabled(),
                 ticks: sched::ticks(),
                 panel: canvas.as_ref().map(|c| (c.w, c.h)).unwrap_or((0, 0)),
-                hdmi: hdmi_cv.map(|c| (c.w, c.h)),
+                hdmi: if board::VM { virt::shows() } else { hdmi_cv.map(|c| (c.w, c.h)) },
                 touch_ok: staged.as_ref().map(|s| s.touch.is_some()).unwrap_or(false),
                 audio_ok: staged.as_ref().map(|s| s.audio).unwrap_or(false),
                 last_tap: last_touch.map(|p| (p.x, p.y)),
@@ -3393,7 +3499,11 @@ pub extern "C" fn kmain(dtb: *const u8) -> ! {
             }
             full = false;
         }
-        core::hint::spin_loop();
+        if board::VM {
+            sched::sleep_ms(4); // the computer has other things to do as well
+        } else {
+            core::hint::spin_loop();
+        }
     }
 }
 

@@ -20,5 +20,7 @@ codegen-units = 1
 [features]
 opi5plus = []
 ok3588c = []
+# a virtual machine, QEMU's "virt" (src/virt.rs)
+vm = []
 
 [dependencies]

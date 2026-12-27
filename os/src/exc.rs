@@ -162,9 +162,9 @@ exc_sync_\el:
     mrs x0, sp_el0
     b 9f
 8:
-    // this core's fault stack: FAULT_STACKS + (core + 1) * 16 KiB (core = MPIDR.Aff1)
+    // this core's fault stack: FAULT_STACKS + (core + 1) * 16 KiB (core: board::CORE_SHIFT)
     mrs x0, mpidr_el1
-    ubfx x0, x0, #8, #8
+    ubfx x0, x0, #{core}, #8
     add x0, x0, #1
     lsl x0, x0, #14
     mov sp, x0
@@ -254,7 +254,8 @@ hv_launch:
     mov sp, x0
     restore_frame el2
     eret
-"#
+"#,
+    core = const crate::board::CORE_SHIFT
 );
 
 extern "C" {

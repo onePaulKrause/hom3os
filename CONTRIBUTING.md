@@ -8,7 +8,7 @@
 | Bring up a board | [PORTING.md](PORTING.md), then a "Port a board" issue |
 | Write a driver | See "Drivers we need" in [BOARDS.md](BOARDS.md), and open an issue before you start |
 | Work on HOM3 Linux | [linux/README.md](linux/README.md) |
-| Work without a board | The page engine builds and runs on a PC: [engine/README.md](engine/README.md) |
+| Work without a board | HOM3OS runs in a window on a PC: [os/README.md](os/README.md#without-a-board). So does the page engine: [engine/README.md](engine/README.md) |
 | Take it your own way | Fork it. The rules are below |
 | Use it in a company, or sell hardware with it | You need a license from HOM3: contact@hom3.org |
 

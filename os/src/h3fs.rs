@@ -223,11 +223,14 @@ pub fn child_start(dir: &[u8]) -> usize {
     }
 }
 
+/// What `mount` says of a card with no system image on it (HOM3OS alone).
+pub const NONE: &str = "no h3fs.img in the program store";
+
 /// Mount from the store entry named h3fs.img: read header + table into RAM.
 pub fn mount(c: &Card) -> Result<usize, &'static str> {
     let e = match store::find(c, "h3fs.img") {
         Ok(Some(e)) => e,
-        Ok(None) => return Err("no h3fs.img in the program store"),
+        Ok(None) => return Err(NONE),
         Err(_) => return Err("program store unreadable"),
     };
     let mut hdr = [0u32; 128];

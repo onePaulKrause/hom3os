@@ -414,7 +414,7 @@ pub fn cores_test(fdt: &Fdt, use_hvc: bool, el: u64) {
     put_dec((b0 * 1_000_000 / f) as u32);
     puts(" us (clock speeds as the firmware left them: no frequency scaling yet)\n");
 
-    let entry = _sec_entry as *const () as usize as u64;
+    let entry = if crate::board::VM { crate::virt::core_entry() } else { _sec_entry as *const () as usize as u64 };
     let (mut started, mut others) = (0u32, 0u32);
     for i in 0..n {
         let (mpidr, a76) = cpus[i];
@@ -569,7 +569,7 @@ pub fn start_secondaries(fdt: &Fdt, use_hvc: bool) -> (u64, u32, u32) {
     SCHED_MODE.store(true, core::sync::atomic::Ordering::Release);
     dcache(core::ptr::addr_of!(SEC_PARAMS) as u64, core::mem::size_of::<SecParams>() as u64, false);
     dcache(core::ptr::addr_of!(SLOTS) as u64, (NCPU * 64) as u64, false);
-    let entry = _sec_entry as *const () as usize as u64;
+    let entry = if crate::board::VM { crate::virt::core_entry() } else { _sec_entry as *const () as usize as u64 };
     let f = time::cntfrq().max(1);
     let (mut mask, mut big, mut little) = (1u64, 0u32, 1u32);
     for i in 0..n {
@@ -577,7 +577,7 @@ pub fn start_secondaries(fdt: &Fdt, use_hvc: bool) -> (u64, u32, u32) {
         if mpidr & 0xFF_FFFF == me & 0xFF_FFFF {
             continue;
         }
-        let c = ((mpidr >> 8) & 0x7) as usize;
+        let c = ((mpidr >> crate::board::CORE_SHIFT) & 0x7) as usize;
         if crate::sched::reserve_idle(c).is_none() {
             continue;
         }
@@ -585,7 +585,7 @@ pub fn start_secondaries(fdt: &Fdt, use_hvc: bool) -> (u64, u32, u32) {
             crate::sched::release_idle(c);
             continue;
         }
-        let deadline = time::cntpct() + f / 10; // 100 ms
+        let deadline = time::cntpct() + if crate::board::VM { 2 * f } else { f / 10 }; // 100 ms; a busy computer may take longer
         let mut st = 0;
         while time::cntpct() < deadline {
             dcache(core::ptr::addr_of!(SLOTS) as u64 + (c * 64) as u64, 64, true);

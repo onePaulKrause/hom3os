@@ -15,10 +15,11 @@
 //! CPU path for that operation. /dev/hom3/rga exists only when the block is
 //! usable at all.
 //!
-//! Sources: drivers/media/platform/rockchip/rga/rga-hw.h and rga-hw.c in Linux
-//! (register map, command buffer, start sequence, scaling factors, formats:
-//! DRM XRGB8888 is the hardware's XBGR8888 with the red/blue swap, ARGB8888 its
-//! ABGR8888 with the swap); the RGA2 at 0xFDB8_0000 in the VDPU power domain.
+//! Where the facts come from: the register map, the command buffer, the start
+//! sequence, the scaling factors and the formats are the hardware's, looked up
+//! in Linux's driver for this block (rga-hw.h, rga-hw.c). DRM's XRGB8888 is the
+//! hardware's XBGR8888 with red and blue swapped, ARGB8888 its ABGR8888 with
+//! the swap. The RGA2 is at 0xFDB8_0000, in the VDPU power domain.
 
 use crate::mmio::{rd, wr};
 use crate::rk3588 as soc;

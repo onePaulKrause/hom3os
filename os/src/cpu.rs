@@ -21,6 +21,9 @@ use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 
 pub const NCPU: usize = 8;
 const NONE: u32 = 0xFF;
+/// How the owner's name is taken off: in a virtual machine that alone gives the
+/// lock away (`lock`), on a board the next ticket does.
+const FREE: Ordering = if crate::board::VM { Ordering::Release } else { Ordering::Relaxed };
 
 static SMP: AtomicBool = AtomicBool::new(false);
 static ONLINE: AtomicU32 = AtomicU32::new(1);
@@ -33,13 +36,15 @@ static OWNER: AtomicU32 = AtomicU32::new(NONE);
 static SINCE: AtomicU64 = AtomicU64::new(0);
 static TAG: AtomicU64 = AtomicU64::new(0);
 static SAID: AtomicU32 = AtomicU32::new(u32::MAX); // the ticket last reported (once per hold)
-/// A waiter reports after this long (the counter runs at 24 MHz).
-const REPORT_TICKS: u64 = 2 * 24_000_000;
+/// The counter's ticks a second: 24 MHz on the RK3588, any number in a virtual
+/// machine. A waiter reports after two seconds.
+#[inline]
+fn hertz() -> u64 {
+    if crate::board::VM { crate::time::cntfrq().max(1000) } else { 24_000_000 }
+}
 
 fn counter() -> u64 {
-    let v: u64;
-    unsafe { core::arch::asm!("mrs {}, cntpct_el0", out(reg) v) };
-    v
+    crate::time::raw()
 }
 
 /// What the holder is doing, for a waiter's report: (kind << 56) | detail.
@@ -95,13 +100,50 @@ fn say(held_ms: u64, core: u32, tag: u64) {
 }
 static mut DEPTH: [u32; NCPU] = [0; NCPU];
 
+/// What this processor can do beyond the first ARMv8, as Linux's HWCAP bits
+/// say it, read from its own identification registers: a virtual machine's
+/// may be an older one than the RK3588's. (The bits a board's list has and
+/// this does not look at are given as there: AArch64 always has them, or
+/// programs do not go by them.)
+pub fn features() -> u64 {
+    let (isar0, isar1, pfr0): (u64, u64, u64);
+    unsafe {
+        core::arch::asm!("mrs {}, id_aa64isar0_el1", out(reg) isar0);
+        core::arch::asm!("mrs {}, id_aa64isar1_el1", out(reg) isar1);
+        core::arch::asm!("mrs {}, id_aa64pfr0_el1", out(reg) pfr0);
+    }
+    let f = |r: u64, at: u32| r >> at & 0xF;
+    // (bit, there)
+    let asked = [
+        (3, f(isar0, 4) >= 1),   // AES
+        (4, f(isar0, 4) >= 2),   // PMULL
+        (5, f(isar0, 8) >= 1),   // SHA1
+        (6, f(isar0, 12) >= 1),  // SHA2
+        (7, f(isar0, 16) >= 1),  // CRC32
+        (8, f(isar0, 20) >= 2),  // atomics in one instruction
+        (9, f(pfr0, 16) == 1),   // half precision
+        (10, f(pfr0, 20) == 1),  // half precision, vectors
+        (12, f(isar0, 28) >= 1), // RDM
+        (15, f(isar1, 20) >= 1), // LRCPC
+        (16, f(isar1, 0) >= 1),  // DC CVAP
+        (20, f(isar0, 44) >= 1), // dot product
+    ];
+    let mut v = u64::MAX;
+    for (bit, there) in asked {
+        if !there {
+            v &= !(1 << bit);
+        }
+    }
+    v
+}
+
 /// This core's number, as Linux numbers them on the RK3588 (MPIDR Aff1):
-/// 0-3 the A55s, 4-7 the A76s.
+/// 0-3 the A55s, 4-7 the A76s. (A virtual machine's count is in Aff0.)
 #[inline]
 pub fn id() -> usize {
     let m: u64;
     unsafe { core::arch::asm!("mrs {}, mpidr_el1", out(reg) m) };
-    ((m >> 8) & 0x7) as usize
+    ((m >> crate::board::CORE_SHIFT) & 0x7) as usize
 }
 
 /// Multi-core is running (the lock is real).
@@ -135,19 +177,32 @@ pub fn lock() {
         unsafe { core::ptr::write_volatile(p, core::ptr::read_volatile(p) + 1) };
         return;
     }
-    let ticket = NEXT.fetch_add(1, Ordering::Relaxed);
+    // On a board the cores get it in the order they asked. A virtual machine's
+    // cores are threads of the computer it runs on, which stops them as it
+    // needs its own: the one whose turn it is may not be running, and all the
+    // others would wait for it. There, whichever core runs and finds it free
+    // has it.
+    let ticket = if crate::board::VM { 0 } else { NEXT.fetch_add(1, Ordering::Relaxed) };
+    let mine = || {
+        if crate::board::VM {
+            OWNER.load(Ordering::Relaxed) == NONE && OWNER.compare_exchange(NONE, me, Ordering::Acquire, Ordering::Relaxed).is_ok()
+        } else {
+            SERVING.load(Ordering::Acquire) == ticket
+        }
+    };
     let t0 = counter();
-    let mut next_check = t0 + REPORT_TICKS;
-    while SERVING.load(Ordering::Acquire) != ticket {
+    let mut next_check = t0 + 2 * hertz();
+    while !mine() {
         core::hint::spin_loop();
         let now = counter();
         if now >= next_check {
-            next_check = now + REPORT_TICKS;
+            next_check = now + 2 * hertz();
             // this wait is long: say who holds the lock, once per hold
+            // (in a virtual machine it may have been free in between)
             let serving = SERVING.load(Ordering::Acquire);
-            if SAID.swap(serving, Ordering::AcqRel) != serving {
-                let held = now.saturating_sub(SINCE.load(Ordering::Relaxed)) / 24_000;
-                say(held, OWNER.load(Ordering::Relaxed), TAG.load(Ordering::Relaxed));
+            let held = || now.saturating_sub(SINCE.load(Ordering::Relaxed)) / (hertz() / 1000);
+            if (!crate::board::VM || held() >= 2000) && SAID.swap(serving, Ordering::AcqRel) != serving {
+                say(held(), OWNER.load(Ordering::Relaxed), TAG.load(Ordering::Relaxed));
             }
         }
     }
@@ -172,7 +227,7 @@ pub fn unlock_all() -> u32 {
         return 0;
     }
     unsafe { core::ptr::write_volatile(p, 0) };
-    OWNER.store(NONE, Ordering::Relaxed);
+    OWNER.store(NONE, FREE);
     SERVING.fetch_add(1, Ordering::Release);
     d
 }
@@ -211,7 +266,7 @@ pub fn unlock() {
     }
     unsafe { core::ptr::write_volatile(p, d - 1) };
     if d == 1 {
-        OWNER.store(NONE, Ordering::Relaxed);
+        OWNER.store(NONE, FREE);
         SERVING.fetch_add(1, Ordering::Release);
     }
 }

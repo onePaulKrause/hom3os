@@ -14,6 +14,10 @@ pub const ID: &str = "opi5plus";
 pub const FAMILY: &str = "opi5plus";
 /// This image's file.
 pub const IMAGE: &str = "hom3os.bin";
+/// (the virtual machine's image is boards/vm.rs)
+pub const VM: bool = false;
+/// Where a core's number stands in its MPIDR: the RK3588 counts in the second field.
+pub const CORE_SHIFT: u32 = 8;
 /// The commercial RK3588: its cores have run at HOM3OS's own top points (1800
 /// and 2400 MHz) on this board since cpufreq came in.
 pub const GRADE: Grade = Grade::Rk3588;

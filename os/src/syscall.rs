@@ -247,7 +247,6 @@ struct State {
     mmap_next: usize,
     stack_bottom: usize,
     unknown_logged: [u64; 16],
-    rng: u64,
     card: Option<Card>,
     cwd: [u8; PM + 1],
     cwd_len: usize,
@@ -284,7 +283,6 @@ static mut S: State = State {
     mmap_next: 0,
     stack_bottom: 0,
     unknown_logged: [0; 16],
-    rng: 0x9E37_79B9_7F4A_7C15,
     card: None,
     cwd: [0; PM + 1],
     cwd_len: 0,
@@ -317,7 +315,6 @@ pub fn reset(heap_base: usize, pool_top: usize, stack_bottom: usize, _stack_top:
     s.stack_bottom = stack_bottom;
     guards_on(stack_bottom);
     s.unknown_logged = [0; 16];
-    s.rng ^= time::cntpct();
     let n = unsafe { core::ptr::read_volatile(core::ptr::addr_of!(INITIAL_CWD_LEN)) };
     s.cwd[..n].copy_from_slice(unsafe { core::slice::from_raw_parts(core::ptr::addr_of!(INITIAL_CWD) as *const u8, n) });
     s.cwd_len = n;
@@ -768,13 +765,7 @@ fn sys_openat(dirfd: u64, path: u64, flags: u64) -> i64 {
 }
 
 pub(crate) fn fill_random(buf: &mut [u8]) {
-    let s = st();
-    for b in buf.iter_mut() {
-        s.rng ^= s.rng >> 12;
-        s.rng ^= s.rng << 25;
-        s.rng ^= s.rng >> 27;
-        *b = (s.rng.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 56) as u8;
-    }
+    crate::random::fill(buf);
 }
 
 fn read_into(f: &mut Fd, buf: &mut [u8], at: Option<u64>, nonblock: bool, peek: bool) -> i64 {
@@ -1326,7 +1317,8 @@ static mut CAPS: [u8; 512] = [0; 512];
 /// "panel" key made null and its "touch" key made false (board::touch): the
 /// stage builds one program store for every board, and the board says what
 /// it has. Every other byte as the stage wrote it. With no stage file, or one
-/// that does not fit, the same keys alone.
+/// that does not fit, the same keys alone. (In a virtual machine "board" says
+/// that it is one.)
 fn caps_text() -> &'static [u8] {
     let out = unsafe { &mut *core::ptr::addr_of_mut!(CAPS) };
     let mut src = [0u8; 448];
@@ -1374,6 +1366,8 @@ fn patch_caps(src: &[u8], out: &mut [u8]) -> Option<usize> {
             7
         } else if rest.starts_with(b"\"touch\"") && crate::board::touch().is_none() {
             7
+        } else if crate::board::VM && rest.starts_with(b"\"board\"") {
+            7
         } else {
             0
         };
@@ -1382,7 +1376,7 @@ fn patch_caps(src: &[u8], out: &mut [u8]) -> Option<usize> {
             i += 1;
             continue;
         }
-        let is_panel = rest[1] == b'p';
+        let what = rest[1];
         // the key, the colon and the spaces as written
         let mut j = i + key;
         while j < src.len() && (src[j] == b' ' || src[j] == b':') {
@@ -1407,16 +1401,24 @@ fn patch_caps(src: &[u8], out: &mut [u8]) -> Option<usize> {
                 }
                 k += 1;
             }
+        } else if k < src.len() && src[k] == b'"' {
+            k += 1;
+            while k < src.len() && src[k] != b'"' {
+                k += 1;
+            }
+            k += 1;
         } else {
             while k < src.len() && src[k].is_ascii_alphanumeric() {
                 k += 1;
             }
         }
-        if is_panel {
-            put(out, &mut o, b"null")?;
-            seen_panel = true;
-        } else {
-            put(out, &mut o, b"false")?;
+        match what {
+            b'p' => {
+                put(out, &mut o, b"null")?;
+                seen_panel = true;
+            }
+            b'b' => put(out, &mut o, b"\"a virtual machine\"")?,
+            _ => put(out, &mut o, b"false")?,
         }
         i = k;
     }

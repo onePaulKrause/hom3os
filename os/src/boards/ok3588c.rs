@@ -42,6 +42,10 @@ pub const ID: &str = "ok3588c";
 pub const FAMILY: &str = "fet3588c";
 /// This image's file.
 pub const IMAGE: &str = "hom3os-ok3588c.bin";
+/// (the virtual machine's image is boards/vm.rs)
+pub const VM: bool = false;
+/// Where a core's number stands in its MPIDR: the RK3588 counts in the second field.
+pub const CORE_SHIFT: u32 = 8;
 /// The FET3588-C carries the commercial RK3588 (the FET3588J-C is the
 /// RK3588J's module). The module's own BL31 reads the chip's specification
 /// fuse at every start and prints `spec: 0x1`; Rockchip's

@@ -1,7 +1,8 @@
 # Bring HOM3OS to your hardware
 
 You need the board, a microSD card, and a USB serial adapter: 3.3 V, and able to run at 1,500,000
-baud. The board's schematic helps a lot.
+baud. The board's schematic helps a lot. While you wait for the board, start HOM3OS
+[in a window on your PC](os/README.md#without-a-board) and look around.
 
 Work from the microSD card only. Then a bad build costs you a rewrite of the card, and nothing on
 the board changes.

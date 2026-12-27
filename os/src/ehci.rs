@@ -21,7 +21,7 @@
 //! If a controller does not come up, its ports stay routed to the companion
 //! (CONFIGFLAG 0): the black ports still work, at full speed. `hom3os.ehci=off` keeps them there too.
 
-use crate::mmio::{rd, wr};
+use crate::mmio::{from_dma, rd, to_dma, wr};
 use crate::{put_hex, puts, time};
 
 pub const BUS_EHCI: u8 = 2;
@@ -160,7 +160,10 @@ pub fn start(i: usize, mem: usize) -> bool {
     mw(head + 24, HALTED);
     dsb();
     wr(op + 0x18, head as u32); // ASYNCLISTADDR
-    wr(op, (8 << 16) | (1 << 5) | 1); // 1 ms interrupt threshold, async schedule, run
+    // interrupt threshold one microframe: nothing here takes an interrupt, but
+    // the answer to the doorbell (`unlink`, four of them a stick's command)
+    // comes at it, and at the reset value of eight it took a millisecond
+    wr(op, (1 << 16) | (1 << 5) | 1); // async schedule, run
     let t2 = time::uptime_ms_raw();
     while rd(op + 0x04) & (1 << 15) == 0 || rd(op + 0x04) & (1 << 12) != 0 {
         if time::uptime_ms_raw().saturating_sub(t2) > 20 {
@@ -432,9 +435,7 @@ pub fn bulk(i: usize, addr: u8, ep: u8, mps: u16, bounce: usize, data: &mut [u8]
     }
     let c = ctl(i);
     if out {
-        for (k, b) in data.iter().enumerate() {
-            unsafe { core::ptr::write_volatile((bounce + k) as *mut u8, *b) };
-        }
+        to_dma(bounce, data);
     }
     let ts = tog_slot(i, addr, ep);
     let mut tog = unsafe { core::ptr::read_volatile(core::ptr::addr_of!(TOG[ts].3)) };
@@ -470,9 +471,7 @@ pub fn bulk(i: usize, addr: u8, ep: u8, mps: u16, bounce: usize, data: &mut [u8]
     unsafe { core::ptr::write_volatile(core::ptr::addr_of_mut!(TOG[ts].3), tog) };
     result?;
     if !out {
-        for (k, b) in data.iter_mut().take(done).enumerate() {
-            *b = unsafe { core::ptr::read_volatile((bounce + k) as *const u8) };
-        }
+        from_dma(bounce, &mut data[..done]);
     }
     Ok(done)
 }

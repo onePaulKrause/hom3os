@@ -7,8 +7,8 @@
 use crate::exc::Frame;
 use crate::mmio::{poll_us, rd, wr};
 
-const GICD: usize = 0xFE60_0000;
-const GICR: usize = 0xFE68_0000; // core 0 RD_base; SGI_base = +0x10000
+const GICD: usize = if crate::board::VM { crate::virt::GICD } else { 0xFE60_0000 };
+const GICR: usize = if crate::board::VM { crate::virt::GICR } else { 0xFE68_0000 }; // core 0 RD_base; SGI_base = +0x10000
 const GICD_CTLR: usize = 0x000;
 const GICD_ISENABLER: usize = 0x100;
 const GICD_ICENABLER: usize = 0x180;
@@ -28,8 +28,8 @@ static mut WORKING_TIMER: u32 = 0; // first timer whose interrupt reached us
 /// i2s@fe470000: interrupts = <GIC_SPI 180 LEVEL_HIGH>
 pub const INTID_I2S0: u32 = 32 + 180;
 
-/// Arch timer runs at 24 MHz on RK3588; scheduler tick every 4 ms.
-pub const TICK_TICKS: u32 = 24_000 * 4;
+/// The scheduler's tick, every 4 ms, in the counter's own beats (24 MHz on the RK3588).
+static mut TICK: u64 = 24_000 * 4;
 
 static mut EL: u64 = 2;
 static mut COUNTS: [u32; 4] = [0; 4]; // timer, sgi, i2s, other
@@ -66,13 +66,20 @@ fn rd_base() -> usize {
     rv(core::ptr::addr_of!(RD))
 }
 
+/// A redistributor frame's 64-bit GICR_TYPER: whose it is.
+fn typer(base: usize) -> u64 {
+    let v: u64;
+    unsafe { core::arch::asm!("ldr {}, [{}]", out(reg) v, in(reg) base + GICR_TYPER) };
+    v
+}
+
 /// Walk the redistributor frames and pick the one whose TYPER affinity is ours.
 fn find_redistributor(m: u64) -> (usize, u32) {
     let want = aff_packed(m);
     let mut n = 0usize;
     loop {
         let base = GICR + n * GICR_STRIDE;
-        let typer = rv((base + GICR_TYPER) as *const u64);
+        let typer = typer(base);
         if (typer >> 32) as u32 == want {
             return (base, n as u32);
         }
@@ -91,12 +98,23 @@ fn priority(intid: u32, base: usize) {
     wr(reg, v);
 }
 
+/// Does this processor have GICv3's own registers? The RK3588's do; a virtual
+/// machine has them when it is started with a GICv3.
+pub fn there() -> bool {
+    let v: u64;
+    unsafe { core::arch::asm!("mrs {}, id_aa64pfr0_el1", out(reg) v) };
+    v >> 24 & 0xF != 0
+}
+
 /// Bring up the CPU interface, wake the redistributor, enable our interrupts.
 pub fn init(el: u64) {
     unsafe {
         core::ptr::write_volatile(core::ptr::addr_of_mut!(EL), el);
+        core::ptr::write_volatile(core::ptr::addr_of_mut!(TICK), crate::time::cntfrq().max(1000) / 250);
         // ICC_SRE_EL2: SRE | DFB | DIB | Enable
-        core::arch::asm!("msr S3_4_C12_C9_5, {}", "isb", in(reg) 0xFu64);
+        if el == 2 {
+            core::arch::asm!("msr S3_4_C12_C9_5, {}", "isb", in(reg) 0xFu64);
+        }
         core::arch::asm!("msr S3_0_C12_C12_5, {}", "isb", in(reg) 0x7u64); // ICC_SRE_EL1 (RAO/WI when SRE_EL2.SRE)
         if el == 1 {
             core::arch::asm!("msr S3_0_C12_C12_5, {}", "isb", in(reg) 0x7u64); // ICC_SRE_EL1
@@ -128,12 +146,15 @@ pub fn init(el: u64) {
     wv(core::ptr::addr_of_mut!(WAKE_OK), woke);
     // SGIs/PPIs: group 1 (write ignored with EL3 present; BL31 sets NS G1), priority, enable
     wr(base + SGI_IGROUPR0, 0xFFFF_FFFF);
-    // all three core timers are enabled; whichever interrupt arrives first
-    // becomes the tick source (see handle_irq), the others are stopped
-    for t in [INTID_TIMER_EL2, INTID_TIMER_VIRT, INTID_TIMER_EL1, INTID_SGI_RESCHED].iter() {
+    // every core timer there is gets enabled; whichever interrupt arrives
+    // first becomes the tick source (see handle_irq), the others are stopped
+    let mut on = 1 << INTID_SGI_RESCHED;
+    priority(INTID_SGI_RESCHED, base + SGI_IPRIORITYR);
+    for t in timers() {
         priority(*t, base + SGI_IPRIORITYR);
+        on |= 1 << *t;
     }
-    wr(base + SGI_ISENABLER0, (1 << INTID_TIMER_EL2) | (1 << INTID_TIMER_VIRT) | (1 << INTID_TIMER_EL1) | (1 << INTID_SGI_RESCHED));
+    wr(base + SGI_ISENABLER0, on);
     if el == 2 {
         unsafe { core::arch::asm!("msr S3_4_C14_C0_3, {}", in(reg) 0u64) } // CNTVOFF_EL2 = 0
     }
@@ -144,12 +165,26 @@ pub fn init(el: u64) {
     }
 }
 
+/// The core timers the tick can come from here. Every board starts HOM3OS at
+/// EL2, which has all three. Below it the EL2 timer is not there to be
+/// touched, and in a virtual machine only the virtual one is certain (a Mac's
+/// hypervisor gives a guest no other).
+fn timers() -> &'static [u32] {
+    if rv(core::ptr::addr_of!(EL)) == 2 {
+        &[INTID_TIMER_EL2, INTID_TIMER_VIRT, INTID_TIMER_EL1]
+    } else if crate::board::VM {
+        &[INTID_TIMER_VIRT]
+    } else {
+        &[INTID_TIMER_VIRT, INTID_TIMER_EL1]
+    }
+}
+
 /// Enable a shared peripheral interrupt, routed to core 0.
 pub fn enable_spi(intid: u32) {
     let n = (intid / 32) as usize;
     priority(intid, GICD + GICD_IPRIORITYR);
     unsafe {
-        core::ptr::write_volatile((GICD + GICD_IROUTER + 8 * intid as usize) as *mut u64, 0);
+        core::arch::asm!("str xzr, [{}]", in(reg) GICD + GICD_IROUTER + 8 * intid as usize);
     }
     wr(GICD + GICD_ISENABLER + 4 * n, 1 << (intid % 32));
 }
@@ -165,15 +200,15 @@ pub fn timer_arm_one(intid: u32) {
     unsafe {
         match intid {
             INTID_TIMER_EL2 => {
-                core::arch::asm!("msr S3_4_C14_C2_0, {}", in(reg) TICK_TICKS as u64); // CNTHP_TVAL_EL2
+                core::arch::asm!("msr S3_4_C14_C2_0, {}", in(reg) rv(core::ptr::addr_of!(TICK))); // CNTHP_TVAL_EL2
                 core::arch::asm!("msr S3_4_C14_C2_1, {}", in(reg) 1u64); // CNTHP_CTL_EL2
             }
             INTID_TIMER_VIRT => {
-                core::arch::asm!("msr S3_3_C14_C3_0, {}", in(reg) TICK_TICKS as u64); // CNTV_TVAL_EL0
+                core::arch::asm!("msr S3_3_C14_C3_0, {}", in(reg) rv(core::ptr::addr_of!(TICK))); // CNTV_TVAL_EL0
                 core::arch::asm!("msr S3_3_C14_C3_1, {}", in(reg) 1u64); // CNTV_CTL_EL0
             }
             _ => {
-                core::arch::asm!("msr S3_3_C14_C2_0, {}", in(reg) TICK_TICKS as u64); // CNTP_TVAL_EL0
+                core::arch::asm!("msr S3_3_C14_C2_0, {}", in(reg) rv(core::ptr::addr_of!(TICK))); // CNTP_TVAL_EL0
                 core::arch::asm!("msr S3_3_C14_C2_1, {}", in(reg) 1u64); // CNTP_CTL_EL0
             }
         }
@@ -202,19 +237,16 @@ fn timer_ctl(intid: u32) -> u64 {
     v
 }
 
-/// Arm the tick: the timer that has proven to deliver, or all three until one does.
+/// Arm the tick: the timer that has proven to deliver, or all of them until one does.
 pub fn timer_arm() {
     let w = rv(core::ptr::addr_of!(WORKING_TIMER));
-    let el = rv(core::ptr::addr_of!(EL));
     if w != 0 {
         timer_arm_one(w);
         return;
     }
-    if el == 2 {
-        timer_arm_one(INTID_TIMER_EL2);
+    for t in timers() {
+        timer_arm_one(*t);
     }
-    timer_arm_one(INTID_TIMER_VIRT);
-    timer_arm_one(INTID_TIMER_EL1);
 }
 
 pub fn working_timer() -> u32 {
@@ -231,9 +263,11 @@ pub fn sgi_self(intid: u32) {
     }
 }
 
-/// Send SGI `intid` to core `cpu` (RK3588: MPIDR Aff1 = core, Aff0 = 0).
+/// Send SGI `intid` to core `cpu` (RK3588: MPIDR Aff1 = core, Aff0 = 0; a
+/// virtual machine counts its cores in Aff0, a bit each here).
 pub fn sgi_to(cpu: usize, intid: u32) {
-    let v: u64 = ((intid as u64) << 24) | 1 | (((cpu as u64) & 0xFF) << 16);
+    let to = if crate::board::CORE_SHIFT == 0 { 1u64 << (cpu & 0xF) } else { 1 | (((cpu as u64) & 0xFF) << 16) };
+    let v: u64 = ((intid as u64) << 24) | to;
     unsafe {
         core::arch::asm!("msr S3_0_C12_C11_5, {}", "isb", in(reg) v); // ICC_SGI1R_EL1
     }
@@ -245,7 +279,9 @@ pub fn sgi_to(cpu: usize, intid: u32) {
 /// Returns false if the redistributor did not wake.
 pub fn init_secondary(el: u64) -> bool {
     unsafe {
-        core::arch::asm!("msr S3_4_C12_C9_5, {}", "isb", in(reg) 0xFu64); // ICC_SRE_EL2
+        if el == 2 {
+            core::arch::asm!("msr S3_4_C12_C9_5, {}", "isb", in(reg) 0xFu64); // ICC_SRE_EL2
+        }
         core::arch::asm!("msr S3_0_C12_C12_5, {}", "isb", in(reg) 0x7u64); // ICC_SRE_EL1
         if el == 2 {
             let mut hcr: u64;
@@ -361,7 +397,7 @@ fn dispatch(intid: u32) {
             let take = w == 0 || (at_el2 && w == INTID_TIMER_VIRT && intid == INTID_TIMER_EL2);
             if take {
                 wv(core::ptr::addr_of_mut!(WORKING_TIMER), intid);
-                for t in [INTID_TIMER_EL2, INTID_TIMER_VIRT, INTID_TIMER_EL1].iter() {
+                for t in timers() {
                     let keep_el2 = at_el2 && intid == INTID_TIMER_VIRT && *t == INTID_TIMER_EL2;
                     if *t != intid && !keep_el2 {
                         timer_stop_one(*t);
@@ -405,6 +441,7 @@ fn dispatch(intid: u32) {
 /// scheduler decide which frame to resume.
 pub fn handle_irq(frame: *mut Frame) -> *mut Frame {
     wv(core::ptr::addr_of_mut!(ENTRIES), rv(core::ptr::addr_of!(ENTRIES)).wrapping_add(1));
+    crate::random::came();
     loop {
         let iar: u64;
         unsafe { core::arch::asm!("mrs {}, S3_0_C12_C12_0", out(reg) iar) } // ICC_IAR1_EL1
@@ -488,13 +525,17 @@ fn sysreg(name: &str, v: u64) {
 
 /// (any timer condition met (ISTATUS), any timer PPI pending at the redistributor)
 pub fn timer_state() -> (bool, bool) {
-    let met = [INTID_TIMER_EL2, INTID_TIMER_VIRT, INTID_TIMER_EL1].iter().any(|&t| timer_ctl(t) & (1 << 2) != 0);
-    let pend = rd(rd_base() + SGI_ISPENDR0) & ((1 << INTID_TIMER_EL2) | (1 << INTID_TIMER_VIRT) | (1 << INTID_TIMER_EL1)) != 0;
+    let met = timers().iter().any(|&t| timer_ctl(t) & (1 << 2) != 0);
+    let pend = rd(rd_base() + SGI_ISPENDR0) & timers().iter().fold(0, |m, &t| m | 1 << t) != 0;
     (met, pend)
 }
 
 /// Everything between the timer and the handler, read back from the hardware.
 pub fn dump() {
+    if rv(core::ptr::addr_of!(EL)) != 2 {
+        crate::puts("    HOM3OS runs at EL1 here, and these registers can be read at EL2 alone\n");
+        return;
+    }
     let (mut v1, mut v2, mut v3, mut v4, mut v5, mut v6, mut v7, mut v8, mut v9): (u64, u64, u64, u64, u64, u64, u64, u64, u64) = (0, 0, 0, 0, 0, 0, 0, 0, 0);
     let (mut hcr, mut sctlr, mut icc_ctlr, mut bpr1): (u64, u64, u64, u64) = (0, 0, 0, 0);
     unsafe {
@@ -548,7 +589,7 @@ pub fn dump() {
     sysreg("redistributor frame index (0xff = not found, using 0)", rv(core::ptr::addr_of!(RD_INDEX)) as u64);
     sysreg("redistributor base", base as u64);
     crate::mmio::show("GICR_CTLR", base);
-    sysreg("GICR_TYPER", rv((base + GICR_TYPER) as *const u64));
+    sysreg("GICR_TYPER", typer(base));
     crate::mmio::show("GICR_WAKER", base + GICR_WAKER);
     sysreg("wake ok", rv(core::ptr::addr_of!(WAKE_OK)) as u64);
     crate::mmio::show("GICR IGROUPR0", base + SGI_IGROUPR0);

@@ -19,7 +19,7 @@ step. Your name goes in this table with the board.
 | Kept by | HOM3 | HOM3 |
 | Starts from a microSD card | Yes | Yes |
 | Serial console | Yes | Yes (1) |
-| Touch panel | Yes (2) | No |
+| Touch panel | No report yet (2) | No |
 | HDMI monitor | Yes | Yes |
 | USB mouse | Yes | Yes |
 | USB keyboard | Yes | Yes |
@@ -59,7 +59,7 @@ again.
 
 | What | Made by | What HOM3 did |
 |---|---|---|
-| An official image, from [hom3.org](https://hom3.org/os.html#images) | HOM3 | Built it, and started it on that board |
+| An official image, from [hom3.org](https://hom3.org/os.html#images) | HOM3 | Built it, and started it on that board, or in its window on a PC |
 | A Tested board | HOM3 | Ran it. The table above says what worked |
 | A Community board | The person under "Kept by" | Reviewed the code. We publish no image for it, because we can't test one |
 | A fork we link to | The fork's owner | Nothing. The link only helps you find it |
@@ -71,13 +71,13 @@ carry malware, whatever it's called.
 
 1. **Orange Pi 5 Max or Orange Pi 5 Ultra.** The closest relatives of the board we test on. Mainline
    Linux keeps the common parts of all three in one shared file.
-2. **Any other RK3588 board with HDMI and a microSD slot.** A monitor, a USB mouse and a USB
-   keyboard are enough.
+2. **Any other RK3588 board with HDMI and a microSD slot.** A monitor, a USB mouse and a USB keyboard
+   are enough.
 3. **An RK3588S board**, such as the Orange Pi 5 or the Radxa ROCK 5C. The same processor cores with
    fewer ports. The first one shows the way for all the others.
-4. **No board at all.** QEMU's generic ARM machine, so anyone with a PC can try HOM3OS. An early build
-   reached its prompt there. Today's hasn't been tried, and its drivers for the picture and the card are
-   the RK3588's. HOM3 is working on this one, so ask before you start.
+4. **No board at all.** HOM3OS runs in a window on a PC: [os/README.md](os/README.md#without-a-board). We've
+   only started it on Linux so far. Get it going on Windows or on a Mac and tell us how it went:
+   contact@hom3.org.
 5. **Another chip**, such as the RK3576 or the Raspberry Pi 5's BCM2712. A big job: every driver for
    the chip is new. Open an issue first and we'll tell you what carries over.
 

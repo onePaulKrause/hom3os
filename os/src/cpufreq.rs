@@ -272,6 +272,7 @@ const SHM_PAYLOAD: usize = 0x1C;
 const PROTO_CLOCK: u32 = 0x14;
 const CLOCK_RATE_SET: u32 = 0x5;
 const CLOCK_RATE_GET: u32 = 0x6;
+const CLOCK_CONFIG_SET: u32 = 0x7;
 
 #[derive(Clone, Copy)]
 struct Scmi {
@@ -352,6 +353,17 @@ fn rate_get(s: &Scmi, id: u32) -> Result<u64, &'static str> {
 
 fn rate_set(s: &Scmi, id: u32, hz: u64) -> Result<(), &'static str> {
     scmi_call(s, CLOCK_RATE_SET, &[0, id, hz as u32, (hz >> 32) as u32], &mut [])
+}
+
+/// The firmware's clock `id` switched on, by its own hand (the chip's random
+/// number generator has such a one, random.rs).
+pub fn firmware_clock_on(dtb: *const u8, id: u32) -> Result<(), &'static str> {
+    let d = Dt::open(dtb).ok_or("no device tree")?;
+    if !d.index() {
+        return Err("the device tree could not be read");
+    }
+    let s = find_scmi(&d).ok_or("the firmware's clocks are not in the device tree")?;
+    scmi_call(&s, CLOCK_CONFIG_SET, &[id, 1], &mut [])
 }
 
 // ---------------------------------------------------------------- the firmware's clocks in the tree

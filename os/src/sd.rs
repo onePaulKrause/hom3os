@@ -10,7 +10,8 @@
 //! The disk HOM3OS runs from is a `Card` whichever it is: a start from the
 //! module's eMMC (hom3os.disk=emmc) opens that one (`open_emmc`), and every
 //! read and write below goes to emmc.rs, under the same lock, for the same
-//! callers. The SD host is then not touched at all.
+//! callers. The SD host is then not touched at all. A virtual machine's disk
+//! (virtio.rs) is a `Card` in the same way.
 
 use crate::mmio::{poll_us, rd, wr};
 use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -97,7 +98,7 @@ pub enum SdErr {
     Busy,
     NoResponse,
     Unsupported,
-    /// the module's eMMC, in its driver's words
+    /// the module's eMMC, or a virtual machine's disk, in its driver's words
     Emmc(&'static str),
 }
 
@@ -144,6 +145,12 @@ pub fn open_emmc(window: (usize, usize)) -> Result<Card, SdErr> {
     // response registers begin eight bits further up)
     let cid = [r[0] << 8, (r[1] << 8) | (r[0] >> 24), (r[2] << 8) | (r[1] >> 24), (r[3] << 8) | (r[2] >> 24)];
     Ok(Card { rca: 1, high_capacity: true, blocks, cid, csd: [0; 4], emmc: true })
+}
+
+/// A virtual machine's disk, laid out like a card (virt.rs).
+pub fn open_virtual() -> Result<Card, SdErr> {
+    let blocks = crate::virtio::open_disk().map_err(SdErr::Emmc)?;
+    Ok(Card { rca: 1, high_capacity: true, blocks, cid: [0; 4], csd: [0; 4], emmc: false })
 }
 
 /// `f` with the disk held, if it comes free within `ms`: false when it did
@@ -439,7 +446,7 @@ pub fn data_div() -> u32 {
 /// Change the data clock divider (1 = fastest the host allows). The loader
 /// steps this down when a fast read fails with CRC errors.
 pub fn set_data_div(div: u32) -> Result<(), SdErr> {
-    if ON_EMMC.load(Ordering::Acquire) {
+    if crate::board::VM || ON_EMMC.load(Ordering::Acquire) {
         return Ok(()); // the eMMC has no such divider: its rate is its mode's
     }
     // 0 = bypass: the card clock is the host's input clock itself
@@ -573,6 +580,9 @@ pub fn pace() -> (u32, u32, u32, u32, u32) {
 }
 
 fn read_blocks_locked(c: &Card, lba: u64, n: usize, buf: &mut [u32]) -> Result<(), SdErr> {
+    if crate::board::VM {
+        return crate::virtio::read_sectors(lba, &mut buf[..n * 128]).map_err(SdErr::Emmc);
+    }
     if c.emmc {
         return crate::emmc::read_sectors(lba, &mut buf[..n * 128]).map_err(SdErr::Emmc);
     }
@@ -644,6 +654,9 @@ pub fn read_block(c: &Card, lba: u64, buf: &mut [u32; 128]) -> Result<(), SdErr>
 }
 
 fn read_block_locked(c: &Card, lba: u64, buf: &mut [u32; 128]) -> Result<(), SdErr> {
+    if crate::board::VM {
+        return crate::virtio::read_sectors(lba, &mut buf[..]).map_err(SdErr::Emmc);
+    }
     if c.emmc {
         return crate::emmc::read_sectors(lba, &mut buf[..]).map_err(SdErr::Emmc);
     }
@@ -704,6 +717,9 @@ pub fn write_blocks(c: &Card, lba: u64, n: usize, buf: &[u32]) -> Result<(), SdE
 }
 
 fn write_blocks_locked(c: &Card, lba: u64, n: usize, buf: &[u32]) -> Result<(), SdErr> {
+    if crate::board::VM {
+        return crate::virtio::write_sectors(lba, &buf[..n * 128]).map_err(SdErr::Emmc);
+    }
     if c.emmc {
         return crate::emmc::write_sectors(lba, &buf[..n * 128]).map_err(SdErr::Emmc);
     }
@@ -766,6 +782,9 @@ pub fn write_block(c: &Card, lba: u64, buf: &[u32; 128]) -> Result<(), SdErr> {
 }
 
 fn write_block_locked(c: &Card, lba: u64, buf: &[u32; 128]) -> Result<(), SdErr> {
+    if crate::board::VM {
+        return crate::virtio::write_sectors(lba, &buf[..]).map_err(SdErr::Emmc);
+    }
     if c.emmc {
         return crate::emmc::write_sectors(lba, &buf[..]).map_err(SdErr::Emmc);
     }

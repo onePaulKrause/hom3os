@@ -1,5 +1,21 @@
 # Security
 
+## Fixed on December 26, 2026: random numbers
+
+In every version of this source before the one that brought this note, commit 6e4f930 among them, the
+random numbers that HOM3OS gave to programs could be worked out by anyone who knows roughly when the
+program started. A key made with them is no secret.
+
+They now come from the chip's own generator and from other sources
+([os/src/random.rs](os/src/random.rs)). Type `random` in HOM3OS's terminal, and it says which. `=> PASS`
+means that you can rely on them. That's what our Orange Pi 5 Plus says.
+
+If you built HOM3OS from one of those versions:
+
+- Build it again and write it to a fresh card. An update in place keeps the old files.
+- If you used the HOM3 app on it, set the app up from the start. A new PIN keeps the old keys.
+- Don't go on using any key that was made there, and change every password you had saved in the app.
+
 ## Reporting a problem
 
 Please report it privately on GitHub: open this repository's Security tab (newer pages call it

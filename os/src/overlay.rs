@@ -47,8 +47,11 @@ fn sector_bytes(s: &mut [u32; 128]) -> &mut [u8] {
 pub const SLOT_SECTORS: u64 = 526_336;
 const MAGIC2: &[u8; 8] = b"H3OV0002";
 /// Staging RAM for the point-in-time copy (proc.rs memory map).
-pub const STAGE_BASE: usize = 0xB000_0000;
+/// (A virtual machine's lies 2 MiB lower: it ends below 3 GiB there, which is
+/// all the memory some computers can give one.)
+pub const STAGE_BASE: usize = if crate::board::VM { 0xAFE0_0000 } else { 0xB000_0000 };
 const STAGE_BYTES: usize = 257 * 1024 * 1024;
+const _: () = assert!(!crate::board::VM || crate::virt::NEEDS >= (STAGE_BASE + STAGE_BYTES) as u64);
 /// Background saving: after QUIET_MS without changes, or at most MAX_WAIT_MS
 /// after the first unsaved change while changes keep coming.
 pub const QUIET_MS: u64 = 5_000;

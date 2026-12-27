@@ -150,11 +150,16 @@ pub struct Led {
 
 #[cfg(all(feature = "ok3588c", feature = "opi5plus"))]
 compile_error!("one image is built for one board: name one board feature, not two");
+#[cfg(all(feature = "vm", any(feature = "ok3588c", feature = "opi5plus")))]
+compile_error!("the virtual machine's image is no board's: name one feature, not two");
 
 #[cfg(feature = "ok3588c")]
 #[path = "boards/ok3588c.rs"]
 mod this;
-#[cfg(not(feature = "ok3588c"))]
+#[cfg(feature = "vm")]
+#[path = "boards/vm.rs"]
+mod this;
+#[cfg(not(any(feature = "ok3588c", feature = "vm")))]
 #[path = "boards/opi5plus.rs"]
 mod this;
 
@@ -210,11 +215,12 @@ pub fn bl_level() -> u32 {
 /// tree from Forlinx's own kernel may name the board in other words, but
 /// always as Forlinx's. The Orange Pi goes by two names, mainline's and the
 /// vendor kernel's, so a tree from either is known as its.
-pub const KNOWN: [(&str, &str, &str); 4] = [
+pub const KNOWN: [(&str, &str, &str); 5] = [
     ("xunlong,orangepi-5-plus", "opi5plus", "hom3os.bin"),
     ("rockchip,rk3588-orangepi-5-plus", "opi5plus", "hom3os.bin"),
     ("forlinx,ok3588-c", "ok3588c", "hom3os-ok3588c.bin"),
     ("forlinx,", "fet3588c", "hom3os-ok3588c.bin"),
+    ("linux,dummy-virt", "vm", "hom3os-vm.bin"),
 ];
 
 /// What the board's own device tree says of this image.

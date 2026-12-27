@@ -12,7 +12,29 @@ pub fn cntfrq() -> u64 {
 #[inline]
 pub fn cntpct() -> u64 {
     let v: u64;
-    unsafe { core::arch::asm!("isb", "mrs {}, cntpct_el0", out(reg) v) };
+    unsafe {
+        if crate::board::VM {
+            // the counter meant for guests: the other may cost a trip to the
+            // hypervisor, and here the two show the same
+            core::arch::asm!("isb", "mrs {}, cntvct_el0", out(reg) v)
+        } else {
+            core::arch::asm!("isb", "mrs {}, cntpct_el0", out(reg) v)
+        }
+    };
+    v
+}
+
+/// The counter, without waiting for what comes before it.
+#[inline]
+pub fn raw() -> u64 {
+    let v: u64;
+    unsafe {
+        if crate::board::VM {
+            core::arch::asm!("mrs {}, cntvct_el0", out(reg) v)
+        } else {
+            core::arch::asm!("mrs {}, cntpct_el0", out(reg) v)
+        }
+    };
     v
 }
 

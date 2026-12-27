@@ -774,6 +774,9 @@ fn cur_paint(buf: usize, pitch: usize, w: usize, h: usize) {
 
 /// usb.rs: the mouse moved (panel coordinates). Shown at once.
 pub fn cursor_move(x: i32, y: i32) {
+    if crate::board::VM {
+        crate::virt::touched();
+    }
     let (fb, w, h, fstride) = panel();
     if fb == 0 || vm_shown() {
         return;
@@ -817,6 +820,9 @@ pub fn cursor_lift() {
 
 /// ui.rs, after the paint: the cursor back on top, at its latest position.
 pub fn cursor_redraw() {
+    if crate::board::VM {
+        crate::virt::touched();
+    }
     let (fb, w, h, fstride) = panel();
     if fb == 0 || vm_shown() {
         return;

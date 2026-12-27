@@ -3,6 +3,7 @@
 #
 #   bash build.sh            the Orange Pi 5 Plus     -> hom3os.bin
 #   bash build.sh ok3588c    the Forlinx OK3588-C     -> hom3os-ok3588c.bin
+#   bash build.sh vm         a virtual machine (QEMU) -> hom3os-vm.bin
 #
 # One image is built for one board (src/board.rs). Each board has a build
 # folder of its own, so one board's build never touches another's.
@@ -12,7 +13,8 @@ BOARD="${1:-opi5plus}"
 case "$BOARD" in
   opi5plus) FEATURES=""; OUT=hom3os.bin; export CARGO_TARGET_DIR=target ;;
   ok3588c)  FEATURES="--features ok3588c"; OUT=hom3os-ok3588c.bin; export CARGO_TARGET_DIR=target-ok3588c HOM3OS_LINK=link-fet3588c.ld ;;
-  *) echo "build.sh: no board '$BOARD' here. Boards: opi5plus (no argument), ok3588c"; exit 1 ;;
+  vm)       FEATURES="--features vm"; OUT=hom3os-vm.bin; export CARGO_TARGET_DIR=target-vm ;;
+  *) echo "build.sh: no board '$BOARD' here. Boards: opi5plus (no argument), ok3588c, vm"; exit 1 ;;
 esac
 command -v cargo > /dev/null 2>&1 || { echo "== STOP: no cargo: sudo apt install rustup (README.md, Build it)"; exit 1; }
 # the two tools that come with the compiler (rust-toolchain.toml: llvm-tools)
