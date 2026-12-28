@@ -19,6 +19,9 @@
 #                    26 one of 32 GB
 #   WINDOW=no        without the kernel for HOM3OS's window: HOM3 Linux then starts
 #                    on the whole machine alone. It saves the longest step
+#   ROOM=small       for a disk with little room: what was fetched and compiled is
+#                    deleted as soon as it has done its part. It needs 13 GB then,
+#                    not 19, and a second card fetches Armbian's image again
 #   ACCOUNT=name HASH='$6$...'    for a run with nobody at the keyboard: the name,
 #                    and what `openssl passwd -6` makes of the password
 #
@@ -26,7 +29,7 @@
 # time. The new image has your account in it, and all of Armbian: it's for your
 # own cards, not for handing on.
 set -euo pipefail
-usage() { sed -n '4,27p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+usage() { sed -n '4,30p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 die() { echo "== STOP: $*"; exit 1; }
 [ $# -ge 2 ] && [ $# -le 3 ] || usage
 
@@ -85,7 +88,13 @@ fi
 NEED=12000
 [ -n "$ARMBIAN" ] || [ -f "work/$NAME" ] || NEED=$((NEED + 1500))
 [ "${WINDOW:-yes}" = no ] || [ -f ../kernel/out/vmimage ] || NEED=$((NEED + 5000))
-[ "$FREE" -ge "$NEED" ] || die "this needs $((NEED / 1000)) GB of free disk, and there are $((FREE / 1000))"
+LESS=10000
+[ "${WINDOW:-yes}" = no ] || [ -f ../kernel/out/vmimage ] || LESS=$((LESS + 3000))
+if [ "${ROOM:-}" = small ]; then
+    [ "$FREE" -ge "$LESS" ] || die "this needs $((LESS / 1000)) GB of free disk, and there are $((FREE / 1000))"
+elif [ "$FREE" -lt "$NEED" ]; then
+    die "this needs $((NEED / 1000)) GB of free disk, and there are $((FREE / 1000)).$([ "$FREE" -lt "$LESS" ] || echo " With ROOM=small in front of the same command, $((LESS / 1000)) GB are enough")"
+fi
 
 # ---- who HOM3 Linux is for. Only the password's hash is kept, on the card, the
 # way Linux keeps it
@@ -208,6 +217,7 @@ fi
 echo "== 2 of 5: HOM3OS and Armbian's file system on one card image"
 python3 make.py lay "$CARD" "$HOM3OS" "$ARMBIAN" "$GIB" > "$W/said" || { cat "$W/said"; exit 1; }
 read -r AT SIZE < "$W/said"
+if [ "${ROOM:-}" = small ] && [ "$ARMBIAN" = "$PWD/work/$NAME" ]; then rm -f "${ARMBIAN:?}"; fi      # its content is on the card now
 
 # ---- 3. Armbian's file system made HOM3 Linux's
 echo "== 3 of 5: HOM3's files into Armbian's file system"
@@ -240,6 +250,7 @@ else
     echo "== 4 of 5: the window's kernel, $VERSION"
     bash ../kernel/build.sh "$FILES/config" "$VERSION" 9>&- || die "the window's kernel did not compile. To make the card without it, put WINDOW=no in front of the same command"
     cp ../kernel/out/vmimage "$FILES/vmimage"
+    [ "${ROOM:-}" != small ] || rm -rf ../kernel/work      # the source and what was compiled from it
     python3 ../kernel/shape.py fits "$FILES/needs" ../kernel/out/symvers || echo "   which of Armbian's modules fit it: not known"
 fi
 

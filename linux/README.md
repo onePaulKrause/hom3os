@@ -21,7 +21,7 @@ happens on your computer. HOM3 gives out no image with Linux on it.
 | You need | |
 |---|---|
 | The board | An Orange Pi 5 Plus with an HDMI monitor, a mouse and a keyboard |
-| A computer | Ubuntu 24.04, or WSL 2 with it on Windows, and 20 GB of free disk |
+| A computer | Ubuntu 24.04, or WSL 2 with it on Windows, and 20 GB of free disk. With `ROOM=small`, 14 |
 | HOM3OS | The card image that [os/README.md](../os/README.md#build-it) makes, alone or with the HOM3 app, or an official one from [hom3.org](https://hom3.org/os.html#images) |
 | A card | A microSD card of 16 GB or more. Everything on it will be gone |
 | Time | Half an hour to three hours, by the computer. Most of it compiles the window's kernel, and only the first time |
@@ -61,10 +61,15 @@ folder.
 [tell us how it went](https://github.com/onePaulKrause/hom3os/issues/new/choose).
 <!-- tested:end -->
 
-`LINUX_GIB=26` in front of the last command gives HOM3 Linux more room, for a card of 32 GB. `WINDOW=no` leaves out the
-window's kernel and saves the longest step. HOM3 Linux then starts on the whole machine alone. The name of another
-Armbian image as a third argument takes that one: 26.11.3, with the kernel 6.1.172, is the other one the scripts know.
-Nobody has tried that one yet.
+Four things you can change:
+
+- `LINUX_GIB=26` in front of the last command gives HOM3 Linux more room, for a card of 32 GB.
+- `ROOM=small` in front of it is for a disk with little room: what was fetched and compiled is deleted as soon as it has
+  done its part.
+- `WINDOW=no` leaves out the window's kernel and saves the longest step. HOM3 Linux then starts on the whole machine
+  alone.
+- The name of another Armbian image as a third argument takes that one: 26.11.3, with the kernel 6.1.172, is the other
+  one the scripts know. Nobody has tried that one yet.
 
 ## What is in here
 
